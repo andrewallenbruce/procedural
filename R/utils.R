@@ -44,6 +44,11 @@ count_ <- function(x, ...) {
 }
 
 #' @noRd
+isna_ <- function(x) {
+  cheapr::is_na(x)
+}
+
+#' @noRd
 funique_ <- function(x, ...) {
   collapse::funique(x, ...)
 }
@@ -66,6 +71,11 @@ whichv_ <- function(x, negate = FALSE) {
 #' @noRd
 match_ <- function(x, tbl, ...) {
   collapse::fmatch(x = x, table = tbl, ...)
+}
+
+#' @noRd
+colmatch <- function(x, cols) {
+  collapse::fmatch(cols, colnames(x), nomatch = 0L)
 }
 
 #' @noRd

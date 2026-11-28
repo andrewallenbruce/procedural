@@ -14,25 +14,19 @@
 library(procedural)
 library(tibble)
 
-x <- procedural:::process_index()
+x <- process_index()
 x$non$act <- ifelse_(
-  !cheapr::is_na(x$non$code),
+  !isna_(x$non$code),
   cheapr::paste_(x$non$act, cheapr::paste_(" <[", x$non$code, "]>")),
   x$non$act
 )
 
 codes <- ss_(x$lvl$`1`, grep("::", x$lvl$`1`$field, fixed = TRUE))
 act <- ss_(x$lvl$`1`, grep("::", x$lvl$`1`$field, fixed = TRUE, invert = TRUE))
-
-i_title <- ss_(x$lvl$`1`, x$lvl$`1`$field %==% "title") |>
-  _$entry |>
-  cheapr::unique_()
+i_title <- funique_(ss_(x$lvl$`1`, x$lvl$`1`$field %==% "title")$entry)
 
 s <- ss_(x$lvl$`1`, x$lvl$`1`$entry %iin% i_title) |> collapse::rsplit(~field)
-ss_(s$title, )
 
-
-print(n = 200)
 codes <- ss_(x$lvl$`1`, grep("::", x$lvl$`1`$field, fixed = TRUE)) |>
   collapse::rnm(field = "act::code", value = "code") |>
   collapse::mtt(uid = cheapr::paste_(entry, letter, lid)) |>
@@ -84,21 +78,21 @@ collapse::rsplit(lvl_1, ~letter)
 # data transformation -----------------------------------------------------
 
 ## Simple Example: letter == "3" -------------------------------------------
-x3 <- collapse::av(
+x3 <- av_(
   x$`3`,
-  entry = collapse::fcumsum(x$`3`$source == "mainTerm/title"),
-  term = cheapr::if_else_(
+  entry = csum_(x$`3`$source == "mainTerm/title"),
+  term = ifelse_(
     x$`3`$source == "mainTerm/title",
     x$`3`$value,
     NA_character_
   ) |>
-    vctrs::vec_fill_missing(),
+    fill_(),
   pos = "front"
 )
-x3 <- collapse::ss(x3, x3$source %!=% "mainTerm/title", c(1L, 3L, 2L, 5:6))
+x3 <- ss_(x3, x3$source %!=% "mainTerm/title", c(1L, 3L, 2L, 5:6))
 
 ## Level Example: letter == "G" --------------------------------------------
-xG <- collapse::av(
+xG <- av_(
   x$G,
   entry = collapse::fcumsum(x$G$source == "mainTerm/title"),
   term = cheapr::if_else_(

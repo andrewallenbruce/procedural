@@ -1,4 +1,3 @@
-library(procedural)
 library(tibble)
 
 x <- process_order()
@@ -6,13 +5,13 @@ x <- process_order()
 usethis::use_data(pcs_order, overwrite = TRUE)
 
 # data transformation -----------------------------------------------------
-x <- procedural::pcs_order
+x <- pcs_order
 
 # table
 y <- ss_(x, x$valid %==% 0L, colnames(x) %!=% "valid")
 collapse::setrename(y, order = "start", code = "table")
 y <- av_(y, end = cheapr::lag_(y$start, -1L) - 1L)
-y$end <- ifelse_(cheapr::is_na(y$end), collapse::fmax(x$order), y$end)
+y$end <- ifelse_(isna_(y$end), collapse::fmax(x$order), y$end)
 y <- av_(y, codes = y$end - y$start)
 y <- collapse::colorderv(y, c("start", "end", "codes", "table"))
 y
@@ -20,7 +19,7 @@ y
 # system
 s <- ss_(x, x$valid %==% 0L, colnames(x) %!=% "valid")
 collapse::setrename(s, order = "tab_start", code = "tab_code")
-s <- collapse::av(s, system = substr(s$tab_code, 1L, 2L))
+s <- av_(s, system = substr(s$tab_code, 1L, 2L))
 s <- collapse::gby(s, system) |>
   collapse::mtt(
     start = collapse::fmin(tab_start),
@@ -30,7 +29,7 @@ s <- collapse::gby(s, system) |>
   collapse::colorderv(c("start", "end", "system", "description"))
 
 collapse::gvr(s, "^tab_") <- NULL
-s <- collapse::funique(s, cols = c("start", "end", "system"))
+s <- funique_(s, cols = c("start", "end", "system"))
 s <- av_(s, codes = s$end - s$start)
 s <- collapse::colorderv(s, c("start", "end", "codes", "system", "description"))
 s$codes <- ifelse_(s$codes == 0L, 1L, s$codes)
@@ -51,8 +50,11 @@ o <- collapse::gby(o, section) |>
   ) |>
   collapse::fungroup()
 o <- av_(o, codes = o$end - o$start)
-o <- collapse::funique(o, cols = c("start", "end", "section"))
-o <- collapse::colorderv(o, c("start", "end", "codes", "section", "description"))
+o <- funique_(o, cols = c("start", "end", "section"))
+o <- collapse::colorderv(
+  o,
+  c("start", "end", "codes", "section", "description")
+)
 
 
 y |> print(n = 200) # table
