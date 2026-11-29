@@ -12,6 +12,7 @@ utils::globalVariables(c(
 .onLoad <- function(...) {
   cheapr::set_threads(4L)
   collapse::set_collapse(nthreads = 4L, verbose = 0L)
+  requireNamespace("pillar", quietly = TRUE)
   S7::S7_on_load()
 }
 .onUnload <- function(...) {

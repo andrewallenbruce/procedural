@@ -2,10 +2,31 @@ library(tibble)
 
 x <- process_order()
 
-usethis::use_data(pcs_order, overwrite = TRUE)
+# usethis::use_data(pcs_order, overwrite = TRUE)
 
 # data transformation -----------------------------------------------------
-x <- pcs_order
+x <- av_(x, tid = csum_(x$valid == 0L))
+
+c_ <- ss_(x, x$valid %==% 1L, colnames(x) %!iin% c("order", "valid"))
+c_ <- av_(c_, cid = collapse::seq_row(c_))
+c_ <- collapse::colorderv(c_, c("code", "description", "cid", "tid"))
+
+t_range <- ss_(c_, col = 1:2) |>
+  collapse::rsplit(~tid) |>
+  purrr::map(collapse::frange) |>
+  collapse::unlist2d() |>
+  collapse::qTBL() |>
+  name_(c("tid", "tstart", "tend"))
+t_ <- ss_(x, x$valid %==% 0L, colnames(x) %!iin% c("order", "valid"))
+t_ <- av_(t_, tcodes = count_(c_$tid)$count)
+names(t_)[names(t_) %==% "code"] <- "table"
+t_ <- collapse::join(t_, t_range, on = c("tid"), multiple = TRUE)
+t_ <- collapse::colorderv(
+  t_,
+  c("table", "description", "tid", "tstart", "tend", "tcodes")
+)
+
+list(tables = t_, codes = c_)
 
 # table
 y <- ss_(x, x$valid %==% 0L, colnames(x) %!=% "valid")
