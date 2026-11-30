@@ -44,17 +44,15 @@ load_parquet <- function(
 #' @noRd
 process_order <- function() {
   x <- load_parquet(profile = "order")
-  collapse::gv(x, "description_short") <- NULL
+  gv_(x, "description_short") <- NULL
   collapse::setrename(x, description_long = "description")
-  i <- cheapr::c_(collapse::num_vars(x, 3L), collapse::cat_vars(x, 3L))
-  ss_(x, col = i)
+  av_(x, tab = csum_(x$valid == 0L))
 }
 
 #' @noRd
 process_conversion <- function() {
   x <- load_parquet(profile = "conversion")
-
-  m <- ifelse_(cheapr::is_na(x$mday_effective), x$comment, x$mday_effective)
+  m <- ifelse_(isna_(x$mday_effective), x$comment, x$mday_effective)
   m <- gsub(".", "-", m, fixed = TRUE)
   m <- cheapr::paste_(x$year_effective, "-", m)
   x <- av_(x, date_effective = as.Date(m, format = "%Y-%m-%d"))
@@ -68,14 +66,13 @@ process_conversion <- function() {
   )
 
   collapse::settfmv(x, "year", as.integer)
-  collapse::gv(x, c("year", "date", "change", "current", "prior"))
+  gv_(x, c("year", "date", "change", "current", "prior"))
 }
 
 #' @noRd
 process_index <- function() {
   x <- load_parquet(profile = "index")
-  COLS <- c("entity", "field", "value", "source")
-  x <- ss_(x, col = match_(COLS, colnames(x)))
+  x <- ss_(x, col = cmatch(x, c("entity", "field", "value", "source")))
 
   # create letter/entry/term columns ----------------------------------------
   x <- av_(
@@ -95,11 +92,12 @@ process_index <- function() {
         NA_character_
       )
     ),
-    lvl = as.integer(
+    level = as.integer(
       ifelse_(x$field == "level", x$value, NA)
     )
   )
 
+  # filter rows/remove column -----------------------------------------------
   x <- ss_(
     x,
     cheapr::intersect_(
@@ -111,184 +109,123 @@ process_index <- function() {
 
   x <- av_(x, row = collapse::seq_row(x))
 
-  x <- collapse::fgroup_by(x, entry) |>
+  x <- collapse::gby(x, entry) |>
     collapse::mtt(
-      lvl = fill_(lvl),
+      level = fill_(level),
       lid = csum_(field == "level"),
-      lid = ifelse_(cheapr::is_na(lvl), NA_integer_, lid)
+      lid = ifelse_(isna_(level), NA_integer_, lid)
     ) |>
     collapse::fungroup()
 
-  COLS <- c(
-    "row",
-    "entry",
-    "letter",
-    "lvl",
-    "lid",
-    "field",
-    "value",
-    "term",
-    "source"
+  x <- ss_(
+    x,
+    col = cmatch(
+      x,
+      c(
+        "row",
+        "entry",
+        "letter",
+        "level",
+        "lid",
+        "field",
+        "value",
+        "term",
+        "source"
+      )
+    )
   )
-
-  x <- ss_(x, col = match_(COLS, colnames(x)))
 
   list(
-    non = index_non_level(x),
-    lvl = index_levels(x)
+    none = index_no_levels(x),
+    level = index_with_levels(x)
   )
 }
 
 #' @noRd
-index_non_level <- function(x) {
-  i <- cheapr::intersect_(cheapr::which_na(x$lvl), cheapr::which_na(x$lid))
-
-  non <- ss_(x, i, colnames(x) %!iin% c("lvl", "lid", "source"))
-
-  i <- count_(non$entry)
-  i <- funique_(pull_(ss_(i, i$count > 1L), "key"))
-
-  single <- ss_(non, non$entry %!iin% i)
-  multi <- ss_(non, non$entry %iin% i)
-
-  COLS <- c("use", "see")
-  usee <- ss_(single, single$field %iin% COLS)
-  code <- ss_(single, single$field %!iin% COLS)
-  unique(code$field)
-
-  collapse::gv(code, "field") <- cheapr::paste_(
-    cheapr::val_match(
-      code$field,
-      "code" ~ "code::",
-      "tab" ~ "table::",
-      "see/tab" ~ "see::table::",
-      "codes" ~ "row::",
-      "see/codes" ~ "see::row::",
-      "use/tab" ~ "use::table::",
-      .default = code$field
-    ),
-    code$value
+index_no_levels <- function(x) {
+  x <- ss_(
+    x,
+    cheapr::intersect_(cheapr::which_na(x$level), cheapr::which_na(x$lid)),
+    colnames(x) %!iin% c("level", "lid", "source")
   )
 
-  collapse::setrename(usee, field = "action")
-  collapse::setrename(code, field = "action")
-  collapse::gv(code, "value") <- NULL
+  i <- count_(x$entry)
+  i <- funique_(ss_(i, i$count > 1L)$key)
 
-  single <- rbind_(usee, code, fill_in = TRUE) |>
-    rorderv_(c("row", "letter", "entry")) |>
-    collapse::colorderv(c(
-      "row",
-      "entry",
-      "letter",
-      "term",
-      "action",
-      "value"
-    ))
+  single <- ss_(x, x$entry %!iin% i)
+  multi <- ss_(x, x$entry %iin% i)
 
-  usee <- ss_(multi, multi$field %iin% COLS)
-  code <- ss_(multi, multi$field %!iin% COLS)
-  collapse::gv(code, "field") <- cheapr::paste_(
-    cheapr::val_match(
-      code$field,
-      "code" ~ "code::",
-      "tab" ~ "table::",
-      "see/tab" ~ "see::table::",
-      "codes" ~ "row::",
-      "see/codes" ~ "see::row::",
-      "use/tab" ~ "use::table::",
-      .default = code$field
-    ),
-    code$value
+  usee <- ss_(single, single$field %iin% c("use", "see"))
+  substr(usee$field, 1L, 1L) <- toupper(substr(usee$field, 1L, 1L))
+  code <- ss_(single, single$field %!iin% c("use", "see"))
+  substr(code$field, 1L, 1L) <- toupper(substr(code$field, 1L, 1L))
+  single <- rorderv_(rbind_(usee, code), c("letter", "entry", "row"))
+  collapse::setrename(single, field = "tag")
+
+  usee <- ss_(multi, multi$field %iin% c("use", "see"))
+  substr(usee$field, 1L, 1L) <- toupper(substr(usee$field, 1L, 1L))
+  code <- ss_(multi, multi$field %!iin% c("use", "see"))
+  gv_(code, "field") <- cheapr::val_match(
+    code$field,
+    "see/tab" ~ "Table",
+    "see/codes" ~ "Row",
+    "use/tab" ~ "Table",
+    .default = code$field
   )
+  multi <- rorderv_(rbind_(usee, code), c("letter", "entry", "row"))
+  collapse::setrename(multi, field = "tag")
 
-  collapse::setrename(usee, field = "action")
-  collapse::setrename(code, field = "action")
-  collapse::gv(code, "value") <- NULL
-
-  multi <- rbind_(usee, code, fill_in = TRUE) |>
-    rorderv_(c("row", "letter", "entry")) |>
-    collapse::colorderv(c(
-      "row",
-      "entry",
-      "letter",
-      "term",
-      "action",
-      "value"
-    ))
-
-  # multi <- collapse::join(
-  #   usee,
-  #   code,
-  #   how = "full",
-  #   on = c("entry", "letter"),
-  #   verbose = 0L,
-  #   overid = 0L
-  # ) |>
-  #   rorderv_(c("row", "letter", "entry")) |>
-  #   collapse::colorderv(c(
-  #     "row",
-  #     "entry",
-  #     "letter",
-  #     "term",
-  #     "action",
-  #     "value",
-  #     "action_code",
-  #     "code"
-  #   ))
-
-  non <- rbind_(single, multi, fill_in = TRUE) |>
+  rbind_(single, multi, fill_in = TRUE) |>
     rorderv_(c("row", "letter", "entry"))
-
-  return(non)
-
-  # collapse::gv(non, "action") <- ifelse_(
-  #   !cheapr::is_na(non$action_code),
-  #   non$action_code,
-  #   non$action
-  # )
-  #
-  # ss_(non, col = colnames(non) %!=% "action_code")
 }
 
 #' @noRd
-index_levels <- function(x) {
-  i <- cheapr::intersect_(
-    cheapr::which_not_na(x$lvl),
-    cheapr::which_not_na(x$lid)
+index_with_levels <- function(x) {
+  x <- ss_(
+    x,
+    cheapr::intersect_(
+      cheapr::which_not_na(x$level),
+      cheapr::which_not_na(x$lid)
+    ),
+    colnames(x) %!iin% c("source")
   )
-  x <- ss_(x, i, colnames(x) %!iin% c("source"))
 
-  collapse::gv(x, "field") <- cheapr::val_match(
+  gv_(x, "field") <- cheapr::val_match(
     x$field,
-    "code" ~ "use::code::",
-    "tab" ~ "see::table::",
-    "see/tab" ~ "see::table::",
-    "codes" ~ "see::row::",
-    "see/codes" ~ "see::row::",
-    "use/tab" ~ "use::table::",
+    "codes" ~ "Row",
+    "see/tab" ~ "Table",
+    "see/codes" ~ "Row",
+    "use/tab" ~ "Table",
+    "use/codes" ~ "Row",
     .default = x$field
   )
 
-  lvl4_ <- funique_(ss_(x, x$lvl %==% 4L)$entry)
-  lvl_4 <- ss_(x, x$entry %iin% lvl4_)
-  non_4 <- ss_(x, x$entry %!iin% lvl4_)
+  substr(x$field, 1L, 1L) <- toupper(substr(x$field, 1L, 1L))
 
-  lvl3_ <- funique_(ss_(non_4, non_4$lvl %==% 3L)$entry)
-  lvl_3 <- ss_(non_4, non_4$entry %iin% lvl3_)
-  non_3 <- ss_(non_4, non_4$entry %!iin% lvl3_)
+  i4 <- funique_(ss_(x, x$level %==% 4L)$entry)
+  lvl_4 <- ss_(x, x$entry %iin% i4)
+  non_4 <- ss_(x, x$entry %!iin% i4)
 
-  lvl2_ <- funique_(ss_(non_3, non_3$lvl %==% 2L)$entry)
-  lvl_2 <- ss_(non_3, non_3$entry %iin% lvl2_)
-  non_2 <- ss_(non_3, non_3$entry %!iin% lvl2_)
+  i3 <- funique_(ss_(non_4, non_4$level %==% 3L)$entry)
+  lvl_3 <- ss_(non_4, non_4$entry %iin% i3)
+  non_3 <- ss_(non_4, non_4$entry %!iin% i3)
 
-  lvl1_ <- funique_(ss_(non_2, non_2$lvl %==% 1L)$entry)
-  lvl_1 <- ss_(non_2, non_2$entry %iin% lvl1_)
-  lvl_1 <- ss_(lvl_1, lvl_1$field %!=% "level", colnames(lvl_1) %!iin% c("lvl"))
+  i2 <- funique_(ss_(non_3, non_3$level %==% 2L)$entry)
+  lvl_2 <- ss_(non_3, non_3$entry %iin% i2)
+  non_2 <- ss_(non_3, non_3$entry %!iin% i2)
+
+  i1 <- funique_(ss_(non_2, non_2$level %==% 1L)$entry)
+  lvl_1 <- ss_(non_2, non_2$entry %iin% i1)
+  lvl_1 <- ss_(
+    lvl_1,
+    lvl_1$field %!=% "Level",
+    colnames(lvl_1) %!iin% c("level")
+  )
 
   list(
-    `4` = lvl_4,
-    `3` = lvl_3,
-    `2` = lvl_2,
+    `4` = ss_(lvl_4, lvl_4$field %!=% "Level"),
+    `3` = ss_(lvl_3, lvl_3$field %!=% "Level"),
+    `2` = ss_(lvl_2, lvl_2$field %!=% "Level"),
     `1` = lvl_1
   )
 }
@@ -296,9 +233,11 @@ index_levels <- function(x) {
 #' @noRd
 process_tables <- function() {
   x <- load_parquet(profile = "tables")
-  COLS <- c("record_index", "entity", "field", "value")
-  i <- match_(COLS, colnames(x))
-  x <- ss_(x, x$field %!iin% c("definition", "values"), i)
+  x <- ss_(
+    x,
+    x$field %!iin% c("definition", "values"),
+    cmatch(x, c("record_index", "entity", "field", "value"))
+  )
 
   collapse::setrename(x, table = "record_index")
 

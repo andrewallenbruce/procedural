@@ -4,6 +4,21 @@ av_ <- function(.data, ..., where = "front") {
 }
 
 #' @noRd
+`av_<-` <- function(.data, where = "front", value) {
+  collapse::`av<-`(x = .data, pos = where, value = value)
+}
+
+#' @noRd
+gv_ <- function(.data, col, what = "data", ...) {
+  collapse::gv(x = .data, vars = col, return = what, ...)
+}
+
+#' @noRd
+`gv_<-` <- function(.data, col, ..., value) {
+  collapse::`gv<-`(x = .data, vars = col, ..., value = value)
+}
+
+#' @noRd
 ss_ <- function(.data, row, col, safe = TRUE) {
   collapse::ss(x = .data, i = row, j = col, check = safe)
 }
@@ -74,7 +89,7 @@ match_ <- function(x, tbl, ...) {
 }
 
 #' @noRd
-colmatch <- function(x, cols) {
+cmatch <- function(x, cols) {
   collapse::fmatch(cols, colnames(x), nomatch = 0L)
 }
 

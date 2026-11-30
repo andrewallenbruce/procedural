@@ -5,7 +5,7 @@ x <- process_order()
 # usethis::use_data(pcs_order, overwrite = TRUE)
 
 # data transformation -----------------------------------------------------
-x <- av_(x, tid = csum_(x$valid == 0L))
+x <- av_(x, tab = csum_(x$valid == 0L))
 
 c_ <- ss_(x, x$valid %==% 1L, colnames(x) %!iin% c("order", "valid"))
 c_ <- av_(c_, cid = collapse::seq_row(c_))

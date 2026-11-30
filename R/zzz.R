@@ -2,7 +2,7 @@ utils::globalVariables(c(
   "entry",
   "field",
   "lid",
-  "lvl",
+  "level",
   "N",
   "run",
   "term",

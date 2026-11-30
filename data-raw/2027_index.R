@@ -15,7 +15,10 @@ library(procedural)
 library(tibble)
 
 x <- process_index()
-x$non$act <- ifelse_(
+i <- ss_(x$none, collapse::whichNA(x$none$value))$entry
+ss_(x$none, collapse::whichNA(x$none$value))
+ss_(x$none, x$none$entry %iin% i)
+x$none$action <- ifelse_(
   !isna_(x$non$code),
   cheapr::paste_(x$non$act, cheapr::paste_(" <[", x$non$code, "]>")),
   x$non$act
