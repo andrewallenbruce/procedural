@@ -45,7 +45,7 @@ process_order <- function() {
   x <- load_parquet("order")
   gv_(x, "description_short") <- NULL
   collapse::setrename(x, description_long = "description")
-  av_(x, tab = csum_(x$valid == 0L))
+  av_(x, table = csum_(x$valid == 0L))
 }
 
 #' @noRd

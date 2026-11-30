@@ -5,55 +5,78 @@ x <- process_order()
 # usethis::use_data(pcs_order, overwrite = TRUE)
 
 # data transformation -----------------------------------------------------
-x <- av_(x, tab = csum_(x$valid == 0L))
 
 c_ <- ss_(x, x$valid %==% 1L, colnames(x) %!iin% c("order", "valid"))
-c_ <- av_(c_, cid = collapse::seq_row(c_))
-c_ <- collapse::colorderv(c_, c("code", "description", "cid", "tid"))
+c_ <- av_(c_, order = collapse::seq_row(c_))
 
 t_range <- ss_(c_, col = 1:2) |>
-  collapse::rsplit(~tid) |>
+  collapse::rsplit(~table) |>
   purrr::map(collapse::frange) |>
   collapse::unlist2d() |>
   collapse::qTBL() |>
-  name_(c("tid", "tstart", "tend"))
-t_ <- ss_(x, x$valid %==% 0L, colnames(x) %!iin% c("order", "valid"))
-t_ <- av_(t_, tcodes = count_(c_$tid)$count)
-names(t_)[names(t_) %==% "code"] <- "table"
-t_ <- collapse::join(t_, t_range, on = c("tid"), multiple = TRUE)
-t_ <- collapse::colorderv(
-  t_,
-  c("table", "description", "tid", "tstart", "tend", "tcodes")
-)
+  name_(c("table", "start", "end"))
 
-list(tables = t_, codes = c_)
+t_ <- ss_(x, x$valid %==% 0L, colnames(x) %!iin% c("order", "valid"))
+t_ <- av_(t_, size = count_(c_$table)$count)
+t_ <- collapse::join(t_, t_range, on = c("table")) |>
+  collapse::colorderv(
+    c("table", "code", "description", "start", "end", "size")
+  )
 
 # table
-y <- ss_(x, x$valid %==% 0L, colnames(x) %!=% "valid")
-collapse::setrename(y, order = "start", code = "table")
-y <- av_(y, end = cheapr::lag_(y$start, -1L) - 1L)
-y$end <- ifelse_(isna_(y$end), collapse::fmax(x$order), y$end)
-y <- av_(y, codes = y$end - y$start)
-y <- collapse::colorderv(y, c("start", "end", "codes", "table"))
-y
+# y <- ss_(x, x$valid %==% 0L, colnames(x) %!=% "valid")
+# collapse::setrename(y, order = "start", code = "table")
+# y <- av_(y, end = cheapr::lag_(y$start, -1L) - 1L)
+# y$end <- ifelse_(isna_(y$end), collapse::fmax(x$order), y$end)
+# y <- av_(y, codes = y$end - y$start)
+# y <- collapse::colorderv(y, c("start", "end", "codes", "table"))
+# y
 
 # system
-s <- ss_(x, x$valid %==% 0L, colnames(x) %!=% "valid")
-collapse::setrename(s, order = "tab_start", code = "tab_code")
-s <- av_(s, system = substr(s$tab_code, 1L, 2L))
-s <- collapse::gby(s, system) |>
-  collapse::mtt(
-    start = collapse::fmin(tab_start),
-    end = collapse::fmax(tab_start)
-  ) |>
-  collapse::fungroup() |>
-  collapse::colorderv(c("start", "end", "system", "description"))
+s_ <- ss_(x, x$valid %==% 0L, colnames(x) %!iin% c("valid", "order"))
+gv_(s_, "description") <- purrr::map2_chr(
+  s_$description,
+  stringr::str_locate(s_$description, ",(?=[^,]*$)")[, 1L],
+  function(x, i) substr(x, 1L, i - 1L)
+)
+s_$code <- substr(s_$code, 1, 2)
+s_$system <- vctrs::vec_identify_runs(s_$code)
 
-collapse::gvr(s, "^tab_") <- NULL
-s <- funique_(s, cols = c("start", "end", "system"))
-s <- av_(s, codes = s$end - s$start)
-s <- collapse::colorderv(s, c("start", "end", "codes", "system", "description"))
-s$codes <- ifelse_(s$codes == 0L, 1L, s$codes)
+s_range <- ss_(s_, col = c(1, 4)) |>
+  collapse::rsplit(~system) |>
+  purrr::map(collapse::frange) |>
+  collapse::unlist2d() |>
+  collapse::qTBL() |>
+  name_(c("system", "start", "end"))
+
+s_range$system <- as.integer(s_range$system)
+s_range$size <- count_(s_$system)$count
+
+s_ <- cheapr::col_c(
+  s_range,
+  ss_(s_, col = c("code", "description")) |>
+    funique_()
+) |>
+  collapse::colorderv(
+    c("system", "code", "description", "start", "end", "size")
+  )
+
+list(systems = s_, tables = t_, codes = c_)
+
+# s <- av_(s, system = substr(s$code, 1L, 2L)) |>
+#   collapse::gby(system) |>
+#   collapse::mtt(
+#     start = collapse::fmin(table),
+#     end = collapse::fmax(table)
+#   ) |>
+#   collapse::fungroup() |>
+#   collapse::colorderv(c("start", "end", "system", "description"))
+#
+# collapse::gvr(s, "^tab_") <- NULL
+# s <- funique_(s, cols = c("start", "end", "system"))
+# s <- av_(s, codes = s$end - s$start)
+# s <- collapse::colorderv(s, c("start", "end", "codes", "system", "description"))
+# s$codes <- ifelse_(s$codes == 0L, 1L, s$codes)
 
 # section
 o <- ss_(x, x$valid %==% 0L, colnames(x) %!=% "valid")
