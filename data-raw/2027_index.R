@@ -11,7 +11,6 @@
 #  9    58 A      Adrenalotomy                    See   Drainage, Endocrine System 0G9
 # 10    60 A      Advisa (MRI)                    Use   Pacemaker, Dual Chamber in 0JH
 
-library(procedural)
 library(tibble)
 
 x <- process_index()

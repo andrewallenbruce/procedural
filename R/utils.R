@@ -112,3 +112,9 @@ un_ <- function(x) {
 name_ <- function(x, names = x, ...) {
   rlang::set_names(x = x, nm = names, ...)
 }
+
+#' @noRd
+cap_ <- function(x) {
+  substr(x, 1L, 1L) <- toupper(substr(x, 1L, 1L))
+  return(x)
+}

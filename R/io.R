@@ -1,19 +1,19 @@
 #' @noRd
-pkg_files <- function(ext = NULL) {
-  x <- system.file("extdata", package = "procedural")
+pkg_files <- function(ext = "parquet") {
+  x <- system.file("extdata", package = "procedural", mustWork = TRUE)
   if (x == "") {
-    stop("No extdata found")
+    stop("`extdata` directory not found")
   }
-  x <- list.files(x, full.names = TRUE, ignore.case = TRUE)
+  x <- list.files(x, full.names = TRUE)
   if (length(x) == 0L) {
-    stop("No files found")
+    stop("No files found in `extdata` directory")
   }
   # split by file path ext
   x <- split(x, sub(".*[.]([[:alnum:]]+)$", "\\1", x))
   if (!is.null(ext)) {
     i <- match_(ext, names(x))
     if (cheapr::all_na(i, recursive = FALSE)) {
-      stop(paste0("No files with extension `.", ext, "` found"))
+      stop(sprintf("No `.%s` files found", ext))
     }
     x <- x[[i]]
   }
@@ -30,20 +30,19 @@ load_parquet <- function(
     "conversion"
   )
 ) {
-  parq_ <- pkg_files(ext = "parquet")
+  parq_ <- pkg_files("parquet")
   prof_ <- rlang::arg_match(profile)
-  path_ <- grep(
-    cheapr::paste_("icd10pcs_", prof_),
-    parq_,
-    value = TRUE,
-    perl = TRUE
-  )
+  patt_ <- cheapr::paste_("icd10pcs_", prof_)
+  path_ <- grep(patt_, parq_, value = TRUE, perl = TRUE)
+  if (length(path_) != 1L) {
+    stop(sprintf("%d paths returned; Load one at a time", length(path_)))
+  }
   nanoparquet::read_parquet(file = path_)
 }
 
 #' @noRd
 process_order <- function() {
-  x <- load_parquet(profile = "order")
+  x <- load_parquet("order")
   gv_(x, "description_short") <- NULL
   collapse::setrename(x, description_long = "description")
   av_(x, tab = csum_(x$valid == 0L))
@@ -51,7 +50,7 @@ process_order <- function() {
 
 #' @noRd
 process_conversion <- function() {
-  x <- load_parquet(profile = "conversion")
+  x <- load_parquet("conversion")
   m <- ifelse_(isna_(x$mday_effective), x$comment, x$mday_effective)
   m <- gsub(".", "-", m, fixed = TRUE)
   m <- cheapr::paste_(x$year_effective, "-", m)
@@ -71,8 +70,19 @@ process_conversion <- function() {
 
 #' @noRd
 process_index <- function() {
-  x <- load_parquet(profile = "index")
-  x <- ss_(x, col = cmatch(x, c("entity", "field", "value", "source")))
+  x <- index_init()
+  list(
+    none = index_no_levels(x),
+    level = index_with_levels(x)
+  )
+}
+
+#' @noRd
+index_init <- function() {
+  x <- gv_(
+    load_parquet("index"),
+    c("entity", "field", "value", "source")
+  )
 
   # create letter/entry/term columns ----------------------------------------
   x <- av_(
@@ -107,9 +117,11 @@ process_index <- function() {
     colnames(x) %!=% "entity"
   )
 
-  x <- av_(x, row = collapse::seq_row(x))
-
-  x <- collapse::gby(x, entry) |>
+  x <- av_(
+    x,
+    row = collapse::seq_row(x)
+  ) |>
+    collapse::gby(entry) |>
     collapse::mtt(
       level = fill_(level),
       lid = csum_(field == "level"),
@@ -117,27 +129,19 @@ process_index <- function() {
     ) |>
     collapse::fungroup()
 
-  x <- ss_(
+  gv_(
     x,
-    col = cmatch(
-      x,
-      c(
-        "row",
-        "entry",
-        "letter",
-        "level",
-        "lid",
-        "field",
-        "value",
-        "term",
-        "source"
-      )
+    c(
+      "row",
+      "entry",
+      "letter",
+      "level",
+      "lid",
+      "field",
+      "value",
+      "term",
+      "source"
     )
-  )
-
-  list(
-    none = index_no_levels(x),
-    level = index_with_levels(x)
   )
 }
 
@@ -145,7 +149,10 @@ process_index <- function() {
 index_no_levels <- function(x) {
   x <- ss_(
     x,
-    cheapr::intersect_(cheapr::which_na(x$level), cheapr::which_na(x$lid)),
+    cheapr::intersect_(
+      cheapr::which_na(x$level),
+      cheapr::which_na(x$lid)
+    ),
     colnames(x) %!iin% c("level", "lid", "source")
   )
 
@@ -155,28 +162,32 @@ index_no_levels <- function(x) {
   single <- ss_(x, x$entry %!iin% i)
   multi <- ss_(x, x$entry %iin% i)
 
-  usee <- ss_(single, single$field %iin% c("use", "see"))
-  substr(usee$field, 1L, 1L) <- toupper(substr(usee$field, 1L, 1L))
-  code <- ss_(single, single$field %!iin% c("use", "see"))
-  substr(code$field, 1L, 1L) <- toupper(substr(code$field, 1L, 1L))
-  single <- rorderv_(rbind_(usee, code), c("letter", "entry", "row"))
-  collapse::setrename(single, field = "tag")
+  slice_ <- \(x, what, out = FALSE) {
+    x <- ss_(x, if (out) x$field %!iin% what else x$field %iin% what)
 
-  usee <- ss_(multi, multi$field %iin% c("use", "see"))
-  substr(usee$field, 1L, 1L) <- toupper(substr(usee$field, 1L, 1L))
-  code <- ss_(multi, multi$field %!iin% c("use", "see"))
-  gv_(code, "field") <- cheapr::val_match(
-    code$field,
-    "see/tab" ~ "Table",
-    "see/codes" ~ "Row",
-    "use/tab" ~ "Table",
-    .default = code$field
+    gv_(x, "field") <- cheapr::val_match(
+      x$field,
+      "see/tab" ~ "table",
+      "see/codes" ~ "row",
+      "use/tab" ~ "table",
+      "use/codes" ~ "row",
+      .default = x$field
+    )
+
+    x$field <- cap_(x$field)
+
+    return(x)
+  }
+
+  x <- rbind_(
+    slice_(single, c("use", "see")),
+    slice_(single, c("use", "see"), TRUE),
+    slice_(multi, c("use", "see")),
+    slice_(multi, c("use", "see"), TRUE)
   )
-  multi <- rorderv_(rbind_(usee, code), c("letter", "entry", "row"))
-  collapse::setrename(multi, field = "tag")
 
-  rbind_(single, multi, fill_in = TRUE) |>
-    rorderv_(c("row", "letter", "entry"))
+  collapse::setrename(x, field = "tag")
+  rorderv_(x, c("row", "letter", "entry"))
 }
 
 #' @noRd
@@ -200,7 +211,7 @@ index_with_levels <- function(x) {
     .default = x$field
   )
 
-  substr(x$field, 1L, 1L) <- toupper(substr(x$field, 1L, 1L))
+  x$field <- cap_(x$field)
 
   i4 <- funique_(ss_(x, x$level %==% 4L)$entry)
   lvl_4 <- ss_(x, x$entry %iin% i4)
@@ -325,17 +336,22 @@ definitions_file <- function() {
     )
   )
 
-  COLS <- c(
-    "section",
-    "axis",
-    "name",
-    "record_index",
-    "entity",
-    "field",
-    "value"
+  x <- ss_(
+    x,
+    x$entity %!=% "section",
+    cmatch(
+      x,
+      c(
+        "section",
+        "axis",
+        "name",
+        "record_index",
+        "entity",
+        "field",
+        "value"
+      )
+    )
   )
-
-  x <- ss_(x, x$entity %!=% "section", match_(COLS, colnames(x)))
   x <- collapse::rsplit(x, ~record_index)
   x <- purrr::map(x, map_definitions_file)
   x <- rbind_(x)
@@ -356,8 +372,8 @@ definitions_file <- function() {
     verbose = 0L
   )
 
-  substr(x$field, 1L, 1L) <- toupper(substr(x$field, 1L, 1L))
-  collapse::colorderv(x, c("entry", "section", "axis", "name", "term"))
+  x$field <- cap_(x$field)
+  gv_(x, c("entry", "section", "axis", "name", "term", "field", "value"))
 }
 
 #' @noRd
@@ -403,13 +419,18 @@ process_includes <- function() {
   collapse::setrename(x, value = "includes")
 
   i <- count_(x$entry)
-  i <- ss_(i, i$count > 1L) |> pull_("key")
+  i <- pull_(ss_(i, i$count > 1L), "key")
 
   rbind_(
     ss_(x, x$entry %!iin% i),
     ss_(x, x$entry %iin% i) |>
       collapse::gby(entry, term) |>
-      collapse::mtt(includes = cheapr::paste_(includes, collapse = " | ")) |>
+      collapse::mtt(
+        includes = cheapr::paste_(
+          includes,
+          collapse = " | "
+        )
+      ) |>
       collapse::fungroup() |>
       funique_()
   ) |>
