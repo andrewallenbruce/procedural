@@ -14,12 +14,12 @@
 library(tibble)
 
 x <- process_index()
-i <- ss_(x$none, collapse::whichNA(x$none$value))$entry
-ss_(x$none, collapse::whichNA(x$none$value))
+i <- ss_(x$none, which_na_(x$none$value))$entry
+ss_(x$none, which_na_(x$none$value))
 ss_(x$none, x$none$entry %iin% i)
 x$none$action <- ifelse_(
   !isna_(x$non$code),
-  cheapr::paste_(x$non$act, cheapr::paste_(" <[", x$non$code, "]>")),
+  p0_(x$non$act, p0_(" <[", x$non$code, "]>")),
   x$non$act
 )
 
@@ -31,7 +31,7 @@ s <- ss_(x$lvl$`1`, x$lvl$`1`$entry %iin% i_title) |> collapse::rsplit(~field)
 
 codes <- ss_(x$lvl$`1`, grep("::", x$lvl$`1`$field, fixed = TRUE)) |>
   collapse::rnm(field = "act::code", value = "code") |>
-  collapse::mtt(uid = cheapr::paste_(entry, letter, lid)) |>
+  collapse::mtt(uid = p0_(entry, letter, lid)) |>
   collapse::slt(c(
     "uid",
     "row",
@@ -48,7 +48,7 @@ act <- ss_(
   grep("::", x$lvl$`1`$field, fixed = TRUE, invert = TRUE)
 ) |>
   collapse::rnm(field = "act") |>
-  collapse::mtt(uid = cheapr::paste_(entry, letter, lid)) |>
+  collapse::mtt(uid = p0_(entry, letter, lid)) |>
   collapse::slt(c("uid", "row", "entry", "letter", "act", "value", "term")) |>
   collapse::roworderv(c("letter", "entry", "row"))
 

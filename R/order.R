@@ -32,7 +32,7 @@ range <- function(start, end) {
   i <- match_(o, x[["code"]])
 
   if (anyNA(i)) {
-    args <- names(o[cheapr::which_na(i)])
+    args <- names(o[which_na_(i)])
     cli::cli_abort("{.pkg {args}} returned no results.")
   }
 
