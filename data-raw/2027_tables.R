@@ -1,10 +1,13 @@
-library(procedural)
+library(tibble)
 
 # data rectangling --------------------------------------------------------
 
 x <- process_tables(TRUE)
-ss_(x, x$axis %iin% 0:3)
-ss_(x, x$axis %!iin% 0:3)
+ss_(x, x$axis %iin% 0)
+ss_(x, x$axis %iin% 1:3)
+ss_(x, x$axis %!iin% 0:3) |>
+  rorderv_(c("table", "axis")) |>
+  funique_()
 
 # use_data ----------------------------------------------------------------
 
