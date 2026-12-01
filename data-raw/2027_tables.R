@@ -3,11 +3,68 @@ library(tibble)
 # data rectangling --------------------------------------------------------
 
 x <- process_tables(TRUE)
-ss_(x, x$axis %iin% 0)
-ss_(x, x$axis %iin% 1:3)
-ss_(x, x$axis %!iin% 0:3) |>
-  rorderv_(c("table", "axis")) |>
+tab <- ss_(x, x$axis %iin% 0L, colnames(x) %!iin% c("axis", "title"))
+
+sec <- ss_(
+  x,
+  x$axis %iin% 1L,
+  colnames(x) %!iin% c("axis", "title", "table")
+) |>
   funique_()
+sec <- av_(sec, section = collapse::seq_row(sec))
+
+sys <- funique_(ss_(
+  x,
+  x$axis %iin% 1:2,
+  colnames(x) %!iin% c("title", "table")
+))
+sys <- av_(
+  sys,
+  section = csum_(sys$axis == 1L),
+  system = csum_(sys$axis == 2L)
+)
+sys <- ss_(sys, sys$axis %!=% 1L, colnames(sys) %!iin% c("axis"))
+sys
+
+tbl <- funique_(ss_(
+  x,
+  x$axis %iin% 1:3,
+  colnames(x) %!iin% c("title", "table")
+))
+
+tbl <- av_(
+  tbl,
+  section = csum_(tbl$axis == 1L),
+  system = csum_(tbl$axis == 2L),
+  table = csum_(tbl$axis == 3L)
+)
+
+tbl <- ss_(tbl, tbl$axis %!iin% 1:2, colnames(tbl) %!iin% c("axis"))
+tbl
+
+rows <- funique_(ss_(
+  x,
+  x$axis %iin% 1:4,
+  colnames(x) %!iin% c("title", "table")
+))
+
+rows <- av_(
+  rows,
+  section = csum_(rows$axis == 1L),
+  system = csum_(rows$axis == 2L),
+  table = csum_(rows$axis == 3L),
+  row = csum_(rows$axis == 4L)
+)
+
+rows <- ss_(rows, rows$axis %!iin% 1:3, colnames(rows) %!iin% c("axis"))
+rows
+
+list(
+  sections = sec,
+  systems = sys,
+  tables = tbl,
+  rows = rows
+)
 
 # use_data ----------------------------------------------------------------
 

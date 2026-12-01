@@ -217,13 +217,12 @@ index_with_levels <- function(x) {
 #' @noRd
 process_tables <- function(add_order = FALSE) {
   x <- load_parquet("tables")
+  collapse::setrename(x, table = "record_index")
   x <- ss_(
     x,
-    x$field %!iin% c0_("definition", "values"),
-    cmatch(x, c0_("record_index", "entity", "field", "value"))
+    x$field %!iin% c("definition", "values"),
+    cmatch(x, c("table", "entity", "field", "value"))
   )
-
-  collapse::setrename(x, table = "record_index")
 
   gv_(x, "field") <- cheapr::val_replace(x$field, "label/code", "code")
 
