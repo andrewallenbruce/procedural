@@ -2,19 +2,18 @@ library(procedural)
 
 # data rectangling --------------------------------------------------------
 
-x <- process_tables()
-
-# add tables from order file ----------------------------------------------
-
-o <- process_order()
-x <- collapse::ss(procedural::pcs_order, procedural::pcs_order$valid %==% 0L)
-x <- collapse::av(x, table = collapse::fcumsum(x$valid == 0L), pos = "front")
-x <- collapse::ss(x, j = c(1L, 3L, 4L, 6L))
-x <- collapse::rnm(x, pos = "valid", label = "description_long")
-x <- collapse::av(x, title = rep.int("Table", nrow_(x)), pos = "front")
-x <- collapse::colorderv(x, c("table", "pos", "title"))
-tbl <- collapse::rowbind(tbl, x) |> collapse::roworderv(c("table", "pos"))
+x <- process_tables(TRUE)
+ss_(x, x$axis %iin% 0:3)
+ss_(x, x$axis %!iin% 0:3)
 
 # use_data ----------------------------------------------------------------
 
 usethis::use_data(pcs_tables, overwrite = TRUE)
+
+x <- av_(x, row = csum_(cheapr::lag_(x$axis == 3L, fill = 0L))) |>
+  print(n = 100)
+ss_(x, x$table == 1) |> print(n = 100)
+x |>
+  collapse::gby(table) |>
+  collapse::mtt(row = collapse::ffirst(isrow)) |>
+  print(n = 100)

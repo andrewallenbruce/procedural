@@ -79,7 +79,10 @@ process_index <- function() {
 
 #' @noRd
 index_init <- function() {
-  x <- gv_(load_parquet("index"), c0_("entity", "field", "value", "source"))
+  x <- gv_(
+    load_parquet("index"),
+    c0_("entity", "field", "value", "source")
+  )
 
   # create letter/entry/term columns ----------------------------------------
   x <- av_(
@@ -233,7 +236,7 @@ index_with_levels <- function(x) {
 }
 
 #' @noRd
-process_tables <- function() {
+process_tables <- function(add_order = FALSE) {
   x <- load_parquet(profile = "tables")
   x <- ss_(
     x,
@@ -243,14 +246,29 @@ process_tables <- function() {
 
   collapse::setrename(x, table = "record_index")
 
-  x$field <- cheapr::val_replace(x$field, "label/code", "code")
+  gv_(x, "field") <- cheapr::val_replace(x$field, "label/code", "code")
 
   x <- collapse::rsplit(x, ~table, keep.by = TRUE)
   x <- purrr::map(x, map_tables)
   x <- rbind_(x)
+  collapse::setrename(x, axis = "pos")
+  collapse::settfmv(x, "axis", as.integer)
 
-  collapse::settfmv(x, "pos", as.integer)
+  if (add_order) {
+    x <- add_tables_order(x)
+  }
   return(x)
+}
+
+#' @noRd
+add_tables_order <- function(x) {
+  o <- process_order()
+  o <- ss_(o, o$valid %==% 0L, colnames(o) %!=% "order")
+  collapse::setrename(o, axis = "valid", label = "description")
+  rorderv_(
+    rbind_(x, av_(o, title = rep.int("Table", nrow_(o)))),
+    c("table", "axis")
+  )
 }
 
 #' @noRd

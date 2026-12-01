@@ -60,8 +60,7 @@ s_ <- cheapr::col_c(
   collapse::colorderv(
     c("system", "code", "description", "start", "end", "size")
   )
-
-list(systems = s_, tables = t_, codes = c_)
+s_ |> print(n = 50)
 
 # s <- av_(s, system = substr(s$code, 1L, 2L)) |>
 #   collapse::gby(system) |>
@@ -100,10 +99,9 @@ o <- collapse::colorderv(
   c("start", "end", "codes", "section", "description")
 )
 
-
-y |> print(n = 200) # table
-s |> print(n = 200) # system
-o |> print(n = 200) # section
-ss_(x, grep("^X", x$code)) |>
-  # tail() |>
-  head()
+list(
+  sections = o,
+  systems = s_,
+  tables = t_,
+  codes = c_
+)
