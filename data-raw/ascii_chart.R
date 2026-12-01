@@ -17,7 +17,7 @@ ascii_chart <- function(.data) {
   interval <- MAX - MIN
   offset <- 3L
   height <- interval
-  ratio <- ifelse_(interval > 0L, height / interval, 1L)
+  ratio <- if_(interval > 0L, height / interval, 1L)
 
   MIN2 <- as.integer(cheapr::floor_(MIN * ratio))
   MAX2 <- as.integer(cheapr::ceiling_(MAX * ratio))
@@ -35,7 +35,7 @@ ascii_chart <- function(.data) {
   for (y in MIN2:MAX2) {
     label <- sprintf(
       place,
-      MAX - ((y - MIN2) * interval / ifelse_(rows == 0L, 1L, rows))
+      MAX - ((y - MIN2) * interval / if_(rows == 0L, 1L, rows))
     )
     len <- collapse::fmax(c(nchar(label), len))
   }
@@ -44,14 +44,14 @@ ascii_chart <- function(.data) {
   for (y in MIN2:MAX2) {
     label <- sprintf(
       place,
-      MAX - ((y - MIN2) * interval / ifelse_(rows == 0L, 1L, rows))
+      MAX - ((y - MIN2) * interval / if_(rows == 0L, 1L, rows))
     )
     result[y - MIN2 + 1L, collapse::fmax(c(offset - len - 1L, 1L))] <- sprintf(
       "%*s",
       len,
       label
     )
-    result[y - MIN2 - 1L, offset] <- ifelse_(y == 0L, SYM[1], SYM[2])
+    result[y - MIN2 - 1L, offset] <- if_(y == 0L, SYM[1], SYM[2])
     # zero tick mark
   }
 
@@ -89,8 +89,8 @@ ascii_chart <- function(.data) {
       next()
     }
 
-    result[rows - y1 + 1L, x + offset] <- ifelse_(y0 > y1, SYM[6], SYM[7])
-    result[rows - y0 + 1L, x + offset] <- ifelse_(y0 > y1, SYM[8], SYM[9])
+    result[rows - y1 + 1L, x + offset] <- if_(y0 > y1, SYM[6], SYM[7])
+    result[rows - y0 + 1L, x + offset] <- if_(y0 > y1, SYM[8], SYM[9])
 
     start <- collapse::fmin(c(y0, y1)) + 1L
     end <- collapse::fmax(c(y0, y1)) - 1L

@@ -100,7 +100,6 @@ list(
   codes = c_
 )
 
-
 # system description
 n_comma <- fast.string::fcount(
   ", ",

@@ -17,7 +17,7 @@ x <- process_index()
 i <- ss_(x$none, which_na_(x$none$value))$entry
 ss_(x$none, which_na_(x$none$value))
 ss_(x$none, x$none$entry %iin% i)
-x$none$action <- ifelse_(
+x$none$action <- if_(
   !isna_(x$non$code),
   p0_(x$non$act, p0_(" <[", x$non$code, "]>")),
   x$non$act
@@ -83,7 +83,7 @@ collapse::rsplit(lvl_1, ~letter)
 x3 <- av_(
   x$`3`,
   entry = csum_(x$`3`$source == "mainTerm/title"),
-  term = ifelse_(
+  term = if_(
     x$`3`$source == "mainTerm/title",
     x$`3`$value,
     NA_character_
@@ -96,17 +96,16 @@ x3 <- ss_(x3, x3$source %!=% "mainTerm/title", c(1L, 3L, 2L, 5:6))
 ## Level Example: letter == "G" --------------------------------------------
 xG <- av_(
   x$G,
-  entry = collapse::fcumsum(x$G$source == "mainTerm/title"),
-  term = cheapr::if_else_(
+  entry = csum_(x$G$source == "mainTerm/title"),
+  term = if_(
     x$G$source == "mainTerm/title",
     x$G$value,
     NA_character_
   ) |>
-    vctrs::vec_fill_missing(),
-  pos = "front"
+    fill_()
 )
 
-xG <- collapse::ss(xG, xG$source %!=% "mainTerm/title", c(3L, 1L, 2L, 5:7))
+xG <- ss_(xG, xG$source %!=% "mainTerm/title", c(3L, 1L, 2L, 5:7))
 # collapse::ss(xG, xG$field %==% "level") |> _$value |> cheapr::unique_()
 
 # Split Entries with and without levels -----------------------------------

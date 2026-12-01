@@ -51,7 +51,7 @@ process_order <- function() {
 #' @noRd
 process_conversion <- function() {
   x <- load_parquet("conversion")
-  m <- ifelse_(isna_(x$mday_effective), x$comment, x$mday_effective)
+  m <- if_(isna_(x$mday_effective), x$comment, x$mday_effective)
   m <- gsub(".", "-", m, fixed = TRUE)
   m <- p0_(x$year_effective, "-", m)
   x <- av_(x, date_effective = as.Date(m, format = "%Y-%m-%d"))
@@ -81,30 +81,16 @@ process_index <- function() {
 index_init <- function() {
   x <- gv_(
     load_parquet("index"),
-    c0_("entity", "field", "value", "source")
+    c("entity", "field", "value", "source")
   )
 
   # create letter/entry/term columns ----------------------------------------
   x <- av_(
     x,
-    letter = fill_(
-      ifelse_(
-        x$entity == "letter",
-        x$value,
-        NA_character_
-      )
-    ),
+    letter = fill_(if_(x$entity == "letter", x$value, NA_character_)),
     entry = csum_(x$source == "mainTerm/title"),
-    term = fill_(
-      ifelse_(
-        x$source == "mainTerm/title",
-        x$value,
-        NA_character_
-      )
-    ),
-    level = as.integer(
-      ifelse_(x$field == "level", x$value, NA)
-    )
+    term = fill_(if_(x$source == "mainTerm/title", x$value, NA_character_)),
+    level = as.integer(if_(x$field == "level", x$value, NA))
   )
 
   # filter rows/remove column -----------------------------------------------
@@ -117,21 +103,15 @@ index_init <- function() {
     colnames(x) %!=% "entity"
   )
 
-  x <- av_(
-    x,
-    row = collapse::seq_row(x)
-  ) |>
+  av_(x, row = collapse::seq_row(x)) |>
     collapse::gby(entry) |>
     collapse::mtt(
       level = fill_(level),
       lid = csum_(field == "level"),
-      lid = ifelse_(isna_(level), NA_integer_, lid)
+      lid = if_(isna_(level), NA_integer_, lid)
     ) |>
-    collapse::fungroup()
-
-  gv_(
-    x,
-    c0_(
+    collapse::fungroup() |>
+    gv_(c(
       "row",
       "entry",
       "letter",
@@ -141,8 +121,7 @@ index_init <- function() {
       "value",
       "term",
       "source"
-    )
-  )
+    ))
 }
 
 #' @noRd
@@ -159,7 +138,7 @@ index_no_levels <- function(x) {
   single <- ss_(x, x$entry %!iin% i)
   multi <- ss_(x, x$entry %iin% i)
 
-  slice_ <- \(x, what = c0_("use", "see"), out = FALSE) {
+  slice_ <- \(x, what = c("use", "see"), out = FALSE) {
     x <- ss_(x, if (out) x$field %!iin% what else x$field %iin% what)
 
     gv_(x, "field") <- cheapr::val_match(
@@ -171,7 +150,7 @@ index_no_levels <- function(x) {
       .default = x$field
     )
 
-    x$field <- cap_(x$field)
+    gv_(x, "field") <- cap_(x$field)
 
     return(x)
   }
@@ -184,7 +163,7 @@ index_no_levels <- function(x) {
   )
 
   collapse::setrename(x, field = "tag")
-  rorderv_(x, c0_("row", "letter", "entry"))
+  rorderv_(x, c("row", "letter", "entry"))
 }
 
 #' @noRd
@@ -205,7 +184,7 @@ index_with_levels <- function(x) {
     .default = x$field
   )
 
-  x$field <- cap_(x$field)
+  gv_(x, "field") <- cap_(x$field)
 
   i4 <- funique_(ss_(x, x$level %==% 4L)$entry)
   lvl_4 <- ss_(x, x$entry %iin% i4)
@@ -237,7 +216,7 @@ index_with_levels <- function(x) {
 
 #' @noRd
 process_tables <- function(add_order = FALSE) {
-  x <- load_parquet(profile = "tables")
+  x <- load_parquet("tables")
   x <- ss_(
     x,
     x$field %!iin% c0_("definition", "values"),
@@ -280,14 +259,14 @@ map_tables <- function(x) {
   ) |>
     collapse::rsplit(~field) |>
     collapse::qTBL() |>
-    collapse::colorderv(c0_("pos", "title", "code", "label"))
+    collapse::colorderv(c("pos", "title", "code", "label"))
 
   grab <- \(x, n) pull_(ss_(x, x[["field"]] %==% n), "value")
 
   row <- ss_(
     x,
-    x$entity %!iin% c0_("axis", "pcsRow"),
-    colnames(x) %!iin% c0_("table", "entity")
+    x$entity %!iin% c("axis", "pcsRow"),
+    colnames(x) %!iin% c("table", "entity")
   )
   row <- av_(row, row = csum_(row$field == "pos"))
   row$field <- cheapr::val_replace(row$field, "value", "label")
@@ -318,25 +297,25 @@ map_tables <- function(x) {
 
 #' @noRd
 definitions_file <- function() {
-  x <- load_parquet(profile = "definitions")
+  x <- load_parquet("definitions")
 
   # create section/axis/name columns ----------------------------------------
   x <- av_(
     x,
     section = fill_(
-      ifelse_(
+      if_(
         x$entity == "section" & x$value_kind == "attribute",
         x$value,
         NA_character_
       )
     ),
-    axis = ifelse_(
+    axis = if_(
       x$entity == "axis" & x$value_kind == "attribute",
       x$value,
       NA_character_
     ),
     name = cheapr::lag_(
-      ifelse_(
+      if_(
         x$entity == "axis" & x$field == "title",
         x$value,
         NA_character_
@@ -350,7 +329,7 @@ definitions_file <- function() {
     x$entity %!=% "section",
     cmatch(
       x,
-      c0_(
+      c(
         "section",
         "axis",
         "name",
@@ -381,20 +360,15 @@ definitions_file <- function() {
     verbose = 0L
   )
 
-  x$field <- cap_(x$field)
-  gv_(x, c0_("entry", "section", "axis", "name", "term", "field", "value"))
+  gv_(x, "field") <- cap_(x$field)
+  gv_(x, c("entry", "section", "axis", "name", "term", "field", "value"))
 }
 
 #' @noRd
 map_definitions_file <- function(x) {
-  x$axis <- fill_(x$axis)
-  x$name <- fill_(x$name)
-
-  x$field <- ifelse_(
-    x$entity == "axis/terms/includes",
-    "includes",
-    x$field
-  )
+  gv_(x, "axis") <- fill_(x$axis)
+  gv_(x, "name") <- fill_(x$name)
+  gv_(x, "field") <- if_(x$entity == "axis/terms/includes", "includes", x$field)
 
   x <- ss_(x, x$entity %!=% "axis")
   x <- av_(x, entry = x$entity == "axis/terms/title")
@@ -417,7 +391,7 @@ map_definitions_file <- function(x) {
       rorderv_("run")
   }
 
-  gv_(x, c0_("run", "entry", "entity")) <- NULL
+  gv_(x, c("run", "entry", "entity")) <- NULL
   return(x)
 }
 
@@ -445,7 +419,7 @@ process_includes <- function() {
 process_explanation <- function() {
   x <- definitions_file()
   x <- ss_(x, x$field %==% "Explanation", colnames(x) %!=% "field")
-  collapse::setrename(x, value = "includes")
+  collapse::setrename(x, value = "explanation")
   return(x)
 }
 

@@ -70,12 +70,12 @@ gv_ <- function(.data, col, what = "data", ...) {
 }
 
 #' @noRd
-ifelse_ <- function(cond, if_true, if_false, if_na = NULL) {
+if_ <- function(cond, then, otherwise) {
   cheapr::if_else_(
     condition = cond,
-    true = if_true,
-    false = if_false,
-    na = if_na
+    true = then,
+    false = otherwise,
+    na = NULL
   )
 }
 
