@@ -1,5 +1,9 @@
 # Changelog
 
+## procedural 0.0.1.9023
+
+- `process_tables` (v2)
+
 ## procedural 0.0.1.9022
 
 - fix: `tables` file parsed incorrectly
