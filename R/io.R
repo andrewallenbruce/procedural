@@ -239,17 +239,6 @@ process_tables <- function(add_order = FALSE) {
 }
 
 #' @noRd
-add_tables_order <- function(x) {
-  o <- process_order()
-  o <- ss_(o, o$valid %==% 0L, colnames(o) %!=% "order")
-  collapse::setrename(o, axis = "valid", label = "description")
-  rorderv_(
-    rbind_(x, av_(o, title = rep.int("Table", nrow_(o)))),
-    c("table", "axis")
-  )
-}
-
-#' @noRd
 map_tables <- function(x) {
   tab <- ss_(
     x,
@@ -292,6 +281,17 @@ map_tables <- function(x) {
 
   row <- rbind_(tab, rbind_(row))
   av_(row, table = rep.int(x$table[1L], nrow_(row)))
+}
+
+#' @noRd
+add_tables_order <- function(x) {
+  o <- process_order()
+  o <- ss_(o, o$valid %==% 0L, colnames(o) %!=% "order")
+  collapse::setrename(o, axis = "valid", label = "description")
+  rorderv_(
+    rbind_(x, av_(o, title = rep.int("Table", nrow_(o)))),
+    c("table", "axis")
+  )
 }
 
 #' @noRd
