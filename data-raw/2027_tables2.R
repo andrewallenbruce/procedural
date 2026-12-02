@@ -5,7 +5,7 @@ x <- load_parquet("tables")
 x <- ss_(
   x,
   x$field %!=% "definition",
-  cmatch(x, c("field", "value", "entity", "source"))
+  colmatch(x, c("field", "value", "entity", "source"))
 )
 
 gv_(x, "field") <- cheapr::val_replace(
@@ -41,7 +41,7 @@ x <- av_(
 heads <- ss_(
   x,
   x$.head %==% 1L,
-  cmatch(x, c(".tbl", "FIELD", "VALUE"))
+  colmatch(x, c(".tbl", "FIELD", "VALUE"))
 ) |>
   collapse::gby(.tbl) |>
   collapse::mtt(.pos = csum_(FIELD == "pos")) |>
@@ -49,34 +49,32 @@ heads <- ss_(
   collapse::colorderv(c(".tbl", ".pos"))
 
 heads <- cheapr::col_c(
-  ss_(heads, heads$FIELD %==% "title", names(heads) %!=% "FIELD") |>
+  ss_(heads, heads$FIELD %==% "title", cols_(heads, "FIELD", TRUE)) |>
     name_(c("table", "axis", "title")),
   code = ss_(heads, heads$FIELD %==% "code")$VALUE,
   label = ss_(heads, heads$FIELD %==% "label")$VALUE
 ) |>
   collapse:::qTBL()
 
-heads |> print(n = 100)
-
 # rows/cells --------------------------------------------------------------
 
-tails <- ss_(x, x$.head %==% 0L, names(x) %!iin% c(".head", "ENTITY"))
+tails <- ss_(x, x$.head %==% 0L, cols_(x, c(".head", "ENTITY"), TRUE))
 
-# no. of codes in each row ------------------------------------------------
+# No. of Codes in each Row ------------------------------------------------
 CODES <- ss_(
   tails,
   tails$FIELD %==% "codes",
-  cmatch(tails, c(".tbl", ".row", "VALUE"))
+  colmatch(tails, c(".tbl", ".row", "VALUE"))
 )
 collapse::setrename(CODES, .tbl = "table", .row = "row", VALUE = "codes")
 collapse::settfmv(CODES, "codes", as.integer)
 CODES
 
-# no. of values in each cell ----------------------------------------------
+# No. of Values in each Cell ----------------------------------------------
 VALUES <- ss_(
   tails,
   tails$FIELD %==% "values",
-  cmatch(tails, c(".tbl", ".row", ".cell", "VALUE"))
+  colmatch(tails, c(".tbl", ".row", ".cell", "VALUE"))
 )
 collapse::setrename(
   VALUES,
@@ -92,7 +90,7 @@ VALUES
 tails <- ss_(
   tails,
   tails$FIELD %!iin% c("codes", "values"),
-  colnames(tails) %!=% "SOURCE"
+  cols_(tails, "SOURCE", TRUE)
 )
 
 tails <- av_(tails, axis = fill_(if_(tails$FIELD == "pos", tails$VALUE, NA)))
@@ -107,7 +105,7 @@ tails <- av_(
 tails <- ss_(
   tails,
   cheapr::which_not_na(tails$code),
-  cmatch(
+  colmatch(
     tails,
     c(".tbl", ".row", ".cell", "axis", "title", "code", "value")
   )

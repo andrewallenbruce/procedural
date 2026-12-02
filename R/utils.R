@@ -35,8 +35,20 @@ cap_ <- function(x) {
 }
 
 #' @noRd
-cmatch <- function(x, cols) {
-  collapse::fmatch(cols, colnames(x), nomatch = 0L)
+colmatch <- function(x, col) {
+  collapse::fmatch(col, colnames(x), nomatch = 0L)
+}
+
+#' @noRd
+cols_ <- function(x, col, negate = FALSE) {
+  check_data_frame(x)
+  check_character(col, allow_na = FALSE)
+  check_bool(negate)
+
+  if (length(col) == 1L) {
+    return(if (negate) colnames(x) %!=% col else colnames(x) %==% col)
+  }
+  if (negate) colnames(x) %!iin% col else colnames(x) %iin% col
 }
 
 #' @noRd
@@ -82,6 +94,27 @@ if_ <- function(cond, then, otherwise) {
 #' @noRd
 isna_ <- function(x) {
   cheapr::is_na(x)
+}
+
+#' @noRd
+join_ <- function(
+  x,
+  y,
+  on = NULL,
+  how = "left",
+  multiple = FALSE,
+  ...
+) {
+  collapse::join(
+    x = x,
+    y = y,
+    on = on,
+    how = how,
+    multiple = multiple,
+    verbose = 0L,
+    overid = 0L,
+    ...
+  )
 }
 
 #' @noRd

@@ -43,9 +43,8 @@ load_parquet <- function(
 #' @noRd
 process_order <- function() {
   x <- load_parquet("order")
-  gv_(x, "description_short") <- NULL
   collapse::setrename(x, description_long = "description")
-  av_(x, table = csum_(x$valid == 0L))
+  gv_(av_(x, table = csum_(x$valid == 0L)), cols_(x, "description_short", TRUE))
 }
 
 #' @noRd
@@ -65,7 +64,7 @@ process_conversion <- function() {
   )
 
   collapse::settfmv(x, "year", as.integer)
-  gv_(x, c0_("year", "date", "change", "current", "prior"))
+  gv_(x, c("year", "date", "change", "current", "prior"))
 }
 
 #' @noRd
@@ -79,17 +78,13 @@ process_index <- function() {
 
 #' @noRd
 index_init <- function() {
-  x <- gv_(
-    load_parquet("index"),
-    c("entity", "field", "value", "source")
-  )
-
+  x <- gv_(load_parquet("index"), c("entity", "field", "value", "source"))
   # create letter/entry/term columns ----------------------------------------
   x <- av_(
     x,
-    letter = fill_(if_(x$entity == "letter", x$value, NA_character_)),
+    letter = fill_(if_(x$entity == "letter", x$value, NA)),
     entry = csum_(x$source == "mainTerm/title"),
-    term = fill_(if_(x$source == "mainTerm/title", x$value, NA_character_)),
+    term = fill_(if_(x$source == "mainTerm/title", x$value, NA)),
     level = as.integer(if_(x$field == "level", x$value, NA))
   )
 
@@ -98,9 +93,10 @@ index_init <- function() {
     x,
     cheapr::intersect_(
       x$entity %!=% "letter",
-      x$source %!=% "mainTerm/title"
+      x$source %!=% "mainTerm/title",
+      dups = FALSE
     ),
-    colnames(x) %!=% "entity"
+    cols_(x, "entity", TRUE)
   )
 
   av_(x, row = collapse::seq_row(x)) |>
@@ -128,8 +124,12 @@ index_init <- function() {
 index_no_levels <- function(x) {
   x <- ss_(
     x,
-    cheapr::intersect_(which_na_(x$level), which_na_(x$lid)),
-    colnames(x) %!iin% c("level", "lid", "source")
+    cheapr::intersect_(
+      which_na_(x$level),
+      which_na_(x$lid),
+      dups = FALSE
+    ),
+    cols_(x, c("level", "lid", "source"), TRUE)
   )
 
   i <- count_(x$entry)
@@ -141,16 +141,16 @@ index_no_levels <- function(x) {
   slice_ <- \(x, what = c("use", "see"), out = FALSE) {
     x <- ss_(x, if (out) x$field %!iin% what else x$field %iin% what)
 
-    gv_(x, "field") <- cheapr::val_match(
-      x$field,
-      "see/tab" ~ "table",
-      "see/codes" ~ "row",
-      "use/tab" ~ "table",
-      "use/codes" ~ "row",
-      .default = x$field
+    gv_(x, "field") <- cap_(
+      cheapr::val_match(
+        x$field,
+        "see/tab" ~ "table",
+        "see/codes" ~ "row",
+        "use/tab" ~ "table",
+        "use/codes" ~ "row",
+        .default = x$field
+      )
     )
-
-    gv_(x, "field") <- cap_(x$field)
 
     return(x)
   }
@@ -170,21 +170,25 @@ index_no_levels <- function(x) {
 index_with_levels <- function(x) {
   x <- ss_(
     x,
-    cheapr::intersect_(which_na_(x$level, TRUE), which_na_(x$lid, TRUE)),
-    colnames(x) %!iin% c("source")
+    cheapr::intersect_(
+      which_na_(x$level, TRUE),
+      which_na_(x$lid, TRUE),
+      dups = FALSE
+    ),
+    cols_(x, "source", TRUE)
   )
 
-  gv_(x, "field") <- cheapr::val_match(
-    x$field,
-    "codes" ~ "Row",
-    "see/tab" ~ "Table",
-    "see/codes" ~ "Row",
-    "use/tab" ~ "Table",
-    "use/codes" ~ "Row",
-    .default = x$field
+  gv_(x, "field") <- cap_(
+    cheapr::val_match(
+      x$field,
+      "codes" ~ "Row",
+      "see/tab" ~ "Table",
+      "see/codes" ~ "Row",
+      "use/tab" ~ "Table",
+      "use/codes" ~ "Row",
+      .default = x$field
+    )
   )
-
-  gv_(x, "field") <- cap_(x$field)
 
   i4 <- funique_(ss_(x, x$level %==% 4L)$entry)
   lvl_4 <- ss_(x, x$entry %iin% i4)
@@ -200,11 +204,7 @@ index_with_levels <- function(x) {
 
   i1 <- funique_(ss_(non_2, non_2$level %==% 1L)$entry)
   lvl_1 <- ss_(non_2, non_2$entry %iin% i1)
-  lvl_1 <- ss_(
-    lvl_1,
-    lvl_1$field %!=% "Level",
-    colnames(lvl_1) %!iin% c("level")
-  )
+  lvl_1 <- ss_(lvl_1, lvl_1$field %!=% "Level", cols_(lvl_1, "level", TRUE))
 
   list(
     `4` = ss_(lvl_4, lvl_4$field %!=% "Level"),
@@ -221,7 +221,7 @@ process_tables <- function(add_order = FALSE) {
   x <- ss_(
     x,
     x$field %!iin% c("definition", "values"),
-    cmatch(x, c("table", "entity", "field", "value"))
+    colmatch(x, c("table", "entity", "field", "value"))
   )
 
   gv_(x, "field") <- cheapr::val_replace(x$field, "label/code", "code")
@@ -243,7 +243,7 @@ map_tables <- function(x) {
   tab <- ss_(
     x,
     x$entity %==% "axis",
-    colnames(x) %!iin% c("table", "entity")
+    cols_(x, c("table", "entity"), TRUE)
   ) |>
     collapse::rsplit(~field) |>
     collapse::qTBL() |>
@@ -251,12 +251,15 @@ map_tables <- function(x) {
 
   grab <- \(x, n) pull_(ss_(x, x[["field"]] %==% n), "value")
 
-  row <- ss_(
-    x,
-    x$entity %!iin% c("axis", "pcsRow"),
-    colnames(x) %!iin% c("table", "entity")
+  row <- av_(
+    ss_(
+      x,
+      x$entity %!iin% c("axis", "pcsRow"),
+      cols_(x, c("table", "entity"), TRUE)
+    ),
+    row = csum_(x$field == "pos")
   )
-  row <- av_(row, row = csum_(row$field == "pos"))
+  # row <- av_(row, row = csum_(row$field == "pos"))
   row$field <- cheapr::val_replace(row$field, "value", "label")
 
   row <- collapse::rsplit(row, ~row) |>
@@ -286,12 +289,10 @@ map_tables <- function(x) {
 #' @noRd
 add_tables_order <- function(x) {
   o <- process_order()
-  o <- ss_(o, o$valid %==% 0L, colnames(o) %!=% "order")
+  o <- ss_(o, o$valid %==% 0L, cols_(o, "order", TRUE))
   collapse::setrename(o, axis = "valid", label = "description")
-  rorderv_(
-    rbind_(x, av_(o, title = rep.int("Table", nrow_(o)))),
-    c("table", "axis")
-  )
+  rbind_(x, av_(o, title = rep.int("Table", nrow_(o)))) |>
+    rorderv_(c("table", "axis"))
 }
 
 #' @noRd
@@ -326,7 +327,7 @@ definitions_file <- function() {
   x <- ss_(
     x,
     x$entity %!=% "section",
-    cmatch(
+    colmatch(
       x,
       c(
         "section",
@@ -349,14 +350,11 @@ definitions_file <- function() {
   term <- ss_(x, x$field %==% "value", colnames(x) %!=% "field")
   collapse::setrename(term, value = "term")
 
-  x <- ss_(x, x$field %!=% "value")
-  x <- collapse::join(
-    x,
+  x <- join_(
+    ss_(x, x$field %!=% "value"),
     term,
     on = c("entry", "section", "axis", "name"),
-    multiple = TRUE,
-    overid = 0L,
-    verbose = 0L
+    multiple = TRUE
   )
 
   gv_(x, "field") <- cap_(x$field)

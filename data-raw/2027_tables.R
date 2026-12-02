@@ -1,7 +1,5 @@
 library(tibble)
 
-# data rectangling --------------------------------------------------------
-
 x <- process_tables(TRUE)
 
 x <- ss_(x, x$table %iin% ss_(x, whichv_(x$axis == 2L & x$code == "9"))$table)
