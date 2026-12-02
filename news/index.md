@@ -1,5 +1,9 @@
 # Changelog
 
+## procedural 0.0.1.9022
+
+- fix: `tables` file parsed incorrectly
+
 ## procedural 0.0.1.9021
 
 - simplified `definition` and `tables` function families
