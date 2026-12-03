@@ -1,23 +1,19 @@
 # usethis::use_data(pcs_order, overwrite = TRUE)
 
 library(tibble)
-
-x <- process_order()
-
-init_valid <- \(x) {
-  ss_(x, x$valid %==% 1L, cols_(x, c("order", "valid"), TRUE))
-}
-init_invalid <- \(x) {
-  ss_(x, x$valid %==% 0L, cols_(x, c("order", "valid"), TRUE))
+split_order <- \() {
+  collapse::rsplit(process_order(), ~valid) |>
+    name_(c("table", "code")) |>
+    purrr::map(\(x) gv_(x, c("table", "code", "description")))
 }
 
+x <- split_order()
 # codes
-cds_ <- init_valid(x)
-cds_ <- av_(cds_, order = collapse::seq_row(cds_))
+cds_ <- av_(x$code, order = collapse::seq_row(x$code))
 
 # table
 tab_ <- join_(
-  av_(init_invalid(x), size = count_(cds_$table)$count),
+  av_(x$table, codes = count_(cds_$table)$count),
   ss_(cds_, col = c("order", "table")) |>
     collapse::rsplit(~table) |>
     purrr::map(collapse::frange) |>
@@ -27,11 +23,11 @@ tab_ <- join_(
   on = "table"
 ) |>
   collapse::colorderv(
-    c("table", "code", "description", "start", "end", "size")
+    c("table", "code", "description", "start", "end", "codes")
   )
 
 # system
-s_ <- init_invalid(x)
+s_ <- x$table
 gv_(s_, "code") <- substr(s_$code, 1L, 2L)
 s_ <- av_(s_, system = vctrs::vec_identify_runs(s_$code))
 s_range <- ss_(s_, col = c("system", "table")) |>
@@ -46,15 +42,15 @@ gv_(s_range, "system") <- as.integer(s_range$system)
 sys_ <- av_(
   s_range,
   code = funique_(s_$code),
-  size = count_(s_$system)$count
+  tables = count_(s_$system)$count
 ) |>
-  collapse::colorderv(c("system", "code", "start", "end", "size"))
+  collapse::colorderv(c("system", "code", "start", "end", "tables"))
 
 # section
-o <- ss_(x, x$valid %==% 0L, colnames(x) %!=% "valid")
-collapse::setrename(o, order = "start")
-o <- av_(
-  o,
+sec_ <- x$table
+gv_(sec_, "code") <- substr(sec_$code, 1L, 1L)
+sec_ <- av_(
+  sec_,
   section = substr(o$code, 1L, 1L),
   end = cheapr::lag_(o$start, -1L) - 1L
 )

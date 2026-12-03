@@ -24,11 +24,6 @@ av_ <- function(.data, ..., where = "front") {
 }
 
 #' @noRd
-c0_ <- function(..., .args = NULL) {
-  cheapr::c_(..., .args = .args)
-}
-
-#' @noRd
 cap_ <- function(x) {
   substr(x, 1L, 1L) <- toupper(substr(x, 1L, 1L))
   return(x)

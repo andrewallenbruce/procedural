@@ -1,6 +1,6 @@
-#' PCS Axes of Classification
+#' Axes of Classification
 #'
-#' @param code alphanumeric code; default is `NULL`
+#' @param code `<chr>` alphanumeric scalar; default is `NULL`
 #' @returns tibble
 #' @examples
 #' section()
@@ -9,14 +9,11 @@
 #'
 #' table()
 #'
-#' @export
-table <- function(code = NULL) {
-  x <- procedural::pcs_tables
-  ss_(x, x[["pos"]] %iin% 0:3)
-}
+#' @name axes_of_classification
+NULL
 
+#' @rdname axes_of_classification
 #' @export
-#' @rdname table
 section <- function(code = NULL) {
   x <- procedural::pcs_tables
   ss_(x, x[["pos"]] %==% 1L) |>
@@ -24,9 +21,16 @@ section <- function(code = NULL) {
 }
 
 #' @export
-#' @rdname table
+#' @rdname axes_of_classification
 system <- function(code = NULL) {
   x <- procedural::pcs_tables
   ss_(x, x[["pos"]] %iin% 1:2) |>
     funique_(cols = c("pos", "title", "code", "label"))
+}
+
+#' @export
+#' @rdname axes_of_classification
+table <- function(code = NULL) {
+  x <- procedural::pcs_tables
+  ss_(x, x[["pos"]] %iin% 0:3)
 }

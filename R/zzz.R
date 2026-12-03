@@ -6,7 +6,10 @@ utils::globalVariables(c(
   "N",
   "run",
   "term",
-  "value"
+  "value",
+  ".tbl",
+  "SOURCE",
+  "FIELD"
 ))
 
 .onLoad <- function(...) {

@@ -9,6 +9,7 @@
 #' @importFrom collapse %!in%
 #' @importFrom cheapr %in_%
 #' @importFrom cheapr %!in_%
+#' @importFrom cheapr c_
 #' @import rlang, except = ":="
 #' @import S7
 ## usethis namespace: end

@@ -13,7 +13,8 @@ import(S7)
 import(rlang, except = ":=")
 importFrom(cheapr,
   "%!in_%",
-  "%in_%"
+  "%in_%",
+  c_
 )
 importFrom(collapse,
   "%!=%",

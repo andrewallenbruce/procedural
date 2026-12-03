@@ -1,12 +1,28 @@
 library(tibble)
+collapse::rsplit(x$Tables, ~table)
+# x <- process_tables(TRUE)
+x <- process_tables2()
 
-x <- process_tables(TRUE)
+ss_(x$Rows, x$Rows$table == 1L) |> collapse::rsplit(~row)
+ss_(x$Rows, x$Rows$table == 1L & x$Rows$row == 3L)
 
-x <- ss_(x, x$table %iin% ss_(x, whichv_(x$axis == 2L & x$code == "9"))$table)
-ss_(x, x$table %iin% ss_(x, whichv_(x$axis == 3L & x$code == "P"))$table) |>
-  print(n = 100)
+sys <- funique_(ss_(x$Tables, x$Tables$axis %iin% 1:2))
+sys <- av_(
+  sys,
+  section = if_(sys$axis == 1L, sys$code, NA) |> cheapr::lag_(),
+  system = if_(sys$axis == 2L, sys$code, NA)
+)
+sys <- ss_(
+  sys,
+  sys$axis %!=% 1L,
+  colnames(sys) %!iin% c("axis", "label", "code")
+)
 
-tab <- ss_(x, x$axis %iin% 0L, colnames(x) %!iin% c("axis", "title"))
+av_(sys, system = csum_(sys$axis == 2L))
+
+sys <- ss_(sys, sys$axis %!=% 1L, colnames(sys) %!iin% c("axis"))
+sys
+
 
 sec <- ss_(
   x,
@@ -16,18 +32,6 @@ sec <- ss_(
   funique_()
 sec <- av_(sec, section = collapse::seq_row(sec))
 
-sys <- funique_(ss_(
-  x,
-  x$axis %iin% 1:2,
-  colnames(x) %!iin% c("title", "table")
-))
-sys <- av_(
-  sys,
-  section = csum_(sys$axis == 1L),
-  system = csum_(sys$axis == 2L)
-)
-sys <- ss_(sys, sys$axis %!=% 1L, colnames(sys) %!iin% c("axis"))
-sys
 
 tbl <- funique_(ss_(
   x,
