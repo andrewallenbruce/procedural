@@ -55,7 +55,7 @@
 ## procedural 0.0.1.9012
 
 - added
-  [`table()`](https://andrewallenbruce.github.io/procedural/reference/table.md)
+  [`table()`](https://andrewallenbruce.github.io/procedural/reference/axes_of_classification.md)
 - added
   [`index()`](https://andrewallenbruce.github.io/procedural/reference/index.md)
 

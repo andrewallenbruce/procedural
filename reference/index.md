@@ -4,10 +4,10 @@
 
 ICD-10-PCS Building Blocks.
 
-- [`table()`](https://andrewallenbruce.github.io/procedural/reference/table.md)
-  [`section()`](https://andrewallenbruce.github.io/procedural/reference/table.md)
-  [`system()`](https://andrewallenbruce.github.io/procedural/reference/table.md)
-  : PCS Axes of Classification
+- [`section()`](https://andrewallenbruce.github.io/procedural/reference/axes_of_classification.md)
+  [`system()`](https://andrewallenbruce.github.io/procedural/reference/axes_of_classification.md)
+  [`table()`](https://andrewallenbruce.github.io/procedural/reference/axes_of_classification.md)
+  : Axes of Classification
 - [`definitions()`](https://andrewallenbruce.github.io/procedural/reference/definitions.md)
   [`includes()`](https://andrewallenbruce.github.io/procedural/reference/definitions.md)
   [`explanations()`](https://andrewallenbruce.github.io/procedural/reference/definitions.md)
