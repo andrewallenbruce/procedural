@@ -5,6 +5,7 @@ x <- process_tables2()
 
 ss_(x$Rows, x$Rows$table == 1L) |> collapse::rsplit(~row)
 ss_(x$Rows, x$Rows$table == 1L & x$Rows$row == 3L)
+# ss_(x$Rows, x$Rows$axis == 4L) |> collapse::fcount(table, name = "rows")
 
 sys <- funique_(ss_(x$Tables, x$Tables$axis %iin% 1:2))
 sys <- av_(
@@ -34,8 +35,8 @@ sec <- av_(sec, section = collapse::seq_row(sec))
 
 
 tbl <- funique_(ss_(
-  x,
-  x$axis %iin% 1:3,
+  x$Tables,
+  x$Tables$axis %iin% 1:3,
   colnames(x) %!iin% c("title", "table")
 ))
 

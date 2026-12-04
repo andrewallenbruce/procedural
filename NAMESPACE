@@ -14,7 +14,8 @@ import(rlang, except = ":=")
 importFrom(cheapr,
   "%!in_%",
   "%in_%",
-  c_
+  c_,
+  lag_
 )
 importFrom(collapse,
   "%!=%",

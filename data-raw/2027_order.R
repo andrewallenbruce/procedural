@@ -1,6 +1,6 @@
 # usethis::use_data(pcs_order, overwrite = TRUE)
-
 library(tibble)
+
 split_order <- \() {
   collapse::rsplit(process_order(), ~valid) |>
     name_(c("table", "code")) |>
