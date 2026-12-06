@@ -28,7 +28,7 @@ process_tables2 <- function() {
     collapse::mtt(row = csum_(SOURCE == "pcsRow/@codes")) |>
     collapse::gby(row) |>
     collapse::mtt(
-      cell = lag_(csum_(SOURCE == "pcsRow/axis/@values"), -1L)
+      cell = lead_(csum_(SOURCE == "pcsRow/axis/@values"))
     ) |>
     collapse::fungroup() |>
     collapse::colorderv(c(".head", ".id", "table", "row", "cell"))
@@ -89,10 +89,7 @@ process_tables2 <- function() {
   tails <- av_(tails, code = if_(tails$FIELD == "code", tails$VALUE, NA))
   tails <- av_(
     tails,
-    value = lag_(
-      if_(tails$FIELD == "value", tails$VALUE, NA),
-      -1L
-    )
+    value = lead_(if_(tails$FIELD == "value", tails$VALUE, NA))
   )
   tails <- ss_(
     tails,

@@ -17,13 +17,12 @@ definitions_file <- function() {
       x$value,
       NA_character_
     ),
-    name = cheapr::lag_(
+    name = lead_(
       if_(
         x$entity == "axis" & x$field == "title",
         x$value,
         NA_character_
-      ),
-      -1L
+      )
     )
   )
 

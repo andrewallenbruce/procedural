@@ -113,6 +113,11 @@ join_ <- function(
 }
 
 #' @noRd
+lead_ <- function(x, ...) {
+  cheapr::lag_(x = x, n = -1L, ...)
+}
+
+#' @noRd
 match_ <- function(x, tbl, ...) {
   collapse::fmatch(x = x, table = tbl, ...)
 }
