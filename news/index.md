@@ -1,5 +1,9 @@
 # Changelog
 
+## procedural 0.0.1.9024
+
+- updated `S7` to v1.0.1
+
 ## procedural 0.0.1.9023
 
 - `process_tables` (v2)
