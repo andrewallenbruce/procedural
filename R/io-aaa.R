@@ -49,6 +49,54 @@ process_order <- function() {
 }
 
 #' @noRd
+split_order <- \() {
+  x <- process_order() |>
+    collapse::rsplit(~valid) |>
+    name_(c("table", "code")) |>
+    purrr::map(\(x) gv_(x, c("table", "code", "description")))
+
+  x$code <- av_(x$code, id = collapse::seq_row(x$code))
+  collapse::setrename(x$table, table = "id", code = "table")
+
+  x$table <- join_(
+    av_(x$table, codes = count_(x$code$table)$count),
+    ss_(x$code, col = c("id", "table")) |>
+      collapse::rsplit(~table) |>
+      purrr::map(collapse::frange) |>
+      collapse::unlist2d() |>
+      collapse::qTBL() |>
+      name_(c("id", "start", "end")) |>
+      collapse::tfmv(c("id", "start", "end"), as.integer),
+    on = "id"
+  ) |>
+    collapse::colorderv(c(
+      "id",
+      "table",
+      "description",
+      "start",
+      "end",
+      "codes"
+    ))
+
+  gv_(x$code, "table") <- NULL
+
+  # system
+  x$system <- collapse::qTBL(
+    cheapr::col_c(
+      id = as.integer(collapse::groupid(substr(x$table$table, 1L, 2L))),
+      system = substr(x$table$table, 1L, 2L)
+    )
+  )
+
+  x$system <- funique_(x$system) |> av_(tables = count_(x$system$id)$count)
+  x$system <- av_(x$system, start = csum_(c_(1L, x$system$tables))[1:118])
+  x$system <- av_(x$system, end = lead_(x$system$start) - 1L) |>
+    gv_(c("id", "system", "start", "end", "tables"))
+
+  return(x)
+}
+
+#' @noRd
 process_conversion <- function() {
   x <- load_parquet("conversion")
   m <- if_(isna_(x$mday_effective), x$comment, x$mday_effective)

@@ -1,13 +1,31 @@
 library(tibble)
-# collapse::rsplit(x$Tables, ~table)
-# x <- process_tables(TRUE)
 
-Section("X")@child
+# Section("X")@child
+
 x <- process_tables2()
+ss_(
+  x$Tables,
+  x$Tables$axis %iin% 1,
+  colmatch(x$Tables, c("axis", "title", "code", "label"))
+) |>
+  funique_()
+ss_(
+  x$Tables,
+  x$Tables$axis %iin% 2,
+  colmatch(x$Tables, c("axis", "title", "code", "label"))
+) |>
+  funique_()
 
 ss_(x$Rows, x$Rows$table == 1L) |> collapse::rsplit(~row)
 ss_(x$Rows, x$Rows$table == 1L & x$Rows$row == 3L)
 # ss_(x$Rows, x$Rows$axis == 4L) |> collapse::fcount(table, name = "rows")
+
+sec <- funique_(ss_(
+  x$Tables,
+  x$Tables$axis %==% 1L,
+  colmatch(x$Tables, c("axis", "title", "code", "label"))
+))
+av_(sec) <- name_(list(collapse::seq_row(sec)), "id")
 
 sys <- funique_(ss_(
   x$Tables,
@@ -15,12 +33,24 @@ sys <- funique_(ss_(
   colmatch(x$Tables, c("axis", "title", "code", "label"))
 ))
 av_(sys) <- name_(list(fill_(if_(sys$axis == 1L, sys$code, NA))), "section")
-av_(sys) <- name_(list(vctrs::vec_identify_runs(sys$section)), "secid")
-ss_(sys, sys$axis %!=% 1L)
-gv_(sys, "axis")
+av_(sys) <- name_(list(vctrs::vec_identify_runs(sys$section)), "id")
+sys <- ss_(sys, sys$axis %!=% 1L)
+av_(sys) <- name_(list(collapse::seq_row(sys)), "sysid")
+sys <- sys |>
+  collapse::gby(id) |>
+  collapse::mtt(
+    start = collapse::fmin(sysid),
+    end = collapse::fmax(sysid)
+  ) |>
+  collapse::fungroup() |>
+  collapse::colorderv(c("start", "end"))
 
-section = fill_(if_(sec$axis == 1L, sec$code, NA))
-id = vctrs::vec_identify_runs(fill_(if_(sec$axis == 1L, sec$code, NA)))
+sec
+
+sys <- funique_(ss_(
+  sys,
+  col = colmatch(sys, c("start", "end", "id", "section"))
+))
 
 sec <- av_(
   sec,
