@@ -1,8 +1,7 @@
 # usethis::use_data(pcs_order, overwrite = TRUE)
 library(tibble)
-
 x <- split_order()
-
+x$system
 # section
 sec_ <- x$table
 gv_(sec_, "code") <- substr(sec_$code, 1L, 1L)
