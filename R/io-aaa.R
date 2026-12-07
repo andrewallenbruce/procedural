@@ -45,13 +45,13 @@ process_order <- function() {
   x <- load_parquet("order")
   collapse::setrename(x, description_long = "description")
   x <- av_(x, table = csum_(x$valid == 0L))
-  gv_(x, cols_(x, "description_short", TRUE))
+  x <- gv_(x, cols_(x, "description_short", TRUE))
+  split_order(x)
 }
 
 #' @noRd
-split_order <- \() {
-  x <- process_order() |>
-    collapse::rsplit(~valid) |>
+split_order <- function(x) {
+  x <- collapse::rsplit(x, ~valid) |>
     name_(c("table", "code")) |>
     purrr::map(\(x) gv_(x, c("table", "code", "description")))
 
@@ -80,7 +80,6 @@ split_order <- \() {
 
   gv_(x$code, "table") <- NULL
 
-  # system
   x$system <- collapse::qTBL(
     cheapr::col_c(
       id = as.integer(collapse::groupid(substr(x$table$table, 1L, 2L))),
@@ -92,6 +91,18 @@ split_order <- \() {
   x$system <- av_(x$system, start = csum_(c_(1L, x$system$tables))[1:118])
   x$system <- av_(x$system, end = lead_(x$system$start) - 1L) |>
     gv_(c("id", "system", "start", "end", "tables"))
+
+  x$section <- collapse::qTBL(
+    cheapr::col_c(
+      id = as.integer(collapse::groupid(substr(x$system$system, 1L, 1L))),
+      section = substr(x$system$system, 1L, 1L)
+    )
+  )
+
+  x$section <- funique_(x$section) |> av_(systems = count_(x$section$id)$count)
+  x$section <- av_(x$section, start = csum_(c_(1L, x$section$systems))[1:17])
+  x$section <- av_(x$section, end = lead_(x$section$start) - 1L) |>
+    gv_(c("id", "section", "start", "end", "systems"))
 
   return(x)
 }
