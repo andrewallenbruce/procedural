@@ -17,7 +17,7 @@ definitions_file <- function() {
       x$value,
       NA_character_
     ),
-    name = lead_(
+    title = lead_(
       if_(
         x$entity == "axis" & x$field == "title",
         x$value,
@@ -34,7 +34,7 @@ definitions_file <- function() {
       c(
         "section",
         "axis",
-        "name",
+        "title",
         "record_index",
         "entity",
         "field",
@@ -55,18 +55,18 @@ definitions_file <- function() {
   x <- join_(
     ss_(x, x$field %!=% "value"),
     term,
-    on = c("entry", "section", "axis", "name"),
+    on = c("entry", "section", "axis", "title"),
     multiple = TRUE
   )
 
   gv_(x, "field") <- cap_(x$field)
-  gv_(x, c("entry", "section", "axis", "name", "term", "field", "value"))
+  gv_(x, c("entry", "section", "axis", "title", "term", "field", "value"))
 }
 
 #' @noRd
 map_definitions_file <- function(x) {
   gv_(x, "axis") <- fill_(x$axis)
-  gv_(x, "name") <- fill_(x$name)
+  gv_(x, "title") <- fill_(x$title)
   gv_(x, "field") <- if_(x$entity == "axis/terms/includes", "includes", x$field)
 
   x <- ss_(x, x$entity %!=% "axis")

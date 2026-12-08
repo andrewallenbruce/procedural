@@ -55,7 +55,7 @@ split_order <- function(x) {
     name_(c("table", "code")) |>
     purrr::map(\(x) gv_(x, c("table", "code", "description")))
 
-  x$code <- av_(x$code, id = srow_(x$code))
+  x$code <- av_(x$code, id = irow_(x$code))
   collapse::setrename(x$table, table = "id", code = "table")
 
   x$table <- join_(

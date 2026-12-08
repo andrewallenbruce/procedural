@@ -139,7 +139,7 @@ nrow_ <- function(x) {
 }
 
 #' @noRd
-srow_ <- function(x) {
+irow_ <- function(x) {
   collapse::seq_row(x)
 }
 
@@ -186,6 +186,11 @@ uniq_ <- function(x, ...) {
 #' @noRd
 whichv_ <- function(x, negate = FALSE) {
   collapse::whichv(x = x, value = TRUE, invert = negate)
+}
+
+#' @noRd
+which_not_ <- function(x) {
+  whichv_(x = x, negate = TRUE)
 }
 
 #' @noRd

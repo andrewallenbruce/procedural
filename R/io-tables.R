@@ -16,15 +16,16 @@ process_tables <- function(extra = FALSE) {
 
   collapse::setrename(x, toupper)
 
-  x <- ss_(x, whichv_(x$ENTITY == "axis" & x$FIELD == "values", TRUE))
+  x <- ss_(x, which_not_(x$ENTITY == "axis" & x$FIELD == "values"))
 
   x <- av_(
     x,
-    id = srow_(x),
+    id = irow_(x),
     table = csum_(x$FIELD == "pos" & x$VALUE == "1" & x$ENTITY == "axis"),
-    head = as.integer(x$ENTITY == "axis")
-  ) |>
-    collapse::gby(table) |>
+    head = x$ENTITY == "axis"
+  )
+
+  x <- collapse::gby(x, table) |>
     collapse::mtt(row = csum_(SOURCE == "pcsRow/@codes")) |>
     collapse::gby(row) |>
     collapse::mtt(
@@ -35,7 +36,7 @@ process_tables <- function(extra = FALSE) {
 
   # Tables ------------------------------------------------------------------
 
-  heads <- ss_(x, x$head %==% 1L, c("table", "FIELD", "VALUE")) |>
+  heads <- ss_(x, x$head, c("table", "FIELD", "VALUE")) |>
     collapse::gby(table) |>
     collapse::mtt(axis = csum_(FIELD == "pos")) |>
     collapse::fungroup() |>
@@ -51,7 +52,7 @@ process_tables <- function(extra = FALSE) {
 
   # Rows|Cells --------------------------------------------------------------
 
-  tails <- ss_(x, x$head %==% 0L, cols_(x, c("head", "ENTITY"), TRUE))
+  tails <- ss_(x, !x$head, cols_(x, c("head", "ENTITY"), TRUE))
 
   if (extra) {
     ## No. of Codes in each Row

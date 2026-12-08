@@ -30,7 +30,7 @@ index_init <- function() {
     cols_(x, "entity", TRUE)
   )
 
-  av_(x, row = srow_(x)) |>
+  av_(x, row = irow_(x)) |>
     collapse::gby(entry) |>
     collapse::mtt(
       level = fill_(level),
