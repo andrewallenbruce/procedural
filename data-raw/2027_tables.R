@@ -2,7 +2,56 @@ library(tibble)
 # Section("X")@child
 
 x <- process_tables()
-x$Tables
+
+sec <- uniq_(ss_(
+  x$Tables,
+  x$Tables$axis %==% 1L,
+  c("axis", "title", "code", "label")
+))
+
+s <- ss_(
+  x$Tables,
+  x$Tables$axis %iin% 1:2,
+  c("axis", "title", "code", "label")
+)
+s <- av_(s, section = fill_(if_(s$axis == 1L, s$code, NA_character_)))
+s <- av_(s, ss = p_(s$section, s$code))
+
+sys <- ss_(s, s$axis %!=% 1L) |> uniq_()
+sys <- av_(sys, id = runs_(sys$section))
+
+sec <- collapse::qTBL(
+  cheapr::col_c(
+    sec,
+    start = csum_(c_(1L, count_(sys$id)$count))[1:17],
+    end = lead_(csum_(c_(1L, count_(sys$id)$count))[1:17], fill = 119L) - 1L,
+    systems = count_(sys$id)$count
+  )
+)
+
+gv_(sys, "id") <- irow_(sys)
+
+sys |> print(n = Inf)
+
+E <- ss_(s, x$Tables$axis %==% 2L, c("ss", "section", "code"))
+
+av_(E, id = runs_(E$ss)) |> collapse::fcount(ss) |> print(n = Inf)
+
+count_(s$id) |> collapse::qTBL()
+
+s <- join_(s, sys, on = c("id", "code", "ss"))
+s |> print(n = Inf)
+count_(join_(s, sys, on = c("id", "code"))$id)
+av_(sys, tables = count_(s$id)$count)
+collapse::qTBL(
+  cheapr::col_c(
+    sys,
+    start = csum_(c_(1L, count_(s$id)$count)),
+    end = lead_(csum_(c_(1L, count_(s$id)$count))) - 1L,
+    tables = count_(s$id)$count
+  )
+) |>
+  print(n = Inf)
 
 ss_(
   x$Tables,
@@ -26,7 +75,7 @@ sec <- uniq_(ss_(
   x$Tables$axis %==% 1L,
   colmatch(x$Tables, c("axis", "title", "code", "label"))
 ))
-av_(sec) <- name_(list(srow_(sec)), "id")
+av_(sec) <- name_(list(irow_(sec)), "id")
 
 sys <- uniq_(ss_(
   x$Tables,
@@ -36,7 +85,7 @@ sys <- uniq_(ss_(
 av_(sys) <- name_(list(fill_(if_(sys$axis == 1L, sys$code, NA))), "section")
 av_(sys) <- name_(list(runs_(sys$section)), "id")
 sys <- ss_(sys, sys$axis %!=% 1L)
-av_(sys) <- name_(list(srow_(sys)), "sysid")
+av_(sys) <- name_(list(irow_(sys)), "sysid")
 sys <- sys |>
   collapse::gby(id) |>
   collapse::mtt(
@@ -65,7 +114,7 @@ sec <- ss_(
   colnames(x) %!iin% c("axis", "title", "table")
 ) |>
   uniq_()
-sec <- av_(sec, section = srow_(sec))
+sec <- av_(sec, section = irow_(sec))
 
 sys <- uniq_(ss_(x$Tables, x$Tables$axis %iin% 1:2))
 sys <- av_(
