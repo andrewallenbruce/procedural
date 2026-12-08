@@ -1,8 +1,8 @@
 library(tibble)
 # Section("X")@child
 
-x <- process_tables2()
-x
+x <- process_tables()
+x$Tables
 
 ss_(
   x$Tables,

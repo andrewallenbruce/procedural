@@ -1,11 +1,11 @@
 #' @noRd
-process_tables2 <- function() {
+process_tables <- function(extra = FALSE) {
   x <- load_parquet("tables")
 
   x <- ss_(
     x,
     x$field %!=% "definition",
-    colmatch(x, c("field", "value", "entity", "source"))
+    c("field", "value", "entity", "source")
   )
 
   gv_(x, "field") <- cheapr::val_replace(
@@ -20,9 +20,9 @@ process_tables2 <- function() {
 
   x <- av_(
     x,
-    .id = srow_(x),
+    id = srow_(x),
     table = csum_(x$FIELD == "pos" & x$VALUE == "1" & x$ENTITY == "axis"),
-    .head = as.integer(x$ENTITY == "axis")
+    head = as.integer(x$ENTITY == "axis")
   ) |>
     collapse::gby(table) |>
     collapse::mtt(row = csum_(SOURCE == "pcsRow/@codes")) |>
@@ -31,18 +31,18 @@ process_tables2 <- function() {
       cell = lead_(csum_(SOURCE == "pcsRow/axis/@values"))
     ) |>
     collapse::fungroup() |>
-    corder_(c(".head", ".id", "table", "row", "cell"))
+    corder_(c("head", "id", "table", "row", "cell"))
 
   # Tables ------------------------------------------------------------------
 
-  heads <- ss_(x, x$.head %==% 1L, colmatch(x, c("table", "FIELD", "VALUE"))) |>
+  heads <- ss_(x, x$head %==% 1L, c("table", "FIELD", "VALUE")) |>
     collapse::gby(table) |>
-    collapse::mtt(.pos = csum_(FIELD == "pos")) |>
+    collapse::mtt(axis = csum_(FIELD == "pos")) |>
     collapse::fungroup() |>
-    corder_(c("table", ".pos"))
+    corder_(c("table", "axis"))
 
   heads <- cheapr::col_c(
-    ss_(heads, heads$FIELD %==% "title", cols_(heads, "FIELD", TRUE)) |>
+    ss_(heads, heads$FIELD %==% "title", c("table", "axis", "VALUE")) |>
       name_(c("table", "axis", "title")),
     code = ss_(heads, heads$FIELD %==% "code")$VALUE,
     label = ss_(heads, heads$FIELD %==% "label")$VALUE
@@ -51,27 +51,28 @@ process_tables2 <- function() {
 
   # Rows|Cells --------------------------------------------------------------
 
-  tails <- ss_(x, x$.head %==% 0L, cols_(x, c(".head", "ENTITY"), TRUE))
+  tails <- ss_(x, x$head %==% 0L, cols_(x, c("head", "ENTITY"), TRUE))
 
-  ## No. of Codes in each Row
+  if (extra) {
+    ## No. of Codes in each Row
+    CODES <- ss_(
+      tails,
+      tails$FIELD %==% "codes",
+      c("table", "row", "VALUE")
+    )
+    collapse::setrename(CODES, VALUE = "codes")
+    collapse::settfmv(CODES, "codes", as.integer)
 
-  CODES <- ss_(
-    tails,
-    tails$FIELD %==% "codes",
-    colmatch(tails, c("table", "row", "VALUE"))
-  )
-  collapse::setrename(CODES, VALUE = "codes")
-  collapse::settfmv(CODES, "codes", as.integer)
+    ## No. of Values in each Cell
 
-  ## No. of Values in each Cell
-
-  VALUES <- ss_(
-    tails,
-    tails$FIELD %==% "values",
-    colmatch(tails, c("table", "row", "cell", "VALUE"))
-  )
-  collapse::setrename(VALUES, VALUE = "codes")
-  collapse::settfmv(VALUES, "codes", as.integer)
+    VALUES <- ss_(
+      tails,
+      tails$FIELD %==% "values",
+      c("table", "row", "cell", "VALUE")
+    )
+    collapse::setrename(VALUES, VALUE = "codes")
+    collapse::settfmv(VALUES, "codes", as.integer)
+  }
 
   # tails -------------------------------------------------------------------
   tails <- ss_(
@@ -94,12 +95,13 @@ process_tables2 <- function() {
   tails <- ss_(
     tails,
     whichnotNA_(tails$code),
-    colmatch(
-      tails,
-      c("table", "row", "cell", "axis", "title", "code", "value")
-    )
+    c("table", "row", "cell", "axis", "title", "code", "value")
   )
   collapse::settfmv(tails, "axis", as.integer)
+
+  if (!extra) {
+    return(list(Tables = heads, Rows = tails))
+  }
 
   list(
     Tables = heads,
