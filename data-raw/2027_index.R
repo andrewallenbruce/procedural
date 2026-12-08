@@ -14,18 +14,18 @@
 library(tibble)
 
 x <- process_index()
-i <- ss_(x$none, which_na_(x$none$value))$entry
-ss_(x$none, which_na_(x$none$value))
+i <- ss_(x$none, whichNA_(x$none$value))$entry
+ss_(x$none, whichNA_(x$none$value))
 ss_(x$none, x$none$entry %iin% i)
 x$none$action <- if_(
   !isna_(x$non$code),
-  p0_(x$non$act, p0_(" <[", x$non$code, "]>")),
+  p_(x$non$act, p_(" <[", x$non$code, "]>")),
   x$non$act
 )
 
 codes <- ss_(x$lvl$`1`, grep("::", x$lvl$`1`$field, fixed = TRUE))
 act <- ss_(x$lvl$`1`, grep("::", x$lvl$`1`$field, fixed = TRUE, invert = TRUE))
-i_title <- funique_(ss_(x$lvl$`1`, x$lvl$`1`$field %==% "title")$entry)
+i_title <- uniq_(ss_(x$lvl$`1`, x$lvl$`1`$field %==% "title")$entry)
 
 s <- ss_(x$lvl$`1`, x$lvl$`1`$entry %iin% i_title) |> collapse::rsplit(~field)
 
@@ -41,7 +41,7 @@ codes <- ss_(x$lvl$`1`, grep("::", x$lvl$`1`$field, fixed = TRUE)) |>
     "code",
     "term"
   )) |>
-  collapse::roworderv(c("letter", "entry", "row"))
+  rorder_(c("letter", "entry", "row"))
 
 act <- ss_(
   x$lvl$`1`,
@@ -50,7 +50,7 @@ act <- ss_(
   collapse::rnm(field = "act") |>
   collapse::mtt(uid = p0_(entry, letter, lid)) |>
   collapse::slt(c("uid", "row", "entry", "letter", "act", "value", "term")) |>
-  collapse::roworderv(c("letter", "entry", "row"))
+  rorder_(c("letter", "entry", "row"))
 
 lvl_1 <- collapse::join(
   lv1_2,
@@ -61,7 +61,7 @@ lvl_1 <- collapse::join(
   overid = 0L,
   verbose = 0L
 ) |>
-  collapse::colorderv(c(
+  corder_(c(
     "row",
     "letter",
     "entry",
@@ -73,7 +73,7 @@ lvl_1 <- collapse::join(
   ))
 lvl_1 <- ss_(lvl_1, col = colnames(lvl_1) %!iin% c("uid"))
 
-funique_(lvl_1$act) |> print(n = 300)
+uniq_(lvl_1$act) |> print(n = 300)
 
 collapse::rsplit(lvl_1, ~letter)
 
@@ -109,16 +109,14 @@ xG <- ss_(xG, xG$source %!=% "mainTerm/title", c(3L, 1L, 2L, 5:7))
 # collapse::ss(xG, xG$field %==% "level") |> _$value |> cheapr::unique_()
 
 # Split Entries with and without levels -----------------------------------
-has_level <- collapse::ss(xG, xG$field %==% "level") |>
+has_level <- ss_(xG, xG$field %==% "level") |>
   _$entry |>
-  cheapr::unique_()
-xG_level <- collapse::ss(xG, xG$entry %iin% has_level)
-collapse::ss(xG_level, xG_level$value %==% "2")
-collapse::ss(xG_level, xG_level$entry %iin% c(67L, 103L)) |> print(n = Inf)
-xG <- collapse::ss(xG, xG$entry %!iin% has_level)
-
-
-cheapr::unique_(xG_level$field)
+  uniq_()
+xG_level <- ss_(xG, xG$entry %iin% has_level)
+ss_(xG_level, xG_level$value %==% "2")
+ss_(xG_level, xG_level$entry %iin% c(67L, 103L)) |> print(n = Inf)
+xG <- ss_(xG, xG$entry %!iin% has_level)
+uniq_(xG_level$field)
 xG_level |> print(n = 100)
 
 # use_data ----------------------------------------------------------------

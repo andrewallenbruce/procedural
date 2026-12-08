@@ -166,7 +166,7 @@ Section := S7::new_class(
           return()
         }
         x <- process_tables2()$Tables
-        funique_(ss_(
+        uniq_(ss_(
           x,
           x$table %in%
             ss_(

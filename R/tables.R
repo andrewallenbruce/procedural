@@ -17,7 +17,7 @@ NULL
 section <- function(code = NULL) {
   x <- procedural::pcs_tables
   ss_(x, x[["pos"]] %==% 1L) |>
-    funique_(cols = c("pos", "title", "code", "label"))
+    uniq_(cols = c("pos", "title", "code", "label"))
 }
 
 #' @export
@@ -25,7 +25,7 @@ section <- function(code = NULL) {
 system <- function(code = NULL) {
   x <- procedural::pcs_tables
   ss_(x, x[["pos"]] %iin% 1:2) |>
-    funique_(cols = c("pos", "title", "code", "label"))
+    uniq_(cols = c("pos", "title", "code", "label"))
 }
 
 #' @export

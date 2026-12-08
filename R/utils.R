@@ -4,7 +4,7 @@ all_ <- function(x) {
 }
 
 #' @noRd
-all_na_ <- function(x) {
+allNA_ <- function(x) {
   collapse::allNA(x)
 }
 
@@ -47,6 +47,17 @@ cols_ <- function(x, col, negate = FALSE) {
 }
 
 #' @noRd
+corder_ <- function(
+  x,
+  columns = collapse::radixorder(names(x)),
+  pos = "front",
+  regex = FALSE,
+  ...
+) {
+  collapse::colorderv(X = x, neworder = columns, pos = pos, regex = regex, ...)
+}
+
+#' @noRd
 count_ <- function(x, ...) {
   cheapr::counts(x = x, ...)
 }
@@ -59,11 +70,6 @@ csum_ <- function(x, ...) {
 #' @noRd
 fill_ <- function(.data, ...) {
   vctrs::vec_fill_missing(x = .data, ...)
-}
-
-#' @noRd
-funique_ <- function(x, ...) {
-  collapse::funique(x, ...)
 }
 
 #' @noRd
@@ -133,7 +139,12 @@ nrow_ <- function(x) {
 }
 
 #' @noRd
-p0_ <- function(..., sep = "", collapse = NULL, .args = NULL) {
+srow_ <- function(x) {
+  collapse::seq_row(x)
+}
+
+#' @noRd
+p_ <- function(..., sep = "", collapse = NULL, .args = NULL) {
   cheapr::paste_(..., sep = sep, collapse = collapse, .args = .args)
 }
 
@@ -148,8 +159,13 @@ rbind_ <- function(..., id = NULL, use_names = TRUE, fill_in = FALSE) {
 }
 
 #' @noRd
-rorderv_ <- function(x, columns = NULL, ...) {
+rorder_ <- function(x, columns = NULL, ...) {
   collapse::roworderv(X = x, cols = columns, ...)
+}
+
+#' @noRd
+runs_ <- function(.data, ...) {
+  vctrs::vec_identify_runs(x = .data)
 }
 
 #' @noRd
@@ -163,11 +179,21 @@ un_ <- function(x) {
 }
 
 #' @noRd
+uniq_ <- function(x, ...) {
+  collapse::funique(x, ...)
+}
+
+#' @noRd
 whichv_ <- function(x, negate = FALSE) {
   collapse::whichv(x = x, value = TRUE, invert = negate)
 }
 
 #' @noRd
-which_na_ <- function(x, negate = FALSE) {
+whichNA_ <- function(x, negate = FALSE) {
   collapse::whichNA(x = x, invert = negate)
+}
+
+#' @noRd
+whichnotNA_ <- function(x, negate = FALSE) {
+  whichNA_(x = x, negate = TRUE)
 }

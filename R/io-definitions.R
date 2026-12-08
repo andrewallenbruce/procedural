@@ -71,7 +71,7 @@ map_definitions_file <- function(x) {
 
   x <- ss_(x, x$entity %!=% "axis")
   x <- av_(x, entry = x$entity == "axis/terms/title")
-  x <- av_(x, run = vctrs::vec_identify_runs(x$entry))
+  x <- av_(x, run = runs_(x$entry))
 
   runs <- count_(pull_(ss_(x, x$entry), "run"))
   runs <- pull_(ss_(runs, runs$count > 1L), "key")
@@ -83,11 +83,11 @@ map_definitions_file <- function(x) {
     x <- rbind_(
       x,
       collapse::gby(xrun, run) |>
-        collapse::mtt(value = p0_(value, collapse = " | ")) |>
-        funique_(cols = "run") |>
+        collapse::mtt(value = p_(value, collapse = " | ")) |>
+        uniq_(cols = "run") |>
         collapse::fungroup()
     ) |>
-      rorderv_("run")
+      rorder_("run")
   }
 
   gv_(x, c("run", "entry", "entity")) <- NULL
@@ -107,11 +107,11 @@ process_includes <- function() {
     ss_(x, x$entry %!iin% i),
     ss_(x, x$entry %iin% i) |>
       collapse::gby(entry, term) |>
-      collapse::mtt(includes = p0_(includes, collapse = " | ")) |>
+      collapse::mtt(includes = p_(includes, collapse = " | ")) |>
       collapse::fungroup() |>
-      funique_()
+      uniq_()
   ) |>
-    rorderv_("entry")
+    rorder_("entry")
 }
 
 #' @noRd

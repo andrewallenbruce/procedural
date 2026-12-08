@@ -12,7 +12,7 @@ pkg_files <- function(ext = "parquet") {
   x <- split(x, sub(".*[.]([[:alnum:]]+)$", "\\1", x))
   if (!is.null(ext)) {
     i <- match_(ext, names(x))
-    if (all_na_(i)) {
+    if (allNA_(i)) {
       stop(sprintf("No `.%s` files found", ext))
     }
     x <- x[[i]]
@@ -32,7 +32,7 @@ load_parquet <- function(
 ) {
   parq_ <- pkg_files("parquet")
   prof_ <- rlang::arg_match(profile)
-  patt_ <- p0_("icd10pcs_", prof_)
+  patt_ <- p_("icd10pcs_", prof_)
   path_ <- grep(patt_, parq_, value = TRUE, perl = TRUE)
   if (length(path_) != 1L) {
     stop(sprintf("%d paths returned; Load one at a time", length(path_)))
@@ -55,7 +55,7 @@ split_order <- function(x) {
     name_(c("table", "code")) |>
     purrr::map(\(x) gv_(x, c("table", "code", "description")))
 
-  x$code <- av_(x$code, id = collapse::seq_row(x$code))
+  x$code <- av_(x$code, id = srow_(x$code))
   collapse::setrename(x$table, table = "id", code = "table")
 
   x$table <- join_(
@@ -69,7 +69,7 @@ split_order <- function(x) {
       collapse::tfmv(c("id", "start", "end"), as.integer),
     on = "id"
   ) |>
-    collapse::colorderv(c(
+    corder_(c(
       "id",
       "table",
       "description",
@@ -82,29 +82,44 @@ split_order <- function(x) {
 
   x$system <- collapse::qTBL(
     cheapr::col_c(
-      id = as.integer(collapse::groupid(substr(x$table$table, 1L, 2L))),
+      id = runs_(substr(x$table$table, 1L, 2L)),
       system = substr(x$table$table, 1L, 2L)
     )
   )
 
-  x$system <- funique_(x$system) |> av_(tables = count_(x$system$id)$count)
+  x$system <- uniq_(x$system) |> av_(tables = count_(x$system$id)$count)
   x$system <- av_(x$system, start = csum_(c_(1L, x$system$tables))[1:118])
   x$system <- av_(x$system, end = lead_(x$system$start) - 1L) |>
     gv_(c("id", "system", "start", "end", "tables"))
 
+  i <- nrow_(x$system)
+
+  x$system$end[i] <- x$system$start[i] + x$system$tables[i] - 1L
+
   x$section <- collapse::qTBL(
     cheapr::col_c(
-      id = as.integer(collapse::groupid(substr(x$system$system, 1L, 1L))),
+      id = runs_(substr(x$system$system, 1L, 1L)),
       section = substr(x$system$system, 1L, 1L)
     )
   )
 
-  x$section <- funique_(x$section) |> av_(systems = count_(x$section$id)$count)
+  x$section <- uniq_(x$section) |> av_(systems = count_(x$section$id)$count)
   x$section <- av_(x$section, start = csum_(c_(1L, x$section$systems))[1:17])
   x$section <- av_(x$section, end = lead_(x$section$start) - 1L) |>
     gv_(c("id", "section", "start", "end", "systems"))
 
-  return(x)
+  i <- nrow_(x$section)
+
+  x$section$end[i] <- x$section$start[i] + x$section$systems[i] - 1L
+
+  list(
+    section = x$section,
+    system = x$system,
+    table = x$table,
+    row = NA_integer_,
+    cell = NA_integer_,
+    code = x$code
+  )
 }
 
 #' @noRd
@@ -112,7 +127,7 @@ process_conversion <- function() {
   x <- load_parquet("conversion")
   m <- if_(isna_(x$mday_effective), x$comment, x$mday_effective)
   m <- gsub(".", "-", m, fixed = TRUE)
-  m <- p0_(x$year_effective, "-", m)
+  m <- p_(x$year_effective, "-", m)
   x <- av_(x, date_effective = as.Date(m, format = "%Y-%m-%d"))
 
   collapse::setrename(

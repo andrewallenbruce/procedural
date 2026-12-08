@@ -30,7 +30,7 @@ gv_(x, "field") <- cheapr::val_match(
 )
 x |> print(n = 100)
 av_(x, table = csum_(x$field))
-x <- ss_(x, x$table %iin% funique_(ss_(x, x$field %==% "definition")$table))
+x <- ss_(x, x$table %iin% uniq_(ss_(x, x$field %==% "definition")$table))
 x <- ss_(
   x,
   intersect(x$entity %==% "axis", x$field %!iin% c("values", "title")),

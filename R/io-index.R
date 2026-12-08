@@ -30,7 +30,7 @@ index_init <- function() {
     cols_(x, "entity", TRUE)
   )
 
-  av_(x, row = collapse::seq_row(x)) |>
+  av_(x, row = srow_(x)) |>
     collapse::gby(entry) |>
     collapse::mtt(
       level = fill_(level),
@@ -56,15 +56,15 @@ index_no_levels <- function(x) {
   x <- ss_(
     x,
     cheapr::intersect_(
-      which_na_(x$level),
-      which_na_(x$lid),
+      whichNA_(x$level),
+      whichNA_(x$lid),
       dups = FALSE
     ),
     cols_(x, c("level", "lid", "source"), TRUE)
   )
 
   i <- count_(x$entry)
-  i <- funique_(ss_(i, i$count > 1L)$key)
+  i <- uniq_(ss_(i, i$count > 1L)$key)
 
   single <- ss_(x, x$entry %!iin% i)
   multi <- ss_(x, x$entry %iin% i)
@@ -94,7 +94,7 @@ index_no_levels <- function(x) {
   )
 
   collapse::setrename(x, field = "tag")
-  rorderv_(x, c("row", "letter", "entry"))
+  rorder_(x, c("row", "letter", "entry"))
 }
 
 #' @noRd
@@ -102,8 +102,8 @@ index_with_levels <- function(x) {
   x <- ss_(
     x,
     cheapr::intersect_(
-      which_na_(x$level, TRUE),
-      which_na_(x$lid, TRUE),
+      whichnotNA_(x$level),
+      whichnotNA_(x$lid),
       dups = FALSE
     ),
     cols_(x, "source", TRUE)
@@ -121,19 +121,19 @@ index_with_levels <- function(x) {
     )
   )
 
-  i4 <- funique_(ss_(x, x$level %==% 4L)$entry)
+  i4 <- uniq_(ss_(x, x$level %==% 4L)$entry)
   lvl_4 <- ss_(x, x$entry %iin% i4)
   non_4 <- ss_(x, x$entry %!iin% i4)
 
-  i3 <- funique_(ss_(non_4, non_4$level %==% 3L)$entry)
+  i3 <- uniq_(ss_(non_4, non_4$level %==% 3L)$entry)
   lvl_3 <- ss_(non_4, non_4$entry %iin% i3)
   non_3 <- ss_(non_4, non_4$entry %!iin% i3)
 
-  i2 <- funique_(ss_(non_3, non_3$level %==% 2L)$entry)
+  i2 <- uniq_(ss_(non_3, non_3$level %==% 2L)$entry)
   lvl_2 <- ss_(non_3, non_3$entry %iin% i2)
   non_2 <- ss_(non_3, non_3$entry %!iin% i2)
 
-  i1 <- funique_(ss_(non_2, non_2$level %==% 1L)$entry)
+  i1 <- uniq_(ss_(non_2, non_2$level %==% 1L)$entry)
   lvl_1 <- ss_(non_2, non_2$entry %iin% i1)
   lvl_1 <- ss_(lvl_1, lvl_1$field %!=% "Level", cols_(lvl_1, "level", TRUE))
 
