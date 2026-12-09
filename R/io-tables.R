@@ -1,5 +1,5 @@
 #' @noRd
-process_table_head <- function(x) {
+process_head <- function(x) {
   x <- ss_(x, x$head, c("table", "FIELD", "VALUE"))
   x <- av_(x, axis = fill_(if_(x$FIELD == "pos", x$VALUE, NA)))
   x <- ss_(x, x$FIELD %!=% "pos")
@@ -13,7 +13,7 @@ process_table_head <- function(x) {
 }
 
 #' @noRd
-process_table_tail <- function(x) {
+process_tail <- function(x) {
   x <- ss_(x, !x$head, names(x) %!iin% c("head", "ENTITY"))
   x <- ss_(x, x$FIELD %!iin% c("codes", "values"), names(x) %!=% "SOURCE")
   x <- av_(x, axis = fill_(if_(x$FIELD == "pos", x$VALUE, NA)))
@@ -32,7 +32,7 @@ process_table_tail <- function(x) {
 }
 
 #' @noRd
-process_table_extra <- function(x, tails) {
+process_extra <- function(x, tails) {
   x <- ss_(x, !x$head, names(x) %!iin% c("head", "ENTITY"))
 
   ## No. of Codes in each Row
@@ -59,6 +59,27 @@ process_table_extra <- function(x, tails) {
     values = VALUES,
     summary = SUMMARY
   )
+}
+
+#' @noRd
+process_section <- function(x, o) {
+  collapse::qTBL(cheapr::col_c(
+    uniq_(ss_(x, x$axis %==% 1L, c("axis", "title", "code", "label"))),
+    ss_(o$section, col = c("id", "start", "end", "systems"))
+  )) |>
+    corder_(c("id", "axis", "title", "code", "label"))
+}
+
+#' @noRd
+process_system <- function(x, o) {
+  x <- ss_(x, x$axis %iin% 1:2, c("axis", "title", "code", "label"))
+  x <- av_(x, section = fill_(if_(x$axis == 1L, x$code, NA_character_)))
+  x <- av_(x, system = p_(x$section, x$code))
+  x <- ss_(x, x$axis %!=% 1L) |> uniq_()
+  x <- av_(x, id = runs_(x$section))
+  gv_(x, "id") <- irow_(x)
+  x <- join_(x, o$system, on = c("id", "system"))
+  corder_(x, c("id", "system", "section", "code"))
 }
 
 #' @noRd
@@ -97,16 +118,22 @@ process_tables <- function(extra = FALSE) {
     collapse::fungroup() |>
     corder_(c("head", "id", "table", "row", "cell"))
 
-  heads <- process_table_head(x)
+  o <- process_order()
+  h <- process_head(x)
 
-  tails <- process_table_tail(x)
+  result <- list(
+    Sections = process_section(h, o),
+    Systems = process_system(h, o),
+    Tables = h,
+    Rows = process_tail(x)
+  )
 
   if (!extra) {
-    return(list(Tables = heads, Rows = tails))
+    return(result)
   }
 
   cheapr::list_combine(
-    list(Tables = heads, Rows = tails),
-    process_table_extra(x, tails)
+    result,
+    process_extra(x, result$Rows)
   )
 }
