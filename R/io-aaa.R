@@ -27,7 +27,8 @@ load_parquet <- function(
     "tables",
     "definitions",
     "order",
-    "conversion"
+    "conversion",
+    "deviceAggregation"
   )
 ) {
   parq_ <- pkg_files("parquet")
@@ -38,6 +39,45 @@ load_parquet <- function(
     stop(sprintf("%d paths returned; Load one at a time", length(path_)))
   }
   nanoparquet::read_parquet(file = path_)
+}
+
+#' @noRd
+process_devices <- function() {
+  x <- ss_(
+    load_parquet("deviceAggregation"),
+    col = c("field", "value", "source")
+  )
+  i <- x$source == "aggregate/device"
+  x <- av_(x, id = csum_(i), device = fill_(if_(i, x$value, NA_character_)))
+  x <- ss_(x, x$source %!=% "aggregate/device")
+  i <- x$field == "operation"
+  x <- av_(x, operation = fill_(if_(i, x$value, NA_character_)))
+  x <- ss_(x, x$field %!=% "operation")
+
+  parents <- join_(
+    name_(
+      ss_(x, x$field %==% "parent/value", c("id", "value")),
+      c("id", "code")
+    ),
+    name_(ss_(x, x$field %==% "parent", c("id", "value")), c("id", "parent")),
+    on = "id"
+  )
+
+  parents <- join_(
+    name_(
+      ss_(x, x$source %==% "aggregate/bodySys", c("id", "value")),
+      c("id", "body_system")
+    ),
+    parents,
+    on = "id"
+  )
+
+  join_(
+    parents,
+    uniq_(ss_(x, col = c("id", "device", "operation"))),
+    on = "id"
+  ) |>
+    corder_(c("id", "code", "device", "operation", "parent", "body_system"))
 }
 
 #' @noRd
@@ -88,7 +128,7 @@ split_order <- function(x) {
   )
 
   x$system <- uniq_(x$system) |> av_(tables = count_(x$system$id)$count)
-  x$system <- av_(x$system, start = csum_(c_(1L, x$system$tables))[1:118])
+  x$system <- av_(x$system, start = csum_(c_(1L, x$system$tables))[irow_(x$system)])
   x$system <- av_(x$system, end = lead_(x$system$start) - 1L) |>
     gv_(c("id", "system", "start", "end", "tables"))
 
@@ -104,7 +144,7 @@ split_order <- function(x) {
   )
 
   x$section <- uniq_(x$section) |> av_(systems = count_(x$section$id)$count)
-  x$section <- av_(x$section, start = csum_(c_(1L, x$section$systems))[1:17])
+  x$section <- av_(x$section, start = csum_(c_(1L, x$section$systems))[irow_(x$section)])
   x$section <- av_(x$section, end = lead_(x$section$start) - 1L) |>
     gv_(c("id", "section", "start", "end", "systems"))
 
@@ -116,8 +156,6 @@ split_order <- function(x) {
     section = x$section,
     system = x$system,
     table = x$table,
-    row = NA_integer_,
-    cell = NA_integer_,
     code = x$code
   )
 }

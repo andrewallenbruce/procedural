@@ -29,17 +29,14 @@ definitions_file <- function() {
   x <- ss_(
     x,
     x$entity %!=% "section",
-    colmatch(
-      x,
-      c(
-        "section",
-        "axis",
-        "title",
-        "record_index",
-        "entity",
-        "field",
-        "value"
-      )
+    c(
+      "section",
+      "axis",
+      "title",
+      "record_index",
+      "entity",
+      "field",
+      "value"
     )
   )
   x <- collapse::rsplit(x, ~record_index)

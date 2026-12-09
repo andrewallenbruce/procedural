@@ -1,35 +1,24 @@
 #' @noRd
-pkg_files <- function(ext = NULL) {
-  x <- system.file("extdata", package = "procedural")
-  if (x == "") {
-    stop("No extdata found")
-  }
-  x <- list.files(x, full.names = TRUE, ignore.case = TRUE)
-  if (length(x) == 0L) {
-    stop("No files found")
-  }
-  # split by file path ext
-  x <- split(x, sub(".*[.]([[:alnum:]]+)$", "\\1", x))
-  if (!is.null(ext)) {
-    i <- match_(ext, names(x))
-    if (cheapr::all_na(i, recursive = FALSE)) {
-      stop(paste0("No files with extension `.", ext, "` found"))
-    }
-    x <- x[[i]]
-  }
-  return(x)
-}
-
-#' @noRd
-parse_xml <- function(profile = c("index", "tables", "definitions")) {
+parse_xml <- function(
+  profile = c("index", "tables", "definitions", "devices")
+) {
   xmls_ <- pkg_files(ext = "xml")
   prof_ <- rlang::arg_match(profile)
-  path_ <- grep(
-    paste0("icd10pcs_", prof_),
-    xmls_,
-    value = TRUE,
-    perl = TRUE
-  )
+  path_ <- if (prof_ == "devices") {
+    grep(
+      "icd10pcs_definitions",
+      xmls_,
+      value = TRUE,
+      perl = TRUE
+    )
+  } else {
+    grep(
+      paste0("icd10pcs_", prof_),
+      xmls_,
+      value = TRUE,
+      perl = TRUE
+    )
+  }
   if (is.null(path_) || length(path_) != 1L) {
     return(NULL)
   }
@@ -37,18 +26,20 @@ parse_xml <- function(profile = c("index", "tables", "definitions")) {
   collapse::ss(
     xmlrectr::rectangle_xml(
       file = path_,
-      xmlrectr::compile_xml_profile(
+      spec = xmlrectr::compile_xml_profile(
         profile = xmlrectr::xml_profile(
           rows = switch(
             prof_,
             index = "ICD10PCS.index/letter",
             tables = "ICD10PCS.tabular/pcsTable",
-            definitions = "ICD10PCS.definitions/section"
+            definitions = "ICD10PCS.definitions/section",
+            devices = "ICD10PCS.definitions/deviceAggregation"
           )
         ),
         sample = path_
       ),
-      parallel = TRUE
+      parallel = TRUE,
+      workers = 4L
     ),
     j = c(2L, 4:6, 8:14)
   )
