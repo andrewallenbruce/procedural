@@ -1,5 +1,11 @@
 # Changelog
 
+## procedural 0.0.1.9025
+
+- added missing `deviceAggregation` table from definitions file
+- renamed several helpers
+- `split_order`
+
 ## procedural 0.0.1.9024
 
 - updated `S7` to v1.0.1
