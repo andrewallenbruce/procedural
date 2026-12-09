@@ -1,7 +1,14 @@
 #' @noRd
-prop_scalar <- function(class, default = NULL) {
+prop_scalar <- function(
+  class,
+  getter = NULL,
+  setter = NULL,
+  default = NULL
+) {
   S7::new_property(
     class,
+    getter = getter,
+    setter = setter,
     validator = function(value) {
       if (!rlang::is_scalar_atomic(value)) {
         "must be a scalar atomic"
@@ -125,115 +132,3 @@ new_enum <- function(name, variants, default = NULL) {
     )
   )
 }
-
-# Section(value = "0")
-#' @noRd
-Section := S7::new_class(
-  properties = list(
-    axis = S7::new_property(
-      S7::class_integer,
-      getter = function(self) 1L
-    ),
-    value = S7::class_character,
-    label = S7::new_property(
-      S7::class_character,
-      getter = function(self) {
-        c_(
-          "Medical and Surgical",
-          "Obstetrics",
-          "Placement",
-          "Administration",
-          "Measurement and Monitoring",
-          "Extracorporeal or Systemic Assistance and Performance",
-          "Extracorporeal or Systemic Therapies",
-          "Osteopathic",
-          "Other Procedures",
-          "Chiropractic",
-          "Imaging",
-          "Nuclear Medicine",
-          "Radiation Therapy",
-          "Physical Rehabilitation and Diagnostic Audiology",
-          "Mental Health",
-          "Substance Abuse Treatment",
-          "New Technology"
-        )[match_(self@value, c(0:9, "B", "C", "D", "F", "G", "H", "X"))]
-      }
-    ),
-    child = S7::new_property(
-      S7::class_data.frame,
-      getter = function(self) {
-        if (isna_(self@label) || !length(self@label)) {
-          return()
-        }
-        x <- process_tables2()$Tables
-        uniq_(ss_(
-          x,
-          x$table %in%
-            ss_(
-              x,
-              whichv_(x$axis == self@axis & x$code == self@value)
-            )$table &
-            x$axis == 2L,
-          colmatch(x, c("code", "title", "label"))
-        ))
-      }
-    )
-  )
-)
-
-#' @noRd
-CodePCS := S7::new_class(
-  properties = list(
-    code = S7::class_character,
-    description = S7::class_character,
-    axes = S7::new_property(
-      S7::class_data.frame,
-      default = quote(data.frame(
-        axis = 1:7,
-        name = character(7L),
-        value = character(7L),
-        label = character(7L)
-      ))
-    ),
-    definitions = S7::new_property(
-      S7::class_data.frame,
-      default = quote(data.frame(
-        axis = integer(0L),
-        name = character(0L),
-        term = character(0L),
-        definition = character(0L)
-      ))
-    ),
-    includes = S7::new_property(
-      S7::class_data.frame,
-      default = quote(data.frame(
-        axis = integer(0L),
-        name = character(0L),
-        term = character(0L),
-        includes = character(0L)
-      ))
-    )
-  )
-  # ),
-  # validator = function(self) {
-  #   A <- length(self@code)
-  #   E <- 7L
-  #   if (A != E) {
-  #     cli::format_inline(
-  #       "{.arg @code} length must be {.val {E}} not {.val {A}}."
-  #     )
-  #     A <- length(self@description)
-  #     E <- 1L
-  #   } else if (A != E) {
-  #     cli::format_inline(
-  #       "{.arg @description} length must be {.val {A}} not {.val {E}}."
-  #     )
-  #     A <- nrow_(self@axes)
-  #     E <- 7L
-  #   } else if (A != E) {
-  #     cli::format_inline(
-  #       "{.arg @axes} must have {.val {A}} rows, not {.val {E}}."
-  #     )
-  #   }
-  # }
-)

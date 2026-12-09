@@ -93,6 +93,11 @@ if_ <- function(cond, then, otherwise) {
 }
 
 #' @noRd
+isect_ <- function(x, y) {
+  cheapr::intersect_(x, y, dups = FALSE)
+}
+
+#' @noRd
 isna_ <- function(x) {
   cheapr::is_na(x)
 }
