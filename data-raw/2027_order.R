@@ -1,8 +1,8 @@
 # usethis::use_data(pcs_order, overwrite = TRUE)
 
 library(tibble)
-
 o <- process_order()
+
 o$section
 o$system
 x <- process_tables()
