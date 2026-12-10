@@ -81,17 +81,17 @@ process_devices <- function() {
 }
 
 #' @noRd
-process_order <- function() {
+order_file <- function() {
   x <- load_parquet("order")
   collapse::setrename(x, description_long = "description")
   x <- av_(x, table = csum_(x$valid == 0L))
-  x <- gv_(x, cols_(x, "description_short", TRUE))
-  split_order(x)
+  gv_(x, cols_(x, "description_short", TRUE))
 }
 
 #' @noRd
-split_order <- function(x) {
-  x <- collapse::rsplit(x, ~valid) |>
+process_order <- function() {
+  x <- order_file() |>
+    collapse::rsplit(~valid) |>
     name_(c("table", "code")) |>
     purrr::map(\(x) gv_(x, c("table", "code", "description")))
 

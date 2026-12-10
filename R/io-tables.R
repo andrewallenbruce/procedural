@@ -73,13 +73,13 @@ process_section <- function(x, o) {
 #' @noRd
 process_system <- function(x, o) {
   x <- ss_(x, x$axis %iin% 1:2, c("axis", "title", "code", "label"))
-  x <- av_(x, section = fill_(if_(x$axis == 1L, x$code, NA_character_)))
-  x <- av_(x, system = p_(x$section, x$code))
+  x <- av_(
+    x,
+    system = p_(fill_(if_(x$axis == 1L, x$code, NA_character_)), x$code)
+  )
   x <- ss_(x, x$axis %!=% 1L) |> uniq_()
-  x <- av_(x, id = runs_(x$section))
-  gv_(x, "id") <- irow_(x)
-  x <- join_(x, o$system, on = c("id", "system"))
-  corder_(x, c("id", "system", "section", "code"))
+  x <- join_(av_(x, id = irow_(x)), o$system, on = c("id", "system"))
+  corder_(x, c("id", "axis", "title", "system"))
 }
 
 #' @noRd
@@ -120,12 +120,13 @@ process_tables <- function(extra = FALSE) {
 
   o <- process_order()
   h <- process_head(x)
+  r <- process_tail(x)
 
   result <- list(
     Sections = process_section(h, o),
     Systems = process_system(h, o),
-    Tables = h,
-    Rows = process_tail(x)
+    Tables = finalize_Tables(h, o, r),
+    Rows = r
   )
 
   if (!extra) {
@@ -135,5 +136,25 @@ process_tables <- function(extra = FALSE) {
   cheapr::list_combine(
     result,
     process_extra(x, result$Rows)
+  )
+}
+
+#' @noRd
+finalize_Tables <- function(x, o, r) {
+  collapse::setrename(x, id = "table")
+  x <- join_(x, ss_(o$table, col = c("id", "table")), on = "id")
+  x <- ss_(
+    x,
+    x$axis %==% 3L,
+    c("id", "axis", "title", "table", "code", "label")
+  )
+  x <- av_(x, rows = count_(ss_(r, r$axis %==% 4L, c("table"))$table)$count)
+  x <- av_(x, start = csum_(c_(1L, x$rows))[irow_(x)])
+  x <- av_(x, end = lead_(x$start) - 1L)
+  i <- nrow_(x)
+  x$end[i] <- x$start[i] + x$rows[i] - 1L
+  gv_(
+    x,
+    c("id", "axis", "title", "table", "code", "label", "start", "end", "rows")
   )
 }
