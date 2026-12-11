@@ -1,18 +1,18 @@
-# PCS Tabular XML
+# PCS Tables File
 
 *Last updated: 5 June 2011*
 
 ## Axes of Classification
 
-The 7 characters of a PCS code (called **Axes of Classification** in the PCS
-literature) have a consistent meaning, depending on the 1st character (called
-the `section`).
+The seven characters of a PCS code (called **Axes of Classification** in the PCS
+literature) have a consistent meaning, depending on the first character (called
+the Section).
 
-There will be a PCS table for each different combination of the first 3
+There will be a PCS table for each different combination of the first three
 characters, and each PCS table will be included in a `<pcsTable>` tag.
 
-The XML root section, after `<version>` and `<title>` tags, will just consist of
-`pcsTable` sections.
+The XML root section, after the `<version>` and `<title>` tags, will just
+consist of `<pcsTable>` sections.
 
 ```xml
 <ICD10PCS.tabular>
@@ -20,11 +20,12 @@ The XML root section, after `<version>` and `<title>` tags, will just consist of
   <title>2027 ICD-10-PCS Tables</title>
   <pcsTable>
 ```
-A PCS table will display the 3 values for the first 3 axes at the top, as they
-are by definition the same for all the codes represented by the table.
 
-In XML, these will be represented by `<axis>` tags, with `pos=` attributes
-`"1"`, `"2"` and `"3"`:
+A PCS table will display the three values for the first three axes at the top,
+as they are by definition the same for all the codes represented by the table.
+
+In XML, these will be represented by `<axis>` tags, with `<pos="_">` attributes
+`1`, `2` and `3`:
 
 ```xml
   <pcsTable> 
@@ -43,8 +44,8 @@ In XML, these will be represented by `<axis>` tags, with `pos=` attributes
     </axis>
 ```
 
-Each `<axis>` will contain a `<title>` with the meaning of the axis in the
-section and a `<label>` which gives the PCS value in its `code=` attribute
+Each `<axis>` contains a `<title>` with the meaning of the axis in the
+section and a `<label>` which gives the PCS value in its `<code="_">` attribute
 and the standard description of the value between the `<label>` brackets.
 
 > The 3rd axis, **Operation**, has a `<definition>` tag with the formal PCS
@@ -91,12 +92,15 @@ list is enclosed in a `<pcsRow>` tag:
     </pcsRow>
 ```
 
-Each `pcsRow` entry will have four `axis` tags, with `pos` 4, 5, 6 and 7 
-respectively. Each `axis` will have a title, which corresponds to the column 
-headings in the PDF (**Body Part**, **Approach**, **Device** and **Qualifier** 
-for section zero). 
+Each `<pcsRow>` entry will have four `<axis>` tags, with `<pos="_">` `4`, `5`,
+`6` and `7` respectively.
 
-Each `axis` will have one or more `label` tags, giving the PCS value in the 
-its `code` attribute and the standard description of the PCS value in its text 
-portion. All combination of labels, one for each axis, in a `pcsRow` section, 
-are valid PCS codes.
+Each `<axis>` will have a title, which corresponds to the column headings in the
+PDF (**Body Part**, **Approach**, **Device** and **Qualifier** for Section "0").
+
+Each `<axis>` will have one or more `<label>` tags, giving the PCS value in the
+its `<code="_">` attribute and the standard description of the PCS value in its
+text portion.
+
+All combination of labels, one for each axis, in a `<pcsRow>` section, are valid
+PCS codes.
