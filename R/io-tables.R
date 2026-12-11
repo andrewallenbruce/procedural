@@ -1,4 +1,61 @@
 #' @noRd
+process_tables <- function(extra = FALSE) {
+  x <- load_parquet("tables")
+
+  x <- ss_(
+    x,
+    x$field %!=% "definition",
+    c("field", "value", "entity", "source")
+  )
+
+  gv_(x, "field") <- cheapr::val_replace(
+    gv_(x, "field"),
+    "label/code",
+    "code"
+  )
+
+  collapse::setrename(x, toupper)
+
+  x <- ss_(x, which_not_(x$ENTITY == "axis" & x$FIELD == "values"))
+
+  x <- av_(
+    x,
+    id = irow_(x),
+    table = csum_(x$FIELD == "pos" & x$VALUE == "1" & x$ENTITY == "axis"),
+    head = x$ENTITY == "axis"
+  )
+
+  x <- collapse::gby(x, table) |>
+    collapse::mtt(row = csum_(SOURCE == "pcsRow/@codes")) |>
+    collapse::gby(row) |>
+    collapse::mtt(
+      cell = lead_(csum_(SOURCE == "pcsRow/axis/@values"))
+    ) |>
+    collapse::fungroup() |>
+    corder_(c("head", "id", "table", "row", "cell"))
+
+  o <- process_order()
+  h <- process_head(x)
+  r <- process_tail(x)
+
+  result <- list(
+    Sections = process_section(h, o),
+    Systems = process_system(h, o),
+    Tables = finalize_Tables(h, o, r),
+    Rows = r
+  )
+
+  if (!extra) {
+    return(result)
+  }
+
+  cheapr::list_combine(
+    result,
+    process_extra(x, result$Rows)
+  )
+}
+
+#' @noRd
 process_head <- function(x) {
   x <- ss_(x, x$head, c("table", "FIELD", "VALUE"))
   x <- av_(x, axis = fill_(if_(x$FIELD == "pos", x$VALUE, NA)))
@@ -80,63 +137,6 @@ process_system <- function(x, o) {
   x <- ss_(x, x$axis %!=% 1L) |> uniq_()
   x <- join_(av_(x, id = irow_(x)), o$system, on = c("id", "system"))
   corder_(x, c("id", "axis", "title", "system"))
-}
-
-#' @noRd
-process_tables <- function(extra = FALSE) {
-  x <- load_parquet("tables")
-
-  x <- ss_(
-    x,
-    x$field %!=% "definition",
-    c("field", "value", "entity", "source")
-  )
-
-  gv_(x, "field") <- cheapr::val_replace(
-    gv_(x, "field"),
-    "label/code",
-    "code"
-  )
-
-  collapse::setrename(x, toupper)
-
-  x <- ss_(x, which_not_(x$ENTITY == "axis" & x$FIELD == "values"))
-
-  x <- av_(
-    x,
-    id = irow_(x),
-    table = csum_(x$FIELD == "pos" & x$VALUE == "1" & x$ENTITY == "axis"),
-    head = x$ENTITY == "axis"
-  )
-
-  x <- collapse::gby(x, table) |>
-    collapse::mtt(row = csum_(SOURCE == "pcsRow/@codes")) |>
-    collapse::gby(row) |>
-    collapse::mtt(
-      cell = lead_(csum_(SOURCE == "pcsRow/axis/@values"))
-    ) |>
-    collapse::fungroup() |>
-    corder_(c("head", "id", "table", "row", "cell"))
-
-  o <- process_order()
-  h <- process_head(x)
-  r <- process_tail(x)
-
-  result <- list(
-    Sections = process_section(h, o),
-    Systems = process_system(h, o),
-    Tables = finalize_Tables(h, o, r),
-    Rows = r
-  )
-
-  if (!extra) {
-    return(result)
-  }
-
-  cheapr::list_combine(
-    result,
-    process_extra(x, result$Rows)
-  )
 }
 
 #' @noRd
