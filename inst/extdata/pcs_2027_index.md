@@ -43,24 +43,110 @@ tags, with a `<level>` attribute.
 A `<mainTerm>` or a `<term>` will contain a `<title>` representing the term
 text. It may then refer to other information in the document.
 
+```xml
+<mainTerm>
+      <title>Assistance</title>
+      <term level="1">
+        <title>Cardiac</title>
+        <term level="2">
+          <title>Continuous</title>
+          <term level="3">
+            <title>Output</title>
+            <term level="4">
+              <title>Balloon Pump</title>
+              <code>5A02210</code>
+            </term>
+            <term level="4">
+              <title>Blood Flow Modulator</title>
+              <code>5A0221E</code>
+            </term>
+            <term level="4">
+              <title>Impeller Pump</title>
+              <code>5A0221D</code>
+            </term>
+            <term level="4">
+              <title>Other Pump</title>
+              <code>5A02216</code>
+            </term>
+            <term level="4">
+              <title>Pulsatile Compression</title>
+              <code>5A02215</code>
+            </term>
+          </term>
+        </term>
+```
+
 ## Tags
 
-A "tab" tag contains the three-character identification of a PCS table.
+### Tab
 
-A "codes" tag starts with the three-character identification of a PCS table and
+A `<tab>` tag contains the three-character identification of a PCS table.
+
+```xml
+<mainTerm>
+  <title>Associating liver partition and portal vein ligation (ALPPS)</title>
+   <term level="1">
+    <see>Division, Hepatobiliary System and Pancreas<tab>0F8</tab></see>
+   </term>
+   <term level="1">
+    <see>Resection, Hepatobiliary System and Pancreas<tab>0FT</tab></see>
+   </term>
+</mainTerm>
+```
+### Codes
+
+A `<codes>` tag starts with the three-character identification of a PCS table and
 may contain further restrictions on the codes related to the term.
 
+```xml
+<mainTerm>
+  <title>Atmospheric Control</title>
+  <codes>6A0Z</codes>
+</mainTerm>
+```
+
 Documents which do not wish to direct the user any deeper than the table may
-display only the first three characters and thereby treat the "codes" tag the
-same as a "tab" tag.
+display only the first three characters and thereby treat the `<codes>` tag the
+same as a `<tab>` tag.
 
-The "code" tag refers to a single, complete, valid PCS code.
+```xml
+<term level="2">
+  <title>Upper</title>
+  <codes>DW1KBB</codes>
+</term>
+```
+### Code
 
-The "see" tag refers at least to a main term, and possibly (after commas) to
+The `<code>` tag refers to a single, complete, valid PCS code.
+
+```xml
+<mainTerm>
+  <title>ASTar(R)</title>
+  <code>XXE5X2A</code>
+</mainTerm>
+```
+### See
+
+The `<see>` tag refers at least to a main term, and possibly (after commas) to
 terms at lower levels.
 
-A "use" tag refers to synonyms used in the index, but which are not themselves
+```xml
+<mainTerm>
+  <title>Atezolizumab Antineoplastic</title>
+  <see>Introduction of substance in or on, Physiological Systems and Anatomical Regions<tab>3E0</tab></see>
+</mainTerm>
+```
+### Use
+
+A `<use>` tag refers to synonyms used in the index, but which are not themselves
 main terms.
+
+```xml
+<mainTerm>
+  <title>Assurant (Cobalt) stent</title>
+  <use>Intraluminal Device</use>
+</mainTerm>
+```
 
 Not all terms will have one of these references. Terms with or without
 references may contain subterms.
