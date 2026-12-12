@@ -49,10 +49,7 @@ process_tables <- function(extra = FALSE) {
     return(result)
   }
 
-  cheapr::list_combine(
-    result,
-    process_extra(x, result$Rows)
-  )
+  cheapr::list_combine(result, process_extra(x, r))
 }
 
 #' @noRd
@@ -122,7 +119,7 @@ process_extra <- function(x, tails) {
 process_section <- function(x, o) {
   collapse::qTBL(cheapr::col_c(
     uniq_(ss_(x, x$axis %==% 1L, c("axis", "title", "code", "label"))),
-    ss_(o$section, col = c("id", "start", "end", "systems"))
+    ss_(o$Sections, col = c("id", "start", "end", "systems"))
   )) |>
     corder_(c("id", "axis", "title", "code", "label"))
 }
@@ -135,14 +132,14 @@ process_system <- function(x, o) {
     system = p_(fill_(if_(x$axis == 1L, x$code, NA_character_)), x$code)
   )
   x <- ss_(x, x$axis %!=% 1L) |> uniq_()
-  x <- join_(av_(x, id = irow_(x)), o$system, on = c("id", "system"))
+  x <- join_(av_(x, id = irow_(x)), o$Systems, on = c("id", "system"))
   corder_(x, c("id", "axis", "title", "system"))
 }
 
 #' @noRd
 finalize_Tables <- function(x, o, r) {
   collapse::setrename(x, id = "table")
-  x <- join_(x, ss_(o$table, col = c("id", "table")), on = "id")
+  x <- join_(x, ss_(o$Tables, col = c("id", "table")), on = "id")
   x <- ss_(
     x,
     x$axis %==% 3L,
