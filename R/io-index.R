@@ -1,7 +1,10 @@
 #' @noRd
 process_index <- function() {
   x <- index_file()
-  list(none = index_none(x), level = index_levels(x))
+  cheapr::list_combine(
+    list(NONE = index_none(x)),
+    index_levels(x)
+  )
 }
 
 #' @noRd
@@ -95,6 +98,12 @@ entry_ <- function(x, l) {
 }
 
 #' @noRd
+tag_ <- function(x) {
+  collapse::setrename(x, field = "tag")
+  ss_(x, x$tag %!=% "Level")
+}
+
+#' @noRd
 index_levels <- function(x) {
   x <- ss_(
     x,
@@ -128,12 +137,7 @@ index_levels <- function(x) {
   L2 <- ss_(N3, N3$entry %iin% i)
   N2 <- ss_(N3, N3$entry %!iin% i)
 
-  L1 <- ss_(N2, N2$entry %iin% entry_(N2, 1L), names(L1) %!=% "level")
+  L1 <- ss_(N2, N2$entry %iin% entry_(N2, 1L), names(L2) %!=% "level")
 
-  list(
-    L1 = ss_(L1, L1$field %!=% "Level"),
-    L2 = ss_(L2, L2$field %!=% "Level"),
-    L3 = ss_(L3, L3$field %!=% "Level"),
-    L4 = ss_(L4, L4$field %!=% "Level")
-  )
+  list(L1 = tag_(L1), L2 = tag_(L2), L3 = tag_(L3), L4 = tag_(L4))
 }
