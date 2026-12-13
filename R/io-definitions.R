@@ -46,7 +46,7 @@ definitions_file <- function() {
   x <- av_(x, entry = csum_(x$field == "value"))
   collapse::settfmv(x, "axis", as.integer)
 
-  term <- ss_(x, x$field %==% "value", colnames(x) %!=% "field")
+  term <- ss_(x, x$field %==% "value", names(x) %!=% "field")
   collapse::setrename(term, value = "term")
 
   x <- join_(
