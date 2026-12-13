@@ -8,11 +8,7 @@ process_tables <- function(extra = FALSE) {
     c("field", "value", "entity", "source")
   )
 
-  gv_(x, "field") <- cheapr::val_replace(
-    gv_(x, "field"),
-    "label/code",
-    "code"
-  )
+  gv_(x, "field") <- replace_(gv_(x, "field"), "label/code", "code")
 
   collapse::setrename(x, toupper)
 

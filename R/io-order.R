@@ -38,11 +38,7 @@ process_order <- function() {
   # Create Rows -------------------------------------------------------------
   U <- uniq_(substr(x$Codes$code, 1L, 4L))
 
-  x$Rows <- collapse::qTBL(
-    cheapr::fast_df(
-      .args = list(id = seq_along(U), row = U, table = runs_(substr(U, 1L, 3L)))
-    )
-  )
+  x$Rows <- fdf_(id = seq_along(U), row = U, table = runs_(substr(U, 1L, 3L)))
 
   # Complete Tables ---------------------------------------------------------
   x$Tables <- av_(x$Tables, rows = count_(x$Rows$table)$count, where = "end")
@@ -62,11 +58,7 @@ process_order <- function() {
   # Create Cells ------------------------------------------------------------
   U <- uniq_(substr(x$Codes$code, 1L, 5L))
 
-  x$Cells <- collapse::qTBL(
-    cheapr::fast_df(
-      .args = list(id = seq_along(U), cell = U, row = runs_(substr(U, 1L, 4L)))
-    )
-  )
+  x$Cells <- fdf_(id = seq_along(U), cell = U, row = runs_(substr(U, 1L, 4L)))
 
   # Complete Rows -----------------------------------------------------------
   x$Rows <- av_(x$Rows, cells = count_(x$Cells$row)$count, where = "end")
@@ -86,11 +78,7 @@ process_order <- function() {
   # Create Atoms ------------------------------------------------------------
   U <- uniq_(substr(x$Codes$code, 1L, 6L))
 
-  x$Atoms <- collapse::qTBL(
-    cheapr::fast_df(
-      .args = list(id = seq_along(U), atom = U, cell = runs_(substr(U, 1L, 5L)))
-    )
-  )
+  x$Atoms <- fdf_(id = seq_along(U), atom = U, cell = runs_(substr(U, 1L, 5L)))
 
   # Complete Cells ----------------------------------------------------------
   x$Cells <- av_(x$Cells, atoms = count_(x$Atoms$cell)$count, where = "end")
@@ -127,9 +115,7 @@ process_order <- function() {
   # Create Systems ----------------------------------------------------------
   U <- substr(x$Tables$table, 1L, 2L)
 
-  x$Systems <- collapse::qTBL(cheapr::fast_df(
-    .args = list(id = runs_(U), system = U)
-  ))
+  x$Systems <- fdf_(id = runs_(U), system = U)
 
   x$Systems <- av_(
     uniq_(x$Systems),
@@ -150,9 +136,7 @@ process_order <- function() {
   # Create Sections ---------------------------------------------------------
   U <- substr(x$Systems$system, 1L, 1L)
 
-  x$Sections <- collapse::qTBL(cheapr::fast_df(
-    .args = list(id = runs_(U), section = U)
-  ))
+  x$Sections <- fdf_(id = runs_(U), section = U)
 
   x$Sections <- av_(
     uniq_(x$Sections),

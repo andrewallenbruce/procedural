@@ -1,14 +1,11 @@
 #' @noRd
 process_index <- function() {
-  x <- index_init()
-  list(
-    none = index_no_levels(x),
-    level = index_with_levels(x)
-  )
+  x <- index_file()
+  list(none = index_none(x), level = index_levels(x))
 }
 
 #' @noRd
-index_init <- function() {
+index_file <- function() {
   x <- gv_(load_parquet("index"), c("entity", "field", "value", "source"))
   # create letter/entry/term columns ----------------------------------------
   x <- av_(
@@ -22,12 +19,8 @@ index_init <- function() {
   # filter rows/remove column -----------------------------------------------
   x <- ss_(
     x,
-    cheapr::intersect_(
-      x$entity %!=% "letter",
-      x$source %!=% "mainTerm/title",
-      dups = FALSE
-    ),
-    cols_(x, "entity", TRUE)
+    isect_(x$entity %!=% "letter", x$source %!=% "mainTerm/title"),
+    names(x) %!=% "entity"
   )
 
   av_(x, row = irow_(x)) |>
@@ -46,21 +39,37 @@ index_init <- function() {
       "lid",
       "field",
       "value",
-      "term",
-      "source"
+      "term"
     ))
+}
+#' @noRd
+slicei_ <- function(x, out = FALSE) {
+  what <- c("use", "see")
+
+  x <- ss_(
+    x,
+    if (out) x$field %!iin% what else x$field %iin% what
+  )
+
+  gv_(x, "field") <- cap_(
+    cheapr::val_match(
+      x$field,
+      "see/tab" ~ "table",
+      "see/codes" ~ "row",
+      "use/tab" ~ "table",
+      "use/codes" ~ "row",
+      .default = x$field
+    )
+  )
+  return(x)
 }
 
 #' @noRd
-index_no_levels <- function(x) {
+index_none <- function(x) {
   x <- ss_(
     x,
-    cheapr::intersect_(
-      whichNA_(x$level),
-      whichNA_(x$lid),
-      dups = FALSE
-    ),
-    cols_(x, c("level", "lid", "source"), TRUE)
+    isect_(whichNA_(x$level), whichNA_(x$lid)),
+    names(x) %!iin% c("level", "lid")
   )
 
   i <- count_(x$entry)
@@ -69,28 +78,11 @@ index_no_levels <- function(x) {
   single <- ss_(x, x$entry %!iin% i)
   multi <- ss_(x, x$entry %iin% i)
 
-  slice_ <- \(x, what = c("use", "see"), out = FALSE) {
-    x <- ss_(x, if (out) x$field %!iin% what else x$field %iin% what)
-
-    gv_(x, "field") <- cap_(
-      cheapr::val_match(
-        x$field,
-        "see/tab" ~ "table",
-        "see/codes" ~ "row",
-        "use/tab" ~ "table",
-        "use/codes" ~ "row",
-        .default = x$field
-      )
-    )
-
-    return(x)
-  }
-
   x <- rbind_(
-    slice_(single),
-    slice_(single, TRUE),
-    slice_(multi),
-    slice_(multi, TRUE)
+    slicei_(single),
+    slicei_(single, TRUE),
+    slicei_(multi),
+    slicei_(multi, TRUE)
   )
 
   collapse::setrename(x, field = "tag")
@@ -98,16 +90,8 @@ index_no_levels <- function(x) {
 }
 
 #' @noRd
-index_with_levels <- function(x) {
-  x <- ss_(
-    x,
-    cheapr::intersect_(
-      whichnotNA_(x$level),
-      whichnotNA_(x$lid),
-      dups = FALSE
-    ),
-    cols_(x, "source", TRUE)
-  )
+index_levels <- function(x) {
+  x <- ss_(x, isect_(whichnotNA_(x$level), whichnotNA_(x$lid)))
 
   gv_(x, "field") <- cap_(
     cheapr::val_match(
@@ -135,7 +119,7 @@ index_with_levels <- function(x) {
 
   i1 <- uniq_(ss_(non_2, non_2$level %==% 1L)$entry)
   lvl_1 <- ss_(non_2, non_2$entry %iin% i1)
-  lvl_1 <- ss_(lvl_1, lvl_1$field %!=% "Level", cols_(lvl_1, "level", TRUE))
+  lvl_1 <- ss_(lvl_1, lvl_1$field %!=% "Level", names(lvl_1) %!=% "level")
 
   list(
     `4` = ss_(lvl_4, lvl_4$field %!=% "Level"),

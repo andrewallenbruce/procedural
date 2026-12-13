@@ -68,6 +68,15 @@ csum_ <- function(x, ...) {
 }
 
 #' @noRd
+fdf_ <- function(...) {
+  collapse::qTBL(
+    cheapr::fast_df(
+      .args = list(...)
+    )
+  )
+}
+
+#' @noRd
 fill_ <- function(.data, ...) {
   vctrs::vec_fill_missing(x = .data, ...)
 }
@@ -161,6 +170,11 @@ pull_ <- function(x, nm) {
 #' @noRd
 rbind_ <- function(..., id = NULL, use_names = TRUE, fill_in = FALSE) {
   collapse::rowbind(..., idcol = id, use.names = use_names, fill = fill_in)
+}
+
+#' @noRd
+replace_ <- function(x, what, with) {
+  cheapr::val_replace(x, value = what, replace = with)
 }
 
 #' @noRd
