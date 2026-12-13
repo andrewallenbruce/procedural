@@ -79,7 +79,7 @@ map_definitions_file <- function(x) {
   if (nrow_(xrun) > 0L) {
     x <- rbind_(
       x,
-      collapse::gby(xrun, run) |>
+      collapse::group_by_vars(xrun, "run") |>
         collapse::mtt(value = p_(value, collapse = " | ")) |>
         uniq_(cols = "run") |>
         collapse::fungroup()
@@ -94,7 +94,7 @@ map_definitions_file <- function(x) {
 #' @noRd
 process_includes <- function() {
   x <- definitions_file()
-  x <- ss_(x, x$field %==% "Includes", colnames(x) %!=% "field")
+  x <- ss_(x, x$field %==% "Includes", names(x) %!=% "field")
   collapse::setrename(x, value = "includes")
 
   i <- count_(x$entry)
@@ -103,7 +103,7 @@ process_includes <- function() {
   rbind_(
     ss_(x, x$entry %!iin% i),
     ss_(x, x$entry %iin% i) |>
-      collapse::gby(entry, term) |>
+      collapse::group_by_vars(c("entry", "term")) |>
       collapse::mtt(includes = p_(includes, collapse = " | ")) |>
       collapse::fungroup() |>
       uniq_()
@@ -114,15 +114,13 @@ process_includes <- function() {
 #' @noRd
 process_explanation <- function() {
   x <- definitions_file()
-  x <- ss_(x, x$field %==% "Explanation", colnames(x) %!=% "field")
   collapse::setrename(x, value = "explanation")
-  return(x)
+  ss_(x, x$field %==% "Explanation", names(x) %!=% "field")
 }
 
 #' @noRd
 process_definitions <- function() {
   x <- definitions_file()
-  x <- ss_(x, x$field %==% "Definition", colnames(x) %!=% "field")
   collapse::setrename(x, value = "definition")
-  return(x)
+  ss_(x, x$field %==% "Definition", names(x) %!=% "field")
 }

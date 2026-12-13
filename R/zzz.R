@@ -3,13 +3,9 @@ utils::globalVariables(c(
   "field",
   "lid",
   "level",
-  "N",
-  "run",
   "term",
   "value",
-  ".tbl",
-  "SOURCE",
-  "FIELD"
+  "source"
 ))
 
 .onLoad <- function(...) {

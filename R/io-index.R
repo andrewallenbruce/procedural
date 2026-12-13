@@ -24,7 +24,7 @@ index_file <- function() {
   )
 
   av_(x, row = irow_(x)) |>
-    collapse::gby(entry) |>
+    collapse::group_by_vars("entry") |>
     collapse::mtt(
       level = fill_(level),
       lid = csum_(field == "level"),
@@ -43,7 +43,7 @@ index_file <- function() {
     ))
 }
 #' @noRd
-slicei_ <- function(x, out = FALSE) {
+slice_ <- function(x, out = FALSE) {
   what <- c("use", "see")
 
   x <- ss_(
@@ -79,10 +79,10 @@ index_none <- function(x) {
   multi <- ss_(x, x$entry %iin% i)
 
   x <- rbind_(
-    slicei_(single),
-    slicei_(single, TRUE),
-    slicei_(multi),
-    slicei_(multi, TRUE)
+    slice_(single),
+    slice_(single, TRUE),
+    slice_(multi),
+    slice_(multi, TRUE)
   )
 
   collapse::setrename(x, field = "tag")
@@ -90,8 +90,19 @@ index_none <- function(x) {
 }
 
 #' @noRd
+entry_ <- function(x, l) {
+  uniq_(ss_(x, x$level %==% l)$entry)
+}
+
+#' @noRd
 index_levels <- function(x) {
-  x <- ss_(x, isect_(whichnotNA_(x$level), whichnotNA_(x$lid)))
+  x <- ss_(
+    x,
+    isect_(
+      whichnotNA_(x$level),
+      whichnotNA_(x$lid)
+    )
+  )
 
   gv_(x, "field") <- cap_(
     cheapr::val_match(
@@ -105,25 +116,24 @@ index_levels <- function(x) {
     )
   )
 
-  i4 <- uniq_(ss_(x, x$level %==% 4L)$entry)
-  lvl_4 <- ss_(x, x$entry %iin% i4)
-  non_4 <- ss_(x, x$entry %!iin% i4)
+  i <- entry_(x, 4L)
+  L4 <- ss_(x, x$entry %iin% i)
+  N4 <- ss_(x, x$entry %!iin% i)
 
-  i3 <- uniq_(ss_(non_4, non_4$level %==% 3L)$entry)
-  lvl_3 <- ss_(non_4, non_4$entry %iin% i3)
-  non_3 <- ss_(non_4, non_4$entry %!iin% i3)
+  i <- entry_(N4, 3L)
+  L3 <- ss_(N4, N4$entry %iin% i)
+  N3 <- ss_(N4, N4$entry %!iin% i)
 
-  i2 <- uniq_(ss_(non_3, non_3$level %==% 2L)$entry)
-  lvl_2 <- ss_(non_3, non_3$entry %iin% i2)
-  non_2 <- ss_(non_3, non_3$entry %!iin% i2)
+  i <- entry_(N3, 2L)
+  L2 <- ss_(N3, N3$entry %iin% i)
+  N2 <- ss_(N3, N3$entry %!iin% i)
 
-  i1 <- uniq_(ss_(non_2, non_2$level %==% 1L)$entry)
-  lvl_1 <- ss_(non_2, non_2$entry %iin% i1)
+  L1 <- ss_(N2, N2$entry %iin% entry_(N2, 1L), names(L1) %!=% "level")
 
   list(
-    L1 = ss_(lvl_1, lvl_1$field %!=% "Level", names(lvl_1) %!=% "level"),
-    L2 = ss_(lvl_2, lvl_2$field %!=% "Level"),
-    L3 = ss_(lvl_3, lvl_3$field %!=% "Level"),
-    L4 = ss_(lvl_4, lvl_4$field %!=% "Level")
+    L1 = ss_(L1, L1$field %!=% "Level"),
+    L2 = ss_(L2, L2$field %!=% "Level"),
+    L3 = ss_(L3, L3$field %!=% "Level"),
+    L4 = ss_(L4, L4$field %!=% "Level")
   )
 }

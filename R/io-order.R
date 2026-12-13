@@ -164,7 +164,6 @@ process_order <- function() {
     Tables = x$Tables,
     Rows = x$Rows,
     Cells = x$Cells,
-    Atoms = x$Atoms,
-    Codes = x$Codes
+    Atoms = x$Atoms
   )
 }
