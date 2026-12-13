@@ -119,12 +119,11 @@ index_levels <- function(x) {
 
   i1 <- uniq_(ss_(non_2, non_2$level %==% 1L)$entry)
   lvl_1 <- ss_(non_2, non_2$entry %iin% i1)
-  lvl_1 <- ss_(lvl_1, lvl_1$field %!=% "Level", names(lvl_1) %!=% "level")
 
   list(
-    `4` = ss_(lvl_4, lvl_4$field %!=% "Level"),
-    `3` = ss_(lvl_3, lvl_3$field %!=% "Level"),
-    `2` = ss_(lvl_2, lvl_2$field %!=% "Level"),
-    `1` = lvl_1
+    L1 = ss_(lvl_1, lvl_1$field %!=% "Level", names(lvl_1) %!=% "level"),
+    L2 = ss_(lvl_2, lvl_2$field %!=% "Level"),
+    L3 = ss_(lvl_3, lvl_3$field %!=% "Level"),
+    L4 = ss_(lvl_4, lvl_4$field %!=% "Level")
   )
 }
