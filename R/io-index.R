@@ -89,7 +89,36 @@ index_none <- function(x) {
   )
 
   collapse::setrename(x, field = "tag")
-  rorder_(x, c("row", "letter", "entry"))
+  x <- rorder_(x, c("row", "letter", "entry"))
+
+  i <- count_(x$entry)
+  i <- uniq_(ss_(i, i$count > 1L)$key)
+  single <- ss_(x, x$entry %!iin% i)
+  multi <- ss_(x, x$entry %iin% i)
+  multi <- av_(
+    multi,
+    tag2 = lead_(if_(
+      multi$tag %!in_% c("Use", "See"),
+      multi$tag,
+      NA_character_
+    )),
+    code = lead_(if_(
+      multi$tag %!in_% c("Use", "See"),
+      multi$value,
+      NA_character_
+    ))
+  )
+
+  multi <- ss_(multi, whichnotNA_(multi$code))
+
+  gv_(multi, "tag") <- p_(multi$tag, ":", multi$tag2)
+
+  rbind_(
+    single,
+    ss_(multi, col = names(multi) %!=% "tag2"),
+    fill_in = TRUE
+  ) |>
+    rorder_(c("row", "entry", "letter"))
 }
 
 #' @noRd

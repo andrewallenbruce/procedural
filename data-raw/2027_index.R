@@ -12,70 +12,7 @@
 # 10    60 A      Advisa (MRI)                    Use   Pacemaker, Dual Chamber in 0JH
 
 library(tibble)
-
 x <- process_index()
-i <- ss_(x$none, whichNA_(x$none$value))$entry
-ss_(x$none, whichNA_(x$none$value))
-ss_(x$none, x$none$entry %iin% i)
-x$none$action <- if_(
-  !isna_(x$non$code),
-  p_(x$non$act, p_(" <[", x$non$code, "]>")),
-  x$non$act
-)
-
-codes <- ss_(x$lvl$`1`, grep("::", x$lvl$`1`$field, fixed = TRUE))
-act <- ss_(x$lvl$`1`, grep("::", x$lvl$`1`$field, fixed = TRUE, invert = TRUE))
-i_title <- uniq_(ss_(x$lvl$`1`, x$lvl$`1`$field %==% "title")$entry)
-
-s <- ss_(x$lvl$`1`, x$lvl$`1`$entry %iin% i_title) |> collapse::rsplit(~field)
-
-codes <- ss_(x$lvl$`1`, grep("::", x$lvl$`1`$field, fixed = TRUE)) |>
-  collapse::rnm(field = "act::code", value = "code") |>
-  collapse::mtt(uid = p0_(entry, letter, lid)) |>
-  collapse::slt(c(
-    "uid",
-    "row",
-    "entry",
-    "letter",
-    "act::code",
-    "code",
-    "term"
-  )) |>
-  rorder_(c("letter", "entry", "row"))
-
-act <- ss_(
-  x$lvl$`1`,
-  grep("::", x$lvl$`1`$field, fixed = TRUE, invert = TRUE)
-) |>
-  collapse::rnm(field = "act") |>
-  collapse::mtt(uid = p0_(entry, letter, lid)) |>
-  collapse::slt(c("uid", "row", "entry", "letter", "act", "value", "term")) |>
-  rorder_(c("letter", "entry", "row"))
-
-lvl_1 <- collapse::join(
-  lv1_2,
-  ss_(lv1_1, col = colnames(lv1_1) %!iin% c("row", "term")),
-  on = c("uid", "entry", "letter"),
-  how = "full",
-  multiple = TRUE,
-  overid = 0L,
-  verbose = 0L
-) |>
-  corder_(c(
-    "row",
-    "letter",
-    "entry",
-    "term",
-    "act",
-    "value",
-    "act::code",
-    "code"
-  ))
-lvl_1 <- ss_(lvl_1, col = colnames(lvl_1) %!iin% c("uid"))
-
-uniq_(lvl_1$act) |> print(n = 300)
-
-collapse::rsplit(lvl_1, ~letter)
 
 # data transformation -----------------------------------------------------
 
