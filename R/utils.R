@@ -183,7 +183,7 @@ rorder_ <- function(x, columns = NULL, ...) {
 }
 
 #' @noRd
-runs_ <- function(.data, ...) {
+runs_ <- function(.data) {
   vctrs::vec_identify_runs(x = .data)
 }
 

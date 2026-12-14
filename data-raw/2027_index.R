@@ -1,16 +1,3 @@
-#    entry letter term                            act   value                      code
-#  * <int> <chr>  <chr>                           <chr> <chr>                      <chr>
-#  1     2 3      3M(tm) V.A.C.(R) Therapy System See   Activities of Daily Living F08
-#  2     6 A      Abdominohysterectomy            See   Resection, Uterus          0UT9
-#  3    28 A      Achillorrhaphy                  See   Repair, Tendons            0LQ
-#  4    38 A      Activa PC neurostimulator       Use   Stimulator Generator, Mult 0JH
-#  5    39 A      Activa RC neurostimulator       Use   Stimulator Generator, Mult 0JH
-#  6    40 A      Activa SC neurostimulator       Use   Stimulator Generator, Sing 0JH
-#  7    52 A      Adenoidotomy                    See   Drainage, Adenoids         0C9Q
-#  8    57 A      Adrenalorrhaphy                 See   Repair, Endocrine System   0GQ
-#  9    58 A      Adrenalotomy                    See   Drainage, Endocrine System 0G9
-# 10    60 A      Advisa (MRI)                    Use   Pacemaker, Dual Chamber in 0JH
-
 library(tibble)
 x <- process_index()
 # ss_(x$L1, x$L1$tag %!iin% c("See", "Use", "Title"))
