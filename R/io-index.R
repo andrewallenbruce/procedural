@@ -163,10 +163,16 @@ index_levels <- function(x) {
   L2 <- ss_(N3, N3$entry %iin% i)
   N2 <- ss_(N3, N3$entry %!iin% i)
 
-  L1 <- ss_(N2, N2$entry %iin% entry_(N2, 1L), names(L2) %!=% "level")
+  L1 <- tag_(
+    ss_(
+      N2,
+      N2$entry %iin% entry_(N2, 1L),
+      names(L2) %!=% "level"
+    )
+  )
 
   list(
-    L1 = L1_(tag_(L1)),
+    L1 = L1_(L1),
     L2 = tag_(L2),
     L3 = tag_(L3),
     L4 = tag_(L4)
@@ -192,6 +198,6 @@ L1_ <- function(x) {
   x <- ss_(x, whichnotNA_(x$code))
   gv_(x, "tag") <- p_(x$tag, ":", x$tag2)
   x <- rorder_(x, c("row", "entry", "letter", "lid"))
-  gv_(x$L1, c("tag2", "lid")) <- NULL
+  gv_(x, c("tag2", "lid")) <- NULL
   return(x)
 }
