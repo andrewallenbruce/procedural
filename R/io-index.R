@@ -45,27 +45,6 @@ index_file <- function() {
       "term"
     ))
 }
-#' @noRd
-slice_ <- function(x, out = FALSE) {
-  what <- c("use", "see")
-
-  x <- ss_(
-    x,
-    if (out) x$field %!iin% what else x$field %iin% what
-  )
-
-  gv_(x, "field") <- cap_(
-    cheapr::val_match(
-      x$field,
-      "see/tab" ~ "table",
-      "see/codes" ~ "row",
-      "use/tab" ~ "table",
-      "use/codes" ~ "row",
-      .default = x$field
-    )
-  )
-  return(x)
-}
 
 #' @noRd
 index_none <- function(x) {
@@ -75,46 +54,44 @@ index_none <- function(x) {
     names(x) %!iin% c("level", "lid")
   )
 
-  i <- count_(x$entry)
-  i <- uniq_(ss_(i, i$count > 1L)$key)
+  collapse::setrename(x, field = "tag")
 
-  single <- ss_(x, x$entry %!iin% i)
-  multi <- ss_(x, x$entry %iin% i)
-
-  x <- rbind_(
-    slice_(single),
-    slice_(single, TRUE),
-    slice_(multi),
-    slice_(multi, TRUE)
+  gv_(x, "tag") <- cap_(
+    cheapr::val_match(
+      x$tag,
+      "see/tab" ~ "table",
+      "see/codes" ~ "row",
+      "use/tab" ~ "table",
+      "use/codes" ~ "row",
+      .default = x$tag
+    )
   )
 
-  collapse::setrename(x, field = "tag")
-  x <- rorder_(x, c("row", "letter", "entry"))
-
   i <- count_(x$entry)
   i <- uniq_(ss_(i, i$count > 1L)$key)
-  single <- ss_(x, x$entry %!iin% i)
-  multi <- ss_(x, x$entry %iin% i)
-  multi <- av_(
-    multi,
+  m <- ss_(x, x$entry %iin% i)
+  x <- ss_(x, x$entry %!iin% i)
+
+  m <- av_(
+    m,
     tag2 = lead_(if_(
-      multi$tag %!in_% c("Use", "See"),
-      multi$tag,
+      m$tag %!in_% c("Use", "See"),
+      m$tag,
       NA_character_
     )),
     code = lead_(if_(
-      multi$tag %!in_% c("Use", "See"),
-      multi$value,
+      m$tag %!in_% c("Use", "See"),
+      m$value,
       NA_character_
     ))
   )
 
-  multi <- ss_(multi, whichnotNA_(multi$code))
+  m <- ss_(m, whichnotNA_(m$code))
 
-  gv_(multi, "tag") <- p_(multi$tag, ":", multi$tag2)
-  gv_(multi, "tag2") <- NULL
+  gv_(m, "tag") <- p_(m$tag, ":", m$tag2)
+  gv_(m, "tag2") <- NULL
 
-  rbind_(single, multi, fill_in = TRUE) |>
+  rbind_(x, m, fill_in = TRUE) |>
     rorder_(c("row", "entry", "letter"))
 }
 
