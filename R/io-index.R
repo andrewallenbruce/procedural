@@ -112,12 +112,9 @@ index_none <- function(x) {
   multi <- ss_(multi, whichnotNA_(multi$code))
 
   gv_(multi, "tag") <- p_(multi$tag, ":", multi$tag2)
+  gv_(multi, "tag2") <- NULL
 
-  rbind_(
-    single,
-    ss_(multi, col = names(multi) %!=% "tag2"),
-    fill_in = TRUE
-  ) |>
+  rbind_(single, multi, fill_in = TRUE) |>
     rorder_(c("row", "entry", "letter"))
 }
 
@@ -168,5 +165,33 @@ index_levels <- function(x) {
 
   L1 <- ss_(N2, N2$entry %iin% entry_(N2, 1L), names(L2) %!=% "level")
 
-  list(L1 = tag_(L1), L2 = tag_(L2), L3 = tag_(L3), L4 = tag_(L4))
+  list(
+    L1 = L1_(tag_(L1)),
+    L2 = tag_(L2),
+    L3 = tag_(L3),
+    L4 = tag_(L4)
+  )
+}
+
+#' @noRd
+L1_ <- function(x) {
+  x <- av_(
+    x,
+    tag2 = lead_(if_(
+      x$tag %!in_% c("Use", "See", "Title"),
+      x$tag,
+      NA_character_
+    )),
+    code = lead_(if_(
+      x$tag %!in_% c("Use", "See", "Title"),
+      x$value,
+      NA_character_
+    )),
+    where = "end"
+  )
+  x <- ss_(x, whichnotNA_(x$code))
+  gv_(x, "tag") <- p_(x$tag, ":", x$tag2)
+  x <- rorder_(x, c("row", "entry", "letter", "lid"))
+  gv_(x$L1, c("tag2", "lid")) <- NULL
+  return(x)
 }

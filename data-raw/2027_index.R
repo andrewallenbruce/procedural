@@ -13,7 +13,31 @@
 
 library(tibble)
 x <- process_index()
-
+# ss_(x$L1, x$L1$tag %!iin% c("See", "Use", "Title"))
+x$L1 <- av_(
+  x$L1,
+  tag2 = lead_(if_(
+    x$L1$tag %!in_% c("Use", "See", "Title"),
+    x$L1$tag,
+    NA_character_
+  )),
+  code = lead_(if_(
+    x$L1$tag %!in_% c("Use", "See", "Title"),
+    x$L1$value,
+    NA_character_
+  )),
+  where = "end"
+)
+x$L1 <- ss_(x$L1, whichnotNA_(x$L1$code))
+gv_(x$L1, "tag") <- p_(x$L1$tag, ":", x$L1$tag2)
+x$L1 <- rorder_(x$L1, c("row", "entry", "letter", "lid"))
+gv_(x$L1, c("tag2", "lid")) <- NULL
+x$NONE <- rbind_(x$NONE, x$L1) |> rorder_(c("row", "entry", "letter"))
+x$L1 <- NULL
+x
+# collapse::qtable(x$L1$entry, x$L1$lid)
+# count_(x$L1$lid)
+# count_(x$L1$entry)
 # data transformation -----------------------------------------------------
 
 ## Simple Example: letter == "3" -------------------------------------------
