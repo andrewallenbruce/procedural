@@ -1,5 +1,11 @@
 <!-- NEWS.md is maintained by https://cynkra.github.io/fledge, do not edit -->
 
+# procedural 0.0.1.9026
+
+* bumped `vctrs` & `purrr` dependencies
+* S7 class
+
+
 # procedural 0.0.1.9025
 
 * added missing `deviceAggregation` table from definitions file
