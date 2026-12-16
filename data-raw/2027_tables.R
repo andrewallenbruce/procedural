@@ -1,6 +1,6 @@
 library(tibble)
 o <- process_order()
-x <- process_tables()
+x <- tables_file()
 
 # use_data ----------------------------------------------------------------
 
