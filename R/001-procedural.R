@@ -6,16 +6,14 @@ class_axis := S7::new_class(
     title = S7::class_character,
     value = S7::class_any,
     label = S7::class_any,
-    children = S7::class_data.frame
+    child = S7::class_any
   )
 )
 
 #' @noRd
-SectionChildren <- function(pos, value) {
-  x <- process_tables()$Tables
-  i <- ss_(x, isect_(x$axis %==% pos, x$code %==% value))$table
-  i <- isect_(x$axis %==% 2L, x$table %iin% i)
-  uniq_(ss_(x, i, c("code", "title", "label")))
+SectionChildren <- function(value) {
+  x <- tables_file()$Systems
+  ss_(x, substr(x$system, 1L, 1L) %==% value)
 }
 
 #' @noRd
@@ -56,7 +54,7 @@ Section := S7::new_class(
       if (isna_(self@label) || !length(self@label)) {
         return()
       }
-      SectionChildren(self@pos, self@value)
+      SectionChildren(self@value)
     })
   ),
   validator = function(self) {
