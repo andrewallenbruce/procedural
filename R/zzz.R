@@ -1,4 +1,5 @@
 utils::globalVariables(c(
+  "entity",
   "entry",
   "field",
   "lid",
@@ -9,8 +10,8 @@ utils::globalVariables(c(
 ))
 
 .onLoad <- function(...) {
-  cheapr::set_threads(4L)
-  collapse::set_collapse(nthreads = 4L, verbose = 0L)
+  cheapr::set_threads(8L)
+  collapse::set_collapse(nthreads = 8L, verbose = 0L)
   requireNamespace("pillar", quietly = TRUE)
   S7::S7_on_load()
 }
