@@ -30,23 +30,6 @@ cap_ <- function(x) {
 }
 
 #' @noRd
-colmatch <- function(x, col) {
-  collapse::fmatch(col, colnames(x), nomatch = 0L)
-}
-
-#' @noRd
-cols_ <- function(x, col, negate = FALSE) {
-  check_data_frame(x)
-  check_character(col, allow_na = FALSE)
-  check_bool(negate)
-
-  if (length(col) == 1L) {
-    return(if (negate) colnames(x) %!=% col else colnames(x) %==% col)
-  }
-  if (negate) colnames(x) %!iin% col else colnames(x) %iin% col
-}
-
-#' @noRd
 corder_ <- function(
   x,
   columns = collapse::radixorder(names(x)),
@@ -79,6 +62,11 @@ fdf_ <- function(...) {
 #' @noRd
 fill_ <- function(.data, ...) {
   vctrs::vec_fill_missing(x = .data, ...)
+}
+
+#' @noRd
+fill_if_ <- function(cond, then, otherwise = NA) {
+  fill_(if_(cond = cond, then = then, otherwise = otherwise))
 }
 
 #' @noRd
@@ -168,6 +156,11 @@ pull_ <- function(x, nm) {
 }
 
 #' @noRd
+`pull_<-` <- function(x, nm, value) {
+  x[[nm]] <- value
+}
+
+#' @noRd
 rbind_ <- function(..., id = NULL, use_names = TRUE, fill_in = FALSE) {
   collapse::rowbind(..., idcol = id, use.names = use_names, fill = fill_in)
 }
@@ -220,28 +213,4 @@ whichNA_ <- function(x, negate = FALSE) {
 #' @noRd
 whichnotNA_ <- function(x, negate = FALSE) {
   whichNA_(x = x, negate = TRUE)
-}
-
-# slice_n(letters, n())
-# slice_n(letters, c(1, n()))
-# slice_n(letters, -n())
-# vctrs::vec_slice(letters, vctrs::vec_size(letters))
-#' @noRd
-slice_n <- function(x, i, ...) {
-  iquo <- substitute(i)
-  size <- vctrs::vec_size(x)
-  mask <- new.env(parent = parent.frame())
-  mask$n <- function() size
-  idx <- eval(iquo, envir = mask)
-  vctrs::vec_slice(x, idx, ...)
-}
-
-#' @noRd
-`slice_n<-` <- function(x, i, ..., value) {
-  iquo <- substitute(i)
-  size <- vctrs::vec_size(x)
-  mask <- new.env(parent = parent.frame())
-  mask$n <- function() size
-  idx <- eval(iquo, envir = mask)
-  vctrs::`vec_slice<-`(x, idx, ..., value = value)
 }

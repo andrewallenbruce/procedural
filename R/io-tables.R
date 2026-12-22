@@ -14,14 +14,15 @@ tables_file <- function() {
     name_(c("Rows", "Tables"))
 
   x$Tables <- process_tables(x$Tables)
+  x$Sums <- list_sums_(x$Rows)
   x$Rows <- process_rows(x$Rows)
   o <- process_order()
-
-  list(
+  rlang::list2(
     Sections = process_section(h = x$Tables, o = o$Sections),
     Systems = process_system(h = x$Tables, o = o$Systems),
-    Tables = finalize_Tables(h = x$Tables, o = o$Tables, r = x$Rows$Rows),
-    Rows = x$Rows
+    Tables = finalize_Tables(h = x$Tables, o = o$Tables, r = x$Rows),
+    Rows = x$Rows,
+    !!!x$Sums
   )
 }
 
@@ -39,9 +40,8 @@ process_tables <- function(x) {
 }
 
 #' @noRd
-process_rows <- function(x) {
-  x <- x |>
-    collapse::group_by_vars("table") |>
+group_rows_ <- function(x) {
+  collapse::group_by_vars(x, "table") |>
     collapse::mtt(
       row = csum_(entity == "pcsRow" & source == "pcsRow/@codes")
     ) |>
@@ -51,15 +51,23 @@ process_rows <- function(x) {
     ) |>
     collapse::fungroup() |>
     gv_(c("id", "table", "row", "cell", "field", "value"))
+}
 
-  v <- ss_(x, x$field %iin% c("codes", "values"), names(x) %!=% "field")
-  collapse::setrename(v, value = "N")
-  collapse::settfmv(v, "N", as.integer)
-  v <- list(
-    Codes = ss_(v, v$cell %==% 0L, names(v) %!=% "cell"),
-    Values = ss_(v, v$cell %!=% 0L)
+#' @noRd
+list_sums_ <- function(x) {
+  x <- group_rows_(x)
+  x <- ss_(x, x$field %iin% c("codes", "values"), names(x) %!=% "field")
+  collapse::setrename(x, value = "N")
+  collapse::settfmv(x, "N", as.integer)
+  list(
+    Codes = ss_(x, x$cell %==% 0L, names(x) %!=% "cell"),
+    Values = ss_(x, x$cell %!=% 0L)
   )
+}
 
+#' @noRd
+process_rows <- function(x) {
+  x <- group_rows_(x)
   x <- ss_(x, x$field %!iin% c("codes", "values"))
   x <- av_(x, AXIS = fill_(if_(x$field == "pos", x$value, NA)))
   x <- ss_(x, x$field %!=% "pos")
@@ -70,8 +78,7 @@ process_rows <- function(x) {
   x <- ss_(x, whichnotNA_(x$code))
   collapse::setrename(x, AXIS = "pos")
   collapse::settfmv(x, "pos", as.integer)
-  v$Rows <- gv_(x, c("table", "row", "cell", "pos", "title", "code", "label"))
-  return(v)
+  gv_(x, c("table", "row", "cell", "pos", "title", "code", "label"))
 }
 
 #' @noRd
