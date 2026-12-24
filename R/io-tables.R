@@ -92,12 +92,12 @@ process_section <- function(h, o) {
 
 #' @noRd
 process_system <- function(h, o) {
-  x <- ss_(h, h$pos %iin% 1:2, c("pos", "title", "code", "label"))
-  x <- av_(x, system = p_(fill_if_(x$pos == 1L, x$code)), x$code)
-  x <- uniq_(ss_(x, x$pos %!=% 1L))
-  x <- join_(av_(x, id = irow_(x)), o, on = c("id", "system"))
+  h <- ss_(h, h$pos %iin% 1:2, c("pos", "title", "code", "label"))
+  h <- av_(h, system = p_(fill_if_(h$pos == 1L, h$code), h$code))
+  h <- uniq_(ss_(h, h$pos %!=% 1L))
+  h <- join_(av_(h, id = irow_(h)), o, on = c("id", "system"))
   gv_(
-    x,
+    h,
     c("id", "pos", "title", "system", "code", "label", "start", "end", "tables")
   )
 }

@@ -24,6 +24,7 @@ Axes of Classification
 }
 \examples{
 section()
+section("0")
 
 system()
 

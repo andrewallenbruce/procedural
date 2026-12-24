@@ -4,6 +4,7 @@
 #' @returns tibble
 #' @examples
 #' section()
+#' section("0")
 #'
 #' system()
 #'
@@ -15,9 +16,14 @@ NULL
 #' @rdname axes_of_classification
 #' @export
 section <- function(code = NULL) {
-  x <- procedural::pcs_tables
-  ss_(x, x[["pos"]] %==% 1L) |>
-    uniq_(cols = c("pos", "title", "code", "label"))
+  if (is.null(code)) {
+    return(tables_file()$Sections)
+  }
+  x <- tables_file()$Sections
+  x <- ss_(x, x$code %==% code)
+  y <- tables_file()$Systems
+  y <- ss_(y, y$id %iin% x$start:x$end)
+  Section(value = x$code, label = x$label, child = y)
 }
 
 #' @export
