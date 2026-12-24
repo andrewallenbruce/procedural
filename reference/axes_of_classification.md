@@ -26,26 +26,42 @@ tibble
 
 ``` r
 section()
-#> # A tibble: 17 × 5
-#>    table   pos title   code  label                                              
-#>    <int> <int> <chr>   <chr> <chr>                                              
-#>  1     1     1 Section 0     Medical and Surgical                               
-#>  2   607     1 Section 1     Obstetrics                                         
-#>  3   619     1 Section 2     Placement                                          
-#>  4   629     1 Section 3     Administration                                     
-#>  5   633     1 Section 4     Measurement and Monitoring                         
-#>  6   636     1 Section 5     Extracorporeal or Systemic Assistance and Performa…
-#>  7   639     1 Section 6     Extracorporeal or Systemic Therapies               
-#>  8   650     1 Section 7     Osteopathic                                        
-#>  9   651     1 Section 8     Other Procedures                                   
-#> 10   653     1 Section 9     Chiropractic                                       
-#> 11   654     1 Section B     Imaging                                            
-#> 12   752     1 Section C     Nuclear Medicine                                   
-#> 13   791     1 Section D     Radiation Therapy                                  
-#> 14   848     1 Section F     Physical Rehabilitation and Diagnostic Audiology   
-#> 15   862     1 Section G     Mental Health                                      
-#> 16   874     1 Section H     Substance Abuse Treatment                          
-#> 17   881     1 Section X     New Technology                                     
+#> # A tibble: 17 × 8
+#>       id   pos title   code  label                           start   end systems
+#>  * <int> <int> <chr>   <chr> <chr>                           <int> <int>   <int>
+#>  1     1     1 Section 0     Medical and Surgical                1    31      31
+#>  2     2     1 Section 1     Obstetrics                         32    32       1
+#>  3     3     1 Section 2     Placement                          33    34       2
+#>  4     4     1 Section 3     Administration                     35    37       3
+#>  5     5     1 Section 4     Measurement and Monitoring         38    39       2
+#>  6     6     1 Section 5     Extracorporeal or Systemic Ass…    40    40       1
+#>  7     7     1 Section 6     Extracorporeal or Systemic The…    41    41       1
+#>  8     8     1 Section 7     Osteopathic                        42    42       1
+#>  9     9     1 Section 8     Other Procedures                   43    44       2
+#> 10    10     1 Section 9     Chiropractic                       45    45       1
+#> 11    11     1 Section B     Imaging                            46    68      23
+#> 12    12     1 Section C     Nuclear Medicine                   69    83      15
+#> 13    13     1 Section D     Radiation Therapy                  84    99      16
+#> 14    14     1 Section F     Physical Rehabilitation and Di…   100   101       2
+#> 15    15     1 Section G     Mental Health                     102   102       1
+#> 16    16     1 Section H     Substance Abuse Treatment         103   103       1
+#> 17    17     1 Section X     New Technology                    104   118      15
+section("0")
+#> <procedural::Section>
+#>  @ pos  : int 1
+#>  @ title: chr "Section"
+#>  @ value: chr "0"
+#>  @ label: chr "Medical and Surgical"
+#>  @ child: Classes ‘tbl’ and 'data.frame':    31 obs. of  9 variables:
+#>  .. $ id    : int  1 2 3 4 5 6 7 8 9 10 ...
+#>  .. $ pos   : int  2 2 2 2 2 2 2 2 2 2 ...
+#>  .. $ title : chr  "Body System" "Body System" "Body System" "Body System" ...
+#>  .. $ system: chr  "00" "01" "02" "03" ...
+#>  .. $ code  : chr  "0" "1" "2" "3" ...
+#>  .. $ label : chr  "Central Nervous System and Cranial Nerves" "Peripheral Nervous System" "Heart and Great Vessels" "Upper Arteries" ...
+#>  .. $ start : int  1 23 40 62 80 98 117 136 155 179 ...
+#>  .. $ end   : int  22 39 61 79 97 116 135 154 178 201 ...
+#>  .. $ tables: int  22 17 22 18 18 19 19 19 24 23 ...
 
 system()
 #> # A tibble: 84 × 5

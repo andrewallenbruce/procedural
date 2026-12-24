@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">procedural</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1.9026</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1.9027</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -72,26 +72,42 @@
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">section</span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 17 × 5</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    table   pos title   code  label                                              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>     1     1 Section 0     Medical and Surgical                               </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>   607     1 Section 1     Obstetrics                                         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>   619     1 Section 2     Placement                                          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>   629     1 Section 3     Administration                                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>   633     1 Section 4     Measurement and Monitoring                         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>   636     1 Section 5     Extracorporeal or Systemic Assistance and Performa…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>   639     1 Section 6     Extracorporeal or Systemic Therapies               </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   650     1 Section 7     Osteopathic                                        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   651     1 Section 8     Other Procedures                                   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   653     1 Section 9     Chiropractic                                       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span>   654     1 Section B     Imaging                                            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">12</span>   752     1 Section C     Nuclear Medicine                                   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">13</span>   791     1 Section D     Radiation Therapy                                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">14</span>   848     1 Section F     Physical Rehabilitation and Diagnostic Audiology   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">15</span>   862     1 Section G     Mental Health                                      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">16</span>   874     1 Section H     Substance Abuse Treatment                          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">17</span>   881     1 Section X     New Technology                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 17 × 8</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       id   pos title   code  label                           start   end systems</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  <span style="color: #BCBCBC;">*</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>     1     1 Section 0     Medical and Surgical                1    31      31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>     2     1 Section 1     Obstetrics                         32    32       1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>     3     1 Section 2     Placement                          33    34       2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>     4     1 Section 3     Administration                     35    37       3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>     5     1 Section 4     Measurement and Monitoring         38    39       2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>     6     1 Section 5     Extracorporeal or Systemic Ass…    40    40       1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>     7     1 Section 6     Extracorporeal or Systemic The…    41    41       1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>     8     1 Section 7     Osteopathic                        42    42       1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>     9     1 Section 8     Other Procedures                   43    44       2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>    10     1 Section 9     Chiropractic                       45    45       1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span>    11     1 Section B     Imaging                            46    68      23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">12</span>    12     1 Section C     Nuclear Medicine                   69    83      15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">13</span>    13     1 Section D     Radiation Therapy                  84    99      16</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">14</span>    14     1 Section F     Physical Rehabilitation and Di…   100   101       2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">15</span>    15     1 Section G     Mental Health                     102   102       1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">16</span>    16     1 Section H     Substance Abuse Treatment         103   103       1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">17</span>    17     1 Section X     New Technology                    104   118      15</span>
+<span class="r-in"><span><span class="fu">section</span><span class="op">(</span><span class="st">"0"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;procedural::Section&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ pos  : int 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ title: chr "Section"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ value: chr "0"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ label: chr "Medical and Surgical"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ child: Classes ‘tbl’ and 'data.frame':	31 obs. of  9 variables:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ id    : int  1 2 3 4 5 6 7 8 9 10 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ pos   : int  2 2 2 2 2 2 2 2 2 2 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ title : chr  "Body System" "Body System" "Body System" "Body System" ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ system: chr  "00" "01" "02" "03" ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ code  : chr  "0" "1" "2" "3" ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ label : chr  "Central Nervous System and Cranial Nerves" "Peripheral Nervous System" "Heart and Great Vessels" "Upper Arteries" ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ start : int  1 23 40 62 80 98 117 136 155 179 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ end   : int  22 39 61 79 97 116 135 154 178 201 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ tables: int  22 17 22 18 18 19 19 19 24 23 ...</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">system</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 84 × 5</span></span>

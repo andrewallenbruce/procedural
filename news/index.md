@@ -1,5 +1,10 @@
 # Changelog
 
+## procedural 0.0.1.9027
+
+- [`section()`](https://andrewallenbruce.github.io/procedural/reference/axes_of_classification.md)
+  refactor
+
 ## procedural 0.0.1.9026
 
 - bumped `vctrs` & `purrr` dependencies
