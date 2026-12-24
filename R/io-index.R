@@ -1,15 +1,15 @@
 #' @noRd
 process_index <- function() {
   x <- index_file()
-  cheapr::list_combine(
-    list(NONE = index_none(x)),
-    index_levels(x)
-  )
+  x <- cheapr::list_combine(list(NONE = index_none(x)), index_levels(x))
+  x$NONE <- rbind_(x$NONE, x$L1) |> rorder_(c("row", "entry", "letter"))
+  x$L1 <- NULL
+  return(x)
 }
 
 #' @noRd
 index_file <- function() {
-  x <- gv_(load_parquet("index"), c("entity", "field", "value", "source"))
+  x <- load_parquet("index", c("entity", "field", "value", "source"))
   # create letter/entry/term columns ----------------------------------------
   x <- av_(
     x,
@@ -129,15 +129,15 @@ index_levels <- function(x) {
   )
 
   i <- entry_(x, 4L)
-  L4 <- ss_(x, x$entry %iin% i)
+  L4 <- tag_(ss_(x, x$entry %iin% i))
   N4 <- ss_(x, x$entry %!iin% i)
 
   i <- entry_(N4, 3L)
-  L3 <- ss_(N4, N4$entry %iin% i)
+  L3 <- tag_(ss_(N4, N4$entry %iin% i))
   N3 <- ss_(N4, N4$entry %!iin% i)
 
   i <- entry_(N3, 2L)
-  L2 <- ss_(N3, N3$entry %iin% i)
+  L2 <- tag_(ss_(N3, N3$entry %iin% i))
   N2 <- ss_(N3, N3$entry %!iin% i)
 
   L1 <- tag_(
@@ -149,15 +149,15 @@ index_levels <- function(x) {
   )
 
   list(
-    L1 = L1_(L1),
-    L2 = tag_(L2),
-    L3 = tag_(L3),
-    L4 = tag_(L4)
+    L1 = index_L1_(L1),
+    L2 = L2,
+    L3 = L3,
+    L4 = L4
   )
 }
 
 #' @noRd
-L1_ <- function(x) {
+index_L1_ <- function(x) {
   x <- av_(
     x,
     tag2 = lead_(if_(
@@ -177,4 +177,41 @@ L1_ <- function(x) {
   x <- rorder_(x, c("row", "entry", "letter", "lid"))
   gv_(x, c("tag2", "lid")) <- NULL
   return(x)
+}
+
+#' @noRd
+index_L2_ <- function(x) {
+  x <- av_(x$L2, L1 = csum_(x$L2$level == 1L))
+  i <- count_(x$L1)
+  i <- uniq_(ss_(i, i$count > 1L)$key)
+  x1 <- index_L1_(ss_(
+    x,
+    x$L1 %!iin% i,
+    c("row", "entry", "letter", "lid", "tag", "value", "term")
+  ))
+
+  x2 <- ss_(x, x$L1 %iin% i)
+  x2 <- av_(
+    x2,
+    prevalue = fill_if_(x2$level == 1L, x2$value),
+    where = "end"
+  )
+
+  x2 <- index_L1_(ss_(x2, x2$level %!=% 1L))
+
+  gv_(x2, "value") <- p_(x2$prevalue, ", ", x2$value)
+
+  x2 <- gv_(x2, c("row", "entry", "letter", "tag", "value", "term"))
+
+  rbind_(x1, x2, fill_in = TRUE) |>
+    corder_(c(
+      "row",
+      "entry",
+      "letter",
+      "tag",
+      "value",
+      "term",
+      "code"
+    )) |>
+    rorder_(c("row", "entry", "letter"))
 }

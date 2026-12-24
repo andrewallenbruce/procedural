@@ -1,38 +1,27 @@
 library(tibble)
 x <- process_index()
-x$NONE <- rbind_(x$NONE, x$L1) |> rorder_(c("row", "entry", "letter"))
-x$L1 <- NULL
-x
 # data transformation -----------------------------------------------------
 x <- av_(x$L2, L1 = csum_(x$L2$level == 1L))
 i <- count_(x$L1)
 i <- uniq_(ss_(i, i$count > 1L)$key)
-x1 <- L1_(ss_(
+x1 <- index_L1_(ss_(
   x,
   x$L1 %!iin% i,
   c("row", "entry", "letter", "lid", "tag", "value", "term")
 ))
 
 x2 <- ss_(x, x$L1 %iin% i)
-
 x2 <- av_(
   x2,
-  prevalue = fill_(if_(
-    x2$level == 1L,
-    x2$value,
-    NA_character_
-  )),
+  prevalue = fill_if_(x2$level == 1L, x2$value),
   where = "end"
 )
 
-x2 <- L1_(ss_(x2, x2$level %!=% 1L))
+x2 <- index_L1_(ss_(x2, x2$level %!=% 1L))
 
 gv_(x2, "value") <- p_(x2$prevalue, ", ", x2$value)
 
-x2 <- ss_(
-  x2,
-  col = c("row", "entry", "letter", "tag", "value", "term")
-)
+x2 <- gv_(x2, c("row", "entry", "letter", "tag", "value", "term"))
 
 rbind_(x1, x2, fill_in = TRUE) |>
   corder_(c(

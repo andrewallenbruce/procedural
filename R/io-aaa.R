@@ -29,7 +29,8 @@ load_parquet <- function(
     "order",
     "conversion",
     "deviceAggregation"
-  )
+  ),
+  cols = NULL
 ) {
   parq_ <- pkg_files("parquet")
   prof_ <- rlang::arg_match(profile)
@@ -38,20 +39,17 @@ load_parquet <- function(
   if (length(path_) != 1L) {
     stop(sprintf("%d paths returned; Load one at a time", length(path_)))
   }
-  nanoparquet::read_parquet(file = path_)
+  nanoparquet::read_parquet(file = path_, col_select = cols)
 }
 
 #' @noRd
 device_aggregation_file <- function() {
-  x <- ss_(
-    load_parquet("deviceAggregation"),
-    col = c("field", "value", "source")
-  )
+  x <- load_parquet("deviceAggregation", c("field", "value", "source"))
   i <- x$source == "aggregate/device"
-  x <- av_(x, id = csum_(i), device = fill_(if_(i, x$value, NA_character_)))
+  x <- av_(x, id = csum_(i), device = fill_if_(i, x$value))
   x <- ss_(x, x$source %!=% "aggregate/device")
   i <- x$field == "operation"
-  x <- av_(x, operation = fill_(if_(i, x$value, NA_character_)))
+  x <- av_(x, operation = fill_if_(i, x$value))
   x <- ss_(x, x$field %!=% "operation")
 
   parents <- join_(
@@ -77,7 +75,14 @@ device_aggregation_file <- function() {
     uniq_(ss_(x, col = c("id", "device", "operation"))),
     on = "id"
   ) |>
-    corder_(c("id", "code", "device", "operation", "parent", "body_system"))
+    corder_(c(
+      "id",
+      "code",
+      "device",
+      "operation",
+      "parent",
+      "body_system"
+    ))
 }
 
 #' @noRd

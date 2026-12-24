@@ -28,11 +28,11 @@ tables_file <- function() {
 
 #' @noRd
 process_tables <- function(x) {
-  x <- av_(x, AXIS = fill_(if_(x$field == "pos", x$value, NA)))
+  x <- av_(x, AXIS = fill_if_(x$field == "pos", x$value))
   x <- ss_(x, x$field %!=% "pos", names(x) %!=% "source")
-  x <- av_(x, title = fill_(if_(x$field == "title", x$value, NA)))
+  x <- av_(x, title = fill_if_(x$field == "title", x$value))
   x <- ss_(x, x$field %!=% "title")
-  x <- av_(x, code = fill_(if_(x$field == "code", x$value, NA)))
+  x <- av_(x, code = fill_if_(x$field == "code", x$value))
   x <- ss_(x, x$field %!=% "code")
   collapse::setrename(x, value = "label", AXIS = "pos")
   collapse::settfmv(x, "pos", as.integer)
@@ -69,9 +69,9 @@ list_sums_ <- function(x) {
 process_rows <- function(x) {
   x <- group_rows_(x)
   x <- ss_(x, x$field %!iin% c("codes", "values"))
-  x <- av_(x, AXIS = fill_(if_(x$field == "pos", x$value, NA)))
+  x <- av_(x, AXIS = fill_if_(x$field == "pos", x$value))
   x <- ss_(x, x$field %!=% "pos")
-  x <- av_(x, title = fill_(if_(x$field == "title", x$value, NA)))
+  x <- av_(x, title = fill_if_(x$field == "title", x$value))
   x <- ss_(x, x$field %!=% "title")
   x <- av_(x, code = if_(x$field == "code", x$value, NA))
   x <- av_(x, label = lead_(if_(x$field == "value", x$value, NA)))
@@ -93,10 +93,7 @@ process_section <- function(h, o) {
 #' @noRd
 process_system <- function(h, o) {
   x <- ss_(h, h$pos %iin% 1:2, c("pos", "title", "code", "label"))
-  x <- av_(
-    x,
-    system = p_(fill_(if_(x$pos == 1L, x$code, NA_character_)), x$code)
-  )
+  x <- av_(x, system = p_(fill_if_(x$pos == 1L, x$code)), x$code)
   x <- uniq_(ss_(x, x$pos %!=% 1L))
   x <- join_(av_(x, id = irow_(x)), o, on = c("id", "system"))
   gv_(
