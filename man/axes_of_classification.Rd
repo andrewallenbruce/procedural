@@ -25,9 +25,14 @@ Axes of Classification
 \examples{
 section()
 section("0")
+section("0")@child
 
-system()
-
-table()
-
+x <- section("0")
+x
+x <- x |> procedural:::add_axis("1")
+x
+x@child
+x <- x |> procedural:::add_axis("2")
+x
+x@child
 }
