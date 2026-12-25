@@ -1,5 +1,9 @@
 # Changelog
 
+## procedural 0.0.1.9028
+
+- `add_axis()`
+
 ## procedural 0.0.1.9027
 
 - [`section()`](https://andrewallenbruce.github.io/procedural/reference/axes_of_classification.md)

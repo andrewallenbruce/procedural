@@ -98,10 +98,10 @@ x
 x <- x |> procedural:::add_axis("1")
 x
 #> <procedural::System>
-#>  @ pos  : int 2
-#>  @ title: chr "System"
-#>  @ value: chr "1"
-#>  @ label: chr "Peripheral Nervous System"
+#>  @ pos  : int [1:2] 1 2
+#>  @ title: chr [1:2] "Section" "System"
+#>  @ value: chr [1:2] "0" "1"
+#>  @ label: chr [1:2] "Medical and Surgical" "Peripheral Nervous System"
 #>  @ child: Classes ‘tbl’ and 'data.frame':    17 obs. of  9 variables:
 #>  .. $ id   : int  23 24 25 26 27 28 29 30 31 32 ...
 #>  .. $ pos  : int  3 3 3 3 3 3 3 3 3 3 ...
@@ -136,23 +136,88 @@ x@child
 x <- x |> procedural:::add_axis("2")
 x
 #> <procedural::Table>
-#>  @ pos  : int 3
-#>  @ title: chr "Table"
-#>  @ value: chr "2"
-#>  @ label: chr "Change"
-#>  @ child: Classes ‘tbl’ and 'data.frame':    1 obs. of  9 variables:
-#>  .. $ id   : int 356
-#>  .. $ pos  : int 3
-#>  .. $ title: chr "Operation"
-#>  .. $ table: chr "0KC"
-#>  .. $ code : chr "C"
-#>  .. $ label: chr "Extirpation"
-#>  .. $ start: int 6607
-#>  .. $ end  : int 6634
-#>  .. $ rows : int 28
+#>  @ pos  : int [1:3] 1 2 3
+#>  @ title: chr [1:3] "Section" "System" "Table"
+#>  @ value: chr [1:3] "0" "1" "2"
+#>  @ label: chr [1:3] "Medical and Surgical" "Peripheral Nervous System" "Change"
+#>  @ child: List of 6
+#>  .. $ 1:Classes ‘tbl’ and 'data.frame':  1 obs. of  6 variables:
+#>  ..  ..$ table: int 89
+#>  ..  ..$ cell : int 356
+#>  ..  ..$ pos  : int 7
+#>  ..  ..$ title: chr "Qualifier"
+#>  ..  ..$ code : chr "Z"
+#>  ..  ..$ label: chr "No Qualifier"
+#>  .. $ 2:Classes ‘tbl’ and 'data.frame':  1 obs. of  6 variables:
+#>  ..  ..$ table: int 189
+#>  ..  ..$ cell : int 356
+#>  ..  ..$ pos  : int 7
+#>  ..  ..$ title: chr "Qualifier"
+#>  ..  ..$ code : chr "Z"
+#>  ..  ..$ label: chr "No Qualifier"
+#>  .. $ 3:Classes ‘tbl’ and 'data.frame':  1 obs. of  6 variables:
+#>  ..  ..$ table: int 244
+#>  ..  ..$ cell : int 356
+#>  ..  ..$ pos  : int 7
+#>  ..  ..$ title: chr "Qualifier"
+#>  ..  ..$ code : chr "Z"
+#>  ..  ..$ label: chr "No Qualifier"
+#>  .. $ 4:Classes ‘tbl’ and 'data.frame':  1 obs. of  6 variables:
+#>  ..  ..$ table: int 322
+#>  ..  ..$ cell : int 356
+#>  ..  ..$ pos  : int 7
+#>  ..  ..$ title: chr "Qualifier"
+#>  ..  ..$ code : chr "Z"
+#>  ..  ..$ label: chr "No Qualifier"
+#>  .. $ 5:Classes ‘tbl’ and 'data.frame':  1 obs. of  6 variables:
+#>  ..  ..$ table: int 531
+#>  ..  ..$ cell : int 356
+#>  ..  ..$ pos  : int 7
+#>  ..  ..$ title: chr "Qualifier"
+#>  ..  ..$ code : chr "Z"
+#>  ..  ..$ label: chr "No Qualifier"
+#>  .. $ 6:Classes ‘tbl’ and 'data.frame':  1 obs. of  6 variables:
+#>  ..  ..$ table: int 859
+#>  ..  ..$ cell : int 356
+#>  ..  ..$ pos  : int 7
+#>  ..  ..$ title: chr "Qualifier"
+#>  ..  ..$ code : chr "Z"
+#>  ..  ..$ label: chr "None"
 x@child
-#> # A data frame: 1 × 9
-#>      id   pos title     table code  label       start   end  rows
-#>   <int> <int> <chr>     <chr> <chr> <chr>       <int> <int> <int>
-#> 1   356     3 Operation 0KC   C     Extirpation  6607  6634    28
+#> $`1`
+#> # A data frame: 1 × 6
+#>   table  cell   pos title     code  label       
+#>   <int> <int> <int> <chr>     <chr> <chr>       
+#> 1    89   356     7 Qualifier Z     No Qualifier
+#> 
+#> $`2`
+#> # A data frame: 1 × 6
+#>   table  cell   pos title     code  label       
+#>   <int> <int> <int> <chr>     <chr> <chr>       
+#> 1   189   356     7 Qualifier Z     No Qualifier
+#> 
+#> $`3`
+#> # A data frame: 1 × 6
+#>   table  cell   pos title     code  label       
+#>   <int> <int> <int> <chr>     <chr> <chr>       
+#> 1   244   356     7 Qualifier Z     No Qualifier
+#> 
+#> $`4`
+#> # A data frame: 1 × 6
+#>   table  cell   pos title     code  label       
+#>   <int> <int> <int> <chr>     <chr> <chr>       
+#> 1   322   356     7 Qualifier Z     No Qualifier
+#> 
+#> $`5`
+#> # A data frame: 1 × 6
+#>   table  cell   pos title     code  label       
+#>   <int> <int> <int> <chr>     <chr> <chr>       
+#> 1   531   356     7 Qualifier Z     No Qualifier
+#> 
+#> $`6`
+#> # A data frame: 1 × 6
+#>   table  cell   pos title     code  label
+#>   <int> <int> <int> <chr>     <chr> <chr>
+#> 1   859   356     7 Qualifier Z     None 
+#> 
 ```

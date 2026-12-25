@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">procedural</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1.9027</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1.9028</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -144,10 +144,10 @@
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">x</span> <span class="op">|&gt;</span> <span class="fu">procedural</span><span class="fu">:::</span><span class="fu">add_axis</span><span class="op">(</span><span class="st">"1"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">x</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;procedural::System&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ pos  : int 2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ title: chr "System"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ value: chr "1"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ label: chr "Peripheral Nervous System"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ pos  : int [1:2] 1 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ title: chr [1:2] "Section" "System"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ value: chr [1:2] "0" "1"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ label: chr [1:2] "Medical and Surgical" "Peripheral Nervous System"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  @ child: Classes ‘tbl’ and 'data.frame':	17 obs. of  9 variables:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ id   : int  23 24 25 26 27 28 29 30 31 32 ...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ pos  : int  3 3 3 3 3 3 3 3 3 3 ...</span>
@@ -182,25 +182,90 @@
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">x</span> <span class="op">|&gt;</span> <span class="fu">procedural</span><span class="fu">:::</span><span class="fu">add_axis</span><span class="op">(</span><span class="st">"2"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">x</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;procedural::Table&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ pos  : int 3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ title: chr "Table"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ value: chr "2"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ label: chr "Change"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ child: Classes ‘tbl’ and 'data.frame':	1 obs. of  9 variables:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ id   : int 356</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ pos  : int 3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ title: chr "Operation"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ table: chr "0KC"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ code : chr "C"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ label: chr "Extirpation"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ start: int 6607</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ end  : int 6634</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ rows : int 28</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ pos  : int [1:3] 1 2 3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ title: chr [1:3] "Section" "System" "Table"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ value: chr [1:3] "0" "1" "2"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ label: chr [1:3] "Medical and Surgical" "Peripheral Nervous System" "Change"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ child: List of 6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ 1:Classes ‘tbl’ and 'data.frame':	1 obs. of  6 variables:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ table: int 89</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ cell : int 356</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ pos  : int 7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ title: chr "Qualifier"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ code : chr "Z"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ label: chr "No Qualifier"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ 2:Classes ‘tbl’ and 'data.frame':	1 obs. of  6 variables:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ table: int 189</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ cell : int 356</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ pos  : int 7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ title: chr "Qualifier"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ code : chr "Z"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ label: chr "No Qualifier"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ 3:Classes ‘tbl’ and 'data.frame':	1 obs. of  6 variables:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ table: int 244</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ cell : int 356</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ pos  : int 7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ title: chr "Qualifier"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ code : chr "Z"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ label: chr "No Qualifier"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ 4:Classes ‘tbl’ and 'data.frame':	1 obs. of  6 variables:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ table: int 322</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ cell : int 356</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ pos  : int 7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ title: chr "Qualifier"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ code : chr "Z"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ label: chr "No Qualifier"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ 5:Classes ‘tbl’ and 'data.frame':	1 obs. of  6 variables:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ table: int 531</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ cell : int 356</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ pos  : int 7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ title: chr "Qualifier"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ code : chr "Z"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ label: chr "No Qualifier"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ 6:Classes ‘tbl’ and 'data.frame':	1 obs. of  6 variables:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ table: int 859</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ cell : int 356</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ pos  : int 7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ title: chr "Qualifier"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ code : chr "Z"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ..  ..$ label: chr "None"</span>
 <span class="r-in"><span><span class="va">x</span><span class="op">@</span><span class="va">child</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A data frame: 1 × 9</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      id   pos title     table code  label       start   end  rows</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>   356     3 Operation 0KC   C     Extirpation  <span style="text-decoration: underline;">6</span>607  <span style="text-decoration: underline;">6</span>634    28</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $`1`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A data frame: 1 × 6</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   table  cell   pos title     code  label       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>    89   356     7 Qualifier Z     No Qualifier</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $`2`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A data frame: 1 × 6</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   table  cell   pos title     code  label       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>   189   356     7 Qualifier Z     No Qualifier</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $`3`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A data frame: 1 × 6</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   table  cell   pos title     code  label       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>   244   356     7 Qualifier Z     No Qualifier</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $`4`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A data frame: 1 × 6</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   table  cell   pos title     code  label       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>   322   356     7 Qualifier Z     No Qualifier</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $`5`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A data frame: 1 × 6</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   table  cell   pos title     code  label       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>   531   356     7 Qualifier Z     No Qualifier</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $`6`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A data frame: 1 × 6</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   table  cell   pos title     code  label</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>   859   356     7 Qualifier Z     None </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
