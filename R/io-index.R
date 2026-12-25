@@ -13,9 +13,9 @@ index_file <- function() {
   # create letter/entry/term columns ----------------------------------------
   x <- av_(
     x,
-    letter = fill_(if_(x$entity == "letter", x$value, NA)),
+    letter = fill_if_(x$entity == "letter", x$value),
     entry = csum_(x$source == "mainTerm/title"),
-    term = fill_(if_(x$source == "mainTerm/title", x$value, NA)),
+    term = fill_if_(x$source == "mainTerm/title", x$value),
     level = as.integer(if_(x$field == "level", x$value, NA))
   )
 
@@ -72,20 +72,9 @@ index_none <- function(x) {
   m <- ss_(x, x$entry %iin% i)
   x <- ss_(x, x$entry %!iin% i)
 
-  m <- av_(
-    m,
-    tag2 = lead_(if_(
-      m$tag %!in_% c("Use", "See"),
-      m$tag,
-      NA_character_
-    )),
-    code = lead_(if_(
-      m$tag %!in_% c("Use", "See"),
-      m$value,
-      NA_character_
-    ))
-  )
+  CND <- m$tag %!in_% c("Use", "See")
 
+  m <- av_(m, tag2 = lead_if_(CND, m$tag), code = lead_if_(CND, m$value))
   m <- ss_(m, whichnotNA_(m$code))
 
   gv_(m, "tag") <- p_(m$tag, ":", m$tag2)
@@ -108,13 +97,7 @@ tag_ <- function(x) {
 
 #' @noRd
 index_levels <- function(x) {
-  x <- ss_(
-    x,
-    isect_(
-      whichnotNA_(x$level),
-      whichnotNA_(x$lid)
-    )
-  )
+  x <- ss_(x, isect_(whichnotNA_(x$level), whichnotNA_(x$lid)))
 
   gv_(x, "field") <- cap_(
     cheapr::val_match(
@@ -140,13 +123,7 @@ index_levels <- function(x) {
   L2 <- tag_(ss_(N3, N3$entry %iin% i))
   N2 <- ss_(N3, N3$entry %!iin% i)
 
-  L1 <- tag_(
-    ss_(
-      N2,
-      N2$entry %iin% entry_(N2, 1L),
-      names(L2) %!=% "level"
-    )
-  )
+  L1 <- tag_(ss_(N2, N2$entry %iin% entry_(N2, 1L), names(L2) %!=% "level"))
 
   list(
     L1 = index_L1_(L1),
@@ -158,20 +135,8 @@ index_levels <- function(x) {
 
 #' @noRd
 index_L1_ <- function(x) {
-  x <- av_(
-    x,
-    tag2 = lead_(if_(
-      x$tag %!in_% c("Use", "See", "Title"),
-      x$tag,
-      NA_character_
-    )),
-    code = lead_(if_(
-      x$tag %!in_% c("Use", "See", "Title"),
-      x$value,
-      NA_character_
-    )),
-    where = "end"
-  )
+  CND <- x$tag %!in_% c("Use", "See", "Title")
+  x <- av2_(x, tag2 = lead_if_(CND, x$tag), code = lead_if_(CND, x$value))
   x <- ss_(x, whichnotNA_(x$code))
   gv_(x, "tag") <- p_(x$tag, ":", x$tag2)
   x <- rorder_(x, c("row", "entry", "letter", "lid"))
@@ -191,19 +156,15 @@ index_L2_ <- function(x) {
   ))
 
   x2 <- ss_(x, x$L1 %iin% i)
-  x2 <- av_(
-    x2,
-    prevalue = fill_if_(x2$level == 1L, x2$value),
-    where = "end"
-  )
-
+  x2 <- av2_(x2, pre = fill_if_(x2$level == 1L, x2$value))
   x2 <- index_L1_(ss_(x2, x2$level %!=% 1L))
+  gv_(x2, "value") <- p_(x2$pre, ", ", x2$value)
 
-  gv_(x2, "value") <- p_(x2$prevalue, ", ", x2$value)
-
-  x2 <- gv_(x2, c("row", "entry", "letter", "tag", "value", "term"))
-
-  rbind_(x1, x2, fill_in = TRUE) |>
+  rbind_(
+    x1,
+    gv_(x2, c("row", "entry", "letter", "tag", "value", "term")),
+    fill_in = TRUE
+  ) |>
     corder_(c(
       "row",
       "entry",

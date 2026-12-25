@@ -19,6 +19,11 @@ av_ <- function(.data, ..., where = "front") {
 }
 
 #' @noRd
+av2_ <- function(.data, ..., where = "end") {
+  collapse::av(x = .data, ..., pos = where)
+}
+
+#' @noRd
 `av_<-` <- function(.data, where = "front", value) {
   collapse::`av<-`(x = .data, pos = where, value = value)
 }
@@ -37,7 +42,13 @@ corder_ <- function(
   regex = FALSE,
   ...
 ) {
-  collapse::colorderv(X = x, neworder = columns, pos = pos, regex = regex, ...)
+  collapse::colorderv(
+    X = x,
+    neworder = columns,
+    pos = pos,
+    regex = regex,
+    ...
+  )
 }
 
 #' @noRd
@@ -67,6 +78,11 @@ fill_ <- function(.data, ...) {
 #' @noRd
 fill_if_ <- function(cond, then, otherwise = NA) {
   fill_(if_(cond = cond, then = then, otherwise = otherwise))
+}
+
+#' @noRd
+lead_if_ <- function(cond, then, otherwise = NA) {
+  lead_(if_(cond = cond, then = then, otherwise = otherwise))
 }
 
 #' @noRd

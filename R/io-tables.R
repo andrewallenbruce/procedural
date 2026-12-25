@@ -74,7 +74,7 @@ process_rows <- function(x) {
   x <- av_(x, title = fill_if_(x$field == "title", x$value))
   x <- ss_(x, x$field %!=% "title")
   x <- av_(x, code = if_(x$field == "code", x$value, NA))
-  x <- av_(x, label = lead_(if_(x$field == "value", x$value, NA)))
+  x <- av_(x, label = lead_if_(x$field == "value", x$value))
   x <- ss_(x, whichnotNA_(x$code))
   collapse::setrename(x, AXIS = "pos")
   collapse::settfmv(x, "pos", as.integer)
@@ -96,28 +96,31 @@ process_system <- function(h, o) {
   h <- av_(h, system = p_(fill_if_(h$pos == 1L, h$code), h$code))
   h <- uniq_(ss_(h, h$pos %!=% 1L))
   h <- join_(av_(h, id = irow_(h)), o, on = c("id", "system"))
-  gv_(
-    h,
-    c("id", "pos", "title", "system", "code", "label", "start", "end", "tables")
+  N <- c(
+    "id",
+    "pos",
+    "title",
+    "system",
+    "code",
+    "label",
+    "start",
+    "end",
+    "tables"
   )
+  gv_(h, N)
 }
 
 #' @noRd
 finalize_Tables <- function(h, o, r) {
+  N <- c("id", "pos", "title", "table", "code", "label")
   collapse::setrename(h, table = "id")
   h <- join_(h, ss_(o, col = c("id", "table")), on = "id")
-  h <- ss_(
-    h,
-    h$pos %==% 3L,
-    c("id", "pos", "title", "table", "code", "label")
-  )
+  h <- ss_(h, h$pos %==% 3L, N)
   h <- av_(h, rows = count_(ss_(r, r$pos %==% 4L, c("table"))$table)$count)
   h <- av_(h, start = csum_(c_(1L, h$rows))[irow_(h)])
   h <- av_(h, end = lead_(h$start) - 1L)
   i <- nrow_(h)
   h$end[i] <- h$start[i] + h$rows[i] - 1L
-  gv_(
-    h,
-    c("id", "pos", "title", "table", "code", "label", "start", "end", "rows")
-  )
+  N <- c("id", "pos", "title", "table", "code", "label", "start", "end", "rows")
+  gv_(h, N)
 }
