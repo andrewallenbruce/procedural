@@ -14,8 +14,8 @@ class_axis := S7::new_class(
 Section := S7::new_class(
   parent = class_axis,
   properties = list(
-    pos = prop_scalar(S7::class_integer, getter = \(self) 1L),
-    title = prop_scalar(S7::class_character, getter = \(self) "Section")
+    pos = prop_scalar(S7::class_integer, getter = function(self) 1L),
+    title = prop_scalar(S7::class_character, getter = function(self) "Section")
   )
 )
 
@@ -23,8 +23,10 @@ Section := S7::new_class(
 System := S7::new_class(
   parent = class_axis,
   properties = list(
-    pos = prop_scalar(S7::class_integer, getter = \(self) 2L),
-    title = prop_scalar(S7::class_character, getter = \(self) "System")
+    pos = S7::new_property(S7::class_integer, getter = function(self) 1:2),
+    title = S7::new_property(S7::class_character, getter = function(self) {
+      c("Section", "System")
+    })
   )
 )
 
@@ -32,8 +34,21 @@ System := S7::new_class(
 Table := S7::new_class(
   parent = class_axis,
   properties = list(
-    pos = prop_scalar(S7::class_integer, getter = \(self) 3L),
-    title = prop_scalar(S7::class_character, getter = \(self) "Table")
+    pos = S7::new_property(S7::class_integer, getter = function(self) 1:3),
+    title = S7::new_property(S7::class_character, getter = function(self) {
+      c("Section", "System", "Table")
+    })
+  )
+)
+
+#' @noRd
+Row := S7::new_class(
+  parent = class_axis,
+  properties = list(
+    pos = S7::new_property(S7::class_integer, getter = function(self) 1:4),
+    title = S7::new_property(S7::class_character, getter = function(self) {
+      c("Section", "System", "Table", "Row")
+    })
   )
 )
 
@@ -43,21 +58,29 @@ add_axis := S7::new_generic("x")
 #' @noRd
 S7::method(add_axis, Section) <- function(x, code = NULL) {
   if (is.null(code)) {
-    return(x@child)
+    return(x)
   }
-  x <- ss_(x@child, x@child$code %==% code)
+  z <- ss_(x@child, x@child$code %==% code)
   y <- tables_file()$Tables
-  y <- ss_(y, y$id %iin% x$start:x$end)
-  System(value = x$code, label = x$label, child = y)
+  System(
+    value = c(x@value, z$code),
+    label = c(x@label, z$label),
+    child = ss_(y, y$id %iin% z$start:z$end)
+  )
 }
 
 #' @noRd
 S7::method(add_axis, System) <- function(x, code = NULL) {
   if (is.null(code)) {
-    return(x@child)
+    return(x)
   }
-  x <- ss_(x@child, x@child$code %==% code)
-  y <- tables_file()$Tables
-  y <- ss_(y, y$id %iin% x$start:x$end)
-  Table(value = x$code, label = x$label, child = y)
+  z <- ss_(x@child, x@child$code %==% code)
+  i <- z$start:z$end
+  y <- tables_file()$Rows
+  y <- ss_(y, row = if (length(i) == 1L) y$cell %==% i else y$cell %iin% i)
+  Table(
+    value = c(x@value, z$code),
+    label = c(x@label, z$label),
+    child = collapse::rsplit(y, ~row)
+  )
 }
