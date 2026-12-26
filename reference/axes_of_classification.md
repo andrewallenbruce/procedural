@@ -102,37 +102,38 @@ x
 #>  @ title: chr [1:2] "Section" "System"
 #>  @ value: chr [1:2] "0" "1"
 #>  @ label: chr [1:2] "Medical and Surgical" "Peripheral Nervous System"
-#>  @ child: Classes ‘tbl’ and 'data.frame':    17 obs. of  9 variables:
-#>  .. $ id   : int  23 24 25 26 27 28 29 30 31 32 ...
-#>  .. $ pos  : int  3 3 3 3 3 3 3 3 3 3 ...
-#>  .. $ title: chr  "Operation" "Operation" "Operation" "Operation" ...
-#>  .. $ table: chr  "012" "015" "018" "019" ...
-#>  .. $ code : chr  "2" "5" "8" "9" ...
-#>  .. $ label: chr  "Change" "Destruction" "Division" "Drainage" ...
-#>  .. $ start: int  356 357 380 403 449 472 495 518 519 520 ...
-#>  .. $ end  : int  356 379 402 448 471 494 517 518 519 542 ...
-#>  .. $ rows : int  1 23 23 46 23 23 23 1 1 23 ...
+#>  @ child: Classes ‘tbl’ and 'data.frame':    17 obs. of  10 variables:
+#>  .. $ id         : int  23 24 25 26 27 28 29 30 31 32 ...
+#>  .. $ pos        : int  3 3 3 3 3 3 3 3 3 3 ...
+#>  .. $ title      : chr  "Operation" "Operation" "Operation" "Operation" ...
+#>  .. $ table      : chr  "012" "015" "018" "019" ...
+#>  .. $ code       : chr  "2" "5" "8" "9" ...
+#>  .. $ label      : chr  "Change" "Destruction" "Division" "Drainage" ...
+#>  .. $ start      : int  356 357 380 403 449 472 495 518 519 520 ...
+#>  .. $ end        : int  356 379 402 448 471 494 517 518 519 542 ...
+#>  .. $ rows       : int  1 23 23 46 23 23 23 1 1 23 ...
+#>  .. $ description: chr  "Peripheral Nervous System, Change" "Peripheral Nervous System, Destruction" "Peripheral Nervous System, Division" "Peripheral Nervous System, Drainage" ...
 x@child
-#> # A data frame: 17 × 9
-#>       id   pos title     table code  label       start   end  rows
-#>    <int> <int> <chr>     <chr> <chr> <chr>       <int> <int> <int>
-#>  1    23     3 Operation 012   2     Change        356   356     1
-#>  2    24     3 Operation 015   5     Destruction   357   379    23
-#>  3    25     3 Operation 018   8     Division      380   402    23
-#>  4    26     3 Operation 019   9     Drainage      403   448    46
-#>  5    27     3 Operation 01B   B     Excision      449   471    23
-#>  6    28     3 Operation 01C   C     Extirpation   472   494    23
-#>  7    29     3 Operation 01D   D     Extraction    495   517    23
-#>  8    30     3 Operation 01H   H     Insertion     518   518     1
-#>  9    31     3 Operation 01J   J     Inspection    519   519     1
-#> 10    32     3 Operation 01N   N     Release       520   542    23
-#> 11    33     3 Operation 01P   P     Removal       543   544     2
-#> 12    34     3 Operation 01Q   Q     Repair        545   567    23
-#> 13    35     3 Operation 01R   R     Replacement   568   580    13
-#> 14    36     3 Operation 01S   S     Reposition    581   598    18
-#> 15    37     3 Operation 01U   U     Supplement    599   611    13
-#> 16    38     3 Operation 01W   W     Revision      612   613     2
-#> 17    39     3 Operation 01X   X     Transfer      614   625    12
+#> # A data frame: 17 × 10
+#>       id   pos title     table code  label       start   end  rows description  
+#>    <int> <int> <chr>     <chr> <chr> <chr>       <int> <int> <int> <chr>        
+#>  1    23     3 Operation 012   2     Change        356   356     1 Peripheral N…
+#>  2    24     3 Operation 015   5     Destruction   357   379    23 Peripheral N…
+#>  3    25     3 Operation 018   8     Division      380   402    23 Peripheral N…
+#>  4    26     3 Operation 019   9     Drainage      403   448    46 Peripheral N…
+#>  5    27     3 Operation 01B   B     Excision      449   471    23 Peripheral N…
+#>  6    28     3 Operation 01C   C     Extirpation   472   494    23 Peripheral N…
+#>  7    29     3 Operation 01D   D     Extraction    495   517    23 Peripheral N…
+#>  8    30     3 Operation 01H   H     Insertion     518   518     1 Peripheral N…
+#>  9    31     3 Operation 01J   J     Inspection    519   519     1 Peripheral N…
+#> 10    32     3 Operation 01N   N     Release       520   542    23 Peripheral N…
+#> 11    33     3 Operation 01P   P     Removal       543   544     2 Peripheral N…
+#> 12    34     3 Operation 01Q   Q     Repair        545   567    23 Peripheral N…
+#> 13    35     3 Operation 01R   R     Replacement   568   580    13 Peripheral N…
+#> 14    36     3 Operation 01S   S     Reposition    581   598    18 Peripheral N…
+#> 15    37     3 Operation 01U   U     Supplement    599   611    13 Peripheral N…
+#> 16    38     3 Operation 01W   W     Revision      612   613     2 Peripheral N…
+#> 17    39     3 Operation 01X   X     Transfer      614   625    12 Peripheral N…
 x <- x |> procedural:::add_axis("2")
 x
 #> <procedural::Table>
@@ -140,84 +141,22 @@ x
 #>  @ title: chr [1:3] "Section" "System" "Table"
 #>  @ value: chr [1:3] "0" "1" "2"
 #>  @ label: chr [1:3] "Medical and Surgical" "Peripheral Nervous System" "Change"
-#>  @ child: List of 6
-#>  .. $ 1:Classes ‘tbl’ and 'data.frame':  1 obs. of  6 variables:
-#>  ..  ..$ table: int 89
-#>  ..  ..$ cell : int 356
-#>  ..  ..$ pos  : int 7
-#>  ..  ..$ title: chr "Qualifier"
-#>  ..  ..$ code : chr "Z"
-#>  ..  ..$ label: chr "No Qualifier"
-#>  .. $ 2:Classes ‘tbl’ and 'data.frame':  1 obs. of  6 variables:
-#>  ..  ..$ table: int 189
-#>  ..  ..$ cell : int 356
-#>  ..  ..$ pos  : int 7
-#>  ..  ..$ title: chr "Qualifier"
-#>  ..  ..$ code : chr "Z"
-#>  ..  ..$ label: chr "No Qualifier"
-#>  .. $ 3:Classes ‘tbl’ and 'data.frame':  1 obs. of  6 variables:
-#>  ..  ..$ table: int 244
-#>  ..  ..$ cell : int 356
-#>  ..  ..$ pos  : int 7
-#>  ..  ..$ title: chr "Qualifier"
-#>  ..  ..$ code : chr "Z"
-#>  ..  ..$ label: chr "No Qualifier"
-#>  .. $ 4:Classes ‘tbl’ and 'data.frame':  1 obs. of  6 variables:
-#>  ..  ..$ table: int 322
-#>  ..  ..$ cell : int 356
-#>  ..  ..$ pos  : int 7
-#>  ..  ..$ title: chr "Qualifier"
-#>  ..  ..$ code : chr "Z"
-#>  ..  ..$ label: chr "No Qualifier"
-#>  .. $ 5:Classes ‘tbl’ and 'data.frame':  1 obs. of  6 variables:
-#>  ..  ..$ table: int 531
-#>  ..  ..$ cell : int 356
-#>  ..  ..$ pos  : int 7
-#>  ..  ..$ title: chr "Qualifier"
-#>  ..  ..$ code : chr "Z"
-#>  ..  ..$ label: chr "No Qualifier"
-#>  .. $ 6:Classes ‘tbl’ and 'data.frame':  1 obs. of  6 variables:
-#>  ..  ..$ table: int 859
-#>  ..  ..$ cell : int 356
-#>  ..  ..$ pos  : int 7
-#>  ..  ..$ title: chr "Qualifier"
-#>  ..  ..$ code : chr "Z"
-#>  ..  ..$ label: chr "None"
+#>  @ child: Classes ‘tbl’ and 'data.frame':    6 obs. of  7 variables:
+#>  .. $ table: int  89 189 244 322 531 859
+#>  .. $ row  : int  1 2 3 4 5 6
+#>  .. $ cell : int  356 356 356 356 356 356
+#>  .. $ pos  : int  7 7 7 7 7 7
+#>  .. $ title: chr  "Qualifier" "Qualifier" "Qualifier" "Qualifier" ...
+#>  .. $ code : chr  "Z" "Z" "Z" "Z" ...
+#>  .. $ label: chr  "No Qualifier" "No Qualifier" "No Qualifier" "No Qualifier" ...
 x@child
-#> $`1`
-#> # A data frame: 1 × 6
-#>   table  cell   pos title     code  label       
-#>   <int> <int> <int> <chr>     <chr> <chr>       
-#> 1    89   356     7 Qualifier Z     No Qualifier
-#> 
-#> $`2`
-#> # A data frame: 1 × 6
-#>   table  cell   pos title     code  label       
-#>   <int> <int> <int> <chr>     <chr> <chr>       
-#> 1   189   356     7 Qualifier Z     No Qualifier
-#> 
-#> $`3`
-#> # A data frame: 1 × 6
-#>   table  cell   pos title     code  label       
-#>   <int> <int> <int> <chr>     <chr> <chr>       
-#> 1   244   356     7 Qualifier Z     No Qualifier
-#> 
-#> $`4`
-#> # A data frame: 1 × 6
-#>   table  cell   pos title     code  label       
-#>   <int> <int> <int> <chr>     <chr> <chr>       
-#> 1   322   356     7 Qualifier Z     No Qualifier
-#> 
-#> $`5`
-#> # A data frame: 1 × 6
-#>   table  cell   pos title     code  label       
-#>   <int> <int> <int> <chr>     <chr> <chr>       
-#> 1   531   356     7 Qualifier Z     No Qualifier
-#> 
-#> $`6`
-#> # A data frame: 1 × 6
-#>   table  cell   pos title     code  label
-#>   <int> <int> <int> <chr>     <chr> <chr>
-#> 1   859   356     7 Qualifier Z     None 
-#> 
+#> # A data frame: 6 × 7
+#>   table   row  cell   pos title     code  label       
+#>   <int> <int> <int> <int> <chr>     <chr> <chr>       
+#> 1    89     1   356     7 Qualifier Z     No Qualifier
+#> 2   189     2   356     7 Qualifier Z     No Qualifier
+#> 3   244     3   356     7 Qualifier Z     No Qualifier
+#> 4   322     4   356     7 Qualifier Z     No Qualifier
+#> 5   531     5   356     7 Qualifier Z     No Qualifier
+#> 6   859     6   356     7 Qualifier Z     None        
 ```
