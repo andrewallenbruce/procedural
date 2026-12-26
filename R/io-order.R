@@ -24,7 +24,7 @@ order_file <- function(profile = c("index", "table", "code")) {
 }
 
 #' @noRd
-process_order <- function() {
+process_order <- function(profile = NULL) {
   x <- order_file("index") |>
     collapse::rsplit(~valid) |>
     name_(c("Tables", "Codes")) |>
@@ -107,12 +107,28 @@ process_order <- function() {
   i <- nrow_(x$Sections)
   x$Sections$end[i] <- x$Sections$start[i] + x$Sections$systems[i] - 1L
 
-  list(
+  x <- list(
     Sections = x$Sections,
     Systems = x$Systems,
     Tables = x$Tables,
     Rows = x$Rows,
     Cells = x$Cells,
     Atoms = x$Atoms
+  )
+
+  if (is.null(profile)) {
+    return(x)
+  }
+  switch(
+    rlang::arg_match(
+      profile,
+      values = c("sections", "systems", "tables", "rows", "cells", "atoms")
+    ),
+    sections = x$Sections,
+    systems = x$Systems,
+    tables = x$Tables,
+    rows = x$Rows,
+    cells = x$Cells,
+    atoms = x$Atoms
   )
 }

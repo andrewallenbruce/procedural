@@ -61,7 +61,7 @@ S7::method(add_axis, Section) <- function(x, code = NULL) {
     return(x)
   }
   z <- ss_(x@child, x@child$code %==% code)
-  y <- tables_file()$Tables
+  y <- Process_Tables()
   System(
     value = c(x@value, z$code),
     label = c(x@label, z$label),
@@ -76,11 +76,11 @@ S7::method(add_axis, System) <- function(x, code = NULL) {
   }
   z <- ss_(x@child, x@child$code %==% code)
   i <- z$start:z$end
-  y <- tables_file()$Rows
+  y <- Process_Rows()
   y <- ss_(y, row = if (length(i) == 1L) y$cell %==% i else y$cell %iin% i)
   Table(
     value = c(x@value, z$code),
     label = c(x@label, z$label),
-    child = collapse::rsplit(y, ~row)
+    child = y # collapse::rsplit(y, ~row)
   )
 }

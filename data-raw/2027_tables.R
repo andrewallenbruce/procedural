@@ -18,3 +18,29 @@ av_(r, id = irow_(r))
 c <- ss_(x$Rows, x$Rows$pos %!=% 4L, names(x$Rows) %!=% "cell")
 
 usethis::use_data(pcs_tables, overwrite = TRUE)
+
+z <- x$Rows
+z <- collapse::group_by_vars(z, "table") |>
+  collapse::mtt(row = csum_(source == "pcsRow/@codes")) |>
+  collapse::fungroup() |>
+  collapse::sbt(!field %in% c("codes", "values")) |>
+  gv_(c("table", "row", "field", "value", "source"))
+
+z <- av_(z, AXIS = fill_if_(z$field == "pos", z$value))
+z <- ss_(z, z$field %!=% "pos")
+z <- av_(z, title = fill_if_(z$field == "title", z$value))
+z <- ss_(z, z$field %!=% "title")
+z <- av_(z, code = if_(z$field == "code", z$value, NA))
+z <- av_(z, label = lead_if_(z$field == "value", z$value))
+z <- ss_(z, whichnotNA_(z$code))
+collapse::setrename(z, AXIS = "pos")
+collapse::settfmv(z, "pos", as.integer)
+z
+
+z |>
+  collapse::group_by_vars("table", "row") |>
+  collapse::mtt(
+    cell = lead_(csum_(source == "pcsRow/axis/@values"))
+  ) |>
+  collapse::fungroup() |>
+  gv_(c("id", "table", "row", "cell", "field", "value"))

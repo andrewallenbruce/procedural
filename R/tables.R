@@ -22,11 +22,11 @@ NULL
 #' @export
 section <- function(code = NULL) {
   if (is.null(code)) {
-    return(tables_file()$Sections)
+    return(Process_Sections())
   }
-  x <- tables_file()$Sections
+  x <- Process_Sections()
   x <- ss_(x, x$code %==% code)
-  y <- tables_file()$Systems
+  y <- Process_Systems()
   y <- ss_(y, y$id %iin% x$start:x$end)
   Section(value = x$code, label = x$label, child = y)
 }
