@@ -1,5 +1,9 @@
 # Changelog
 
+## procedural 0.0.1.9029
+
+- fix: filtering of rows when a table is created
+
 ## procedural 0.0.1.9028
 
 - `add_axis()`

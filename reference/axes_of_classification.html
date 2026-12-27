@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">procedural</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1.9028</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1.9029</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -94,6 +94,7 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">17</span>    17     1 Section X     New Technology                    104   118      15</span>
 <span class="r-in"><span><span class="fu">section</span><span class="op">(</span><span class="st">"0"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;procedural::Section&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ code : chr "0"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  @ pos  : int 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  @ title: chr "Section"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  @ value: chr "0"</span>
@@ -127,6 +128,7 @@
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">section</span><span class="op">(</span><span class="st">"0"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">x</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;procedural::Section&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ code : chr "0"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  @ pos  : int 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  @ title: chr "Section"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  @ value: chr "0"</span>
@@ -144,8 +146,9 @@
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">x</span> <span class="op">|&gt;</span> <span class="fu">procedural</span><span class="fu">:::</span><span class="fu">add_axis</span><span class="op">(</span><span class="st">"1"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">x</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;procedural::System&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ code : chr "01"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  @ pos  : int [1:2] 1 2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ title: chr [1:2] "Section" "System"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ title: chr [1:2] "Section" "Body System"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  @ value: chr [1:2] "0" "1"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  @ label: chr [1:2] "Medical and Surgical" "Peripheral Nervous System"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  @ child: Classes ‘tbl’ and 'data.frame':	17 obs. of  10 variables:</span>
@@ -183,28 +186,29 @@
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">x</span> <span class="op">|&gt;</span> <span class="fu">procedural</span><span class="fu">:::</span><span class="fu">add_axis</span><span class="op">(</span><span class="st">"2"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">x</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;procedural::Table&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ pos  : int [1:3] 1 2 3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ title: chr [1:3] "Section" "System" "Table"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ value: chr [1:3] "0" "1" "2"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ label: chr [1:3] "Medical and Surgical" "Peripheral Nervous System" "Change"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ child: Classes ‘tbl’ and 'data.frame':	6 obs. of  7 variables:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ table: int  89 189 244 322 531 859</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ row  : int  1 2 3 4 5 6</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ cell : int  356 356 356 356 356 356</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ pos  : int  7 7 7 7 7 7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ title: chr  "Qualifier" "Qualifier" "Qualifier" "Qualifier" ...</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ code : chr  "Z" "Z" "Z" "Z" ...</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ label: chr  "No Qualifier" "No Qualifier" "No Qualifier" "No Qualifier" ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ code       : chr "012"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ pos        : int [1:3] 1 2 3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ title      : chr [1:3] "Section" "Body System" "Operation"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ value      : chr [1:3] "0" "1" "2"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ label      : chr [1:3] "Medical and Surgical" "Peripheral Nervous System" "Change"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ child      : Classes ‘tbl’ and 'data.frame':	5 obs. of  7 variables:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ table: int  23 23 23 23 23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ row  : int  1 1 1 1 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ cell : int  89 90 91 91 92</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ pos  : int  4 5 6 6 7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ title: chr  "Body Part" "Approach" "Device" "Device" ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ code : chr  "Y" "X" "0" "Y" ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  .. $ label: chr  "Peripheral Nerve" "External" "Drainage Device" "Other Device" ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  @ description: chr "Peripheral Nervous System, Change"</span>
 <span class="r-in"><span><span class="va">x</span><span class="op">@</span><span class="va">child</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A data frame: 6 × 7</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   table   row  cell   pos title     code  label       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>    89     1   356     7 Qualifier Z     No Qualifier</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>   189     2   356     7 Qualifier Z     No Qualifier</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>   244     3   356     7 Qualifier Z     No Qualifier</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>   322     4   356     7 Qualifier Z     No Qualifier</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>   531     5   356     7 Qualifier Z     No Qualifier</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span>   859     6   356     7 Qualifier Z     None        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A data frame: 5 × 7</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   table   row  cell   pos title     code  label           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>    23     1    89     4 Body Part Y     Peripheral Nerve</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>    23     1    90     5 Approach  X     External        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>    23     1    91     6 Device    0     Drainage Device </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>    23     1    91     6 Device    Y     Other Device    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>    23     1    92     7 Qualifier Z     No Qualifier    </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

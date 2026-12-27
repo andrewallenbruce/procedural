@@ -48,6 +48,7 @@ section()
 #> 17    17     1 Section X     New Technology                    104   118      15
 section("0")
 #> <procedural::Section>
+#>  @ code : chr "0"
 #>  @ pos  : int 1
 #>  @ title: chr "Section"
 #>  @ value: chr "0"
@@ -81,6 +82,7 @@ section("0")@child
 x <- section("0")
 x
 #> <procedural::Section>
+#>  @ code : chr "0"
 #>  @ pos  : int 1
 #>  @ title: chr "Section"
 #>  @ value: chr "0"
@@ -98,8 +100,9 @@ x
 x <- x |> procedural:::add_axis("1")
 x
 #> <procedural::System>
+#>  @ code : chr "01"
 #>  @ pos  : int [1:2] 1 2
-#>  @ title: chr [1:2] "Section" "System"
+#>  @ title: chr [1:2] "Section" "Body System"
 #>  @ value: chr [1:2] "0" "1"
 #>  @ label: chr [1:2] "Medical and Surgical" "Peripheral Nervous System"
 #>  @ child: Classes ‘tbl’ and 'data.frame':    17 obs. of  10 variables:
@@ -137,26 +140,27 @@ x@child
 x <- x |> procedural:::add_axis("2")
 x
 #> <procedural::Table>
-#>  @ pos  : int [1:3] 1 2 3
-#>  @ title: chr [1:3] "Section" "System" "Table"
-#>  @ value: chr [1:3] "0" "1" "2"
-#>  @ label: chr [1:3] "Medical and Surgical" "Peripheral Nervous System" "Change"
-#>  @ child: Classes ‘tbl’ and 'data.frame':    6 obs. of  7 variables:
-#>  .. $ table: int  89 189 244 322 531 859
-#>  .. $ row  : int  1 2 3 4 5 6
-#>  .. $ cell : int  356 356 356 356 356 356
-#>  .. $ pos  : int  7 7 7 7 7 7
-#>  .. $ title: chr  "Qualifier" "Qualifier" "Qualifier" "Qualifier" ...
-#>  .. $ code : chr  "Z" "Z" "Z" "Z" ...
-#>  .. $ label: chr  "No Qualifier" "No Qualifier" "No Qualifier" "No Qualifier" ...
+#>  @ code       : chr "012"
+#>  @ pos        : int [1:3] 1 2 3
+#>  @ title      : chr [1:3] "Section" "Body System" "Operation"
+#>  @ value      : chr [1:3] "0" "1" "2"
+#>  @ label      : chr [1:3] "Medical and Surgical" "Peripheral Nervous System" "Change"
+#>  @ child      : Classes ‘tbl’ and 'data.frame':  5 obs. of  7 variables:
+#>  .. $ table: int  23 23 23 23 23
+#>  .. $ row  : int  1 1 1 1 1
+#>  .. $ cell : int  89 90 91 91 92
+#>  .. $ pos  : int  4 5 6 6 7
+#>  .. $ title: chr  "Body Part" "Approach" "Device" "Device" ...
+#>  .. $ code : chr  "Y" "X" "0" "Y" ...
+#>  .. $ label: chr  "Peripheral Nerve" "External" "Drainage Device" "Other Device" ...
+#>  @ description: chr "Peripheral Nervous System, Change"
 x@child
-#> # A data frame: 6 × 7
-#>   table   row  cell   pos title     code  label       
-#>   <int> <int> <int> <int> <chr>     <chr> <chr>       
-#> 1    89     1   356     7 Qualifier Z     No Qualifier
-#> 2   189     2   356     7 Qualifier Z     No Qualifier
-#> 3   244     3   356     7 Qualifier Z     No Qualifier
-#> 4   322     4   356     7 Qualifier Z     No Qualifier
-#> 5   531     5   356     7 Qualifier Z     No Qualifier
-#> 6   859     6   356     7 Qualifier Z     None        
+#> # A data frame: 5 × 7
+#>   table   row  cell   pos title     code  label           
+#>   <int> <int> <int> <int> <chr>     <chr> <chr>           
+#> 1    23     1    89     4 Body Part Y     Peripheral Nerve
+#> 2    23     1    90     5 Approach  X     External        
+#> 3    23     1    91     6 Device    0     Drainage Device 
+#> 4    23     1    91     6 Device    Y     Other Device    
+#> 5    23     1    92     7 Qualifier Z     No Qualifier    
 ```
