@@ -65,7 +65,8 @@ Atom := S7::new_class(
 Code := S7::new_class(
   parent = class_axis,
   properties = list(
-    pos = S7::new_property(getter = function(self) 1:7)
+    pos = S7::new_property(getter = function(self) 1:7),
+    description = S7::class_character
   )
 )
 
@@ -224,12 +225,14 @@ S7::method(add_axis, Atom) <- function(x, code = NULL) {
       x@child$code %==% code
     )
   )
+  y <- order_file("code")
 
   Code(
     code = paste0(x@code, z$code),
     title = c(x@title, z$title),
     value = c(x@value, z$code),
     label = c(x@label, z$label),
+    description = ss_(y, y$code %==% paste0(x@code, z$code))$description,
     child = NULL
   )
 }
