@@ -1,47 +1,26 @@
 #' @noRd
 definitions_file <- function() {
-  x <- load_parquet("definitions")
-
-  # create section/axis/name columns ----------------------------------------
+  N <- c("record_index", "entity", "field", "value", "value_kind")
+  x <- load_parquet("definitions", N)
   x <- av_(
     x,
-    section = fill_(
-      if_(
-        x$entity == "section" & x$value_kind == "attribute",
-        x$value,
-        NA_character_
-      )
+    section = fill_if_(
+      x$entity == "section" & x$value_kind == "attribute",
+      x$value
     ),
     axis = if_(
       x$entity == "axis" & x$value_kind == "attribute",
       x$value,
       NA_character_
     ),
-    title = lead_(
-      if_(
-        x$entity == "axis" & x$field == "title",
-        x$value,
-        NA_character_
-      )
-    )
+    title = lead_if_(x$entity == "axis" & x$field == "title", x$value)
   )
 
-  x <- ss_(
-    x,
-    x$entity %!=% "section",
-    c(
-      "section",
-      "axis",
-      "title",
-      "record_index",
-      "entity",
-      "field",
-      "value"
-    )
-  )
-  x <- collapse::rsplit(x, ~record_index)
-  x <- purrr::map(x, map_definitions_file)
-  x <- rbind_(x)
+  N <- c("section", "axis", "title", N[-5L])
+  x <- ss_(x, x$entity %!=% "section", N) |>
+    collapse::rsplit(~record_index) |>
+    purrr::map(map_definitions_file) |>
+    rbind_()
 
   x <- av_(x, entry = csum_(x$field == "value"))
   collapse::settfmv(x, "axis", as.integer)
@@ -52,7 +31,7 @@ definitions_file <- function() {
   x <- join_(
     ss_(x, x$field %!=% "value"),
     term,
-    on = c("entry", "section", "axis", "title"),
+    on = c("entry", N[1:3]),
     multiple = TRUE
   )
 
@@ -62,8 +41,8 @@ definitions_file <- function() {
 
 #' @noRd
 map_definitions_file <- function(x) {
-  gv_(x, "axis") <- fill_(x$axis)
-  gv_(x, "title") <- fill_(x$title)
+  gv_(x, "axis") <- fill_(gv_(x, "axis"))
+  gv_(x, "title") <- fill_(gv_(x, "title"))
   gv_(x, "field") <- if_(x$entity == "axis/terms/includes", "includes", x$field)
 
   x <- ss_(x, x$entity %!=% "axis")

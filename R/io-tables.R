@@ -1,6 +1,6 @@
 #' @noRd
 Tables_File <- function(profile = NULL) {
-  x <- gv_(load_parquet("tables"), c("field", "value", "entity", "source"))
+  x <- load_parquet("tables", c("field", "value", "entity", "source"))
   gv_(x, "field") <- replace_(gv_(x, "field"), "label/code", "code")
   x <- ss_(x, x$field %!=% "definition")
   x <- ss_(x, -isect_(x$entity %==% "axis", x$field %==% "values"))

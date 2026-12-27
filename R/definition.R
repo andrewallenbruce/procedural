@@ -25,7 +25,7 @@ definitions <- function(section = NULL, axis = NULL, term = NULL) {
   check_number_whole(axis, allow_null = TRUE)
   check_string(term, allow_empty = FALSE, allow_null = TRUE)
 
-  x <- procedural::pcs_definitions
+  x <- process_definitions()
 
   if (!is.null(section)) {
     section <- rlang::arg_match(section, uniq_(x[["section"]]))
@@ -55,7 +55,7 @@ includes <- function(section = NULL, axis = NULL, term = NULL) {
   check_number_whole(axis, allow_null = TRUE)
   check_string(term, allow_empty = FALSE, allow_null = TRUE)
 
-  x <- procedural::pcs_includes
+  x <- process_includes()
 
   if (!is.null(section)) {
     section <- rlang::arg_match(section, uniq_(x[["section"]]))
@@ -85,7 +85,7 @@ explanations <- function(section = NULL, axis = NULL, term = NULL) {
   check_number_whole(axis, allow_null = TRUE)
   check_string(term, allow_empty = FALSE, allow_null = TRUE)
 
-  x <- procedural::pcs_explanations
+  x <- process_explanation()
 
   if (!is.null(section)) {
     section <- rlang::arg_match(section, uniq_(x[["section"]]))

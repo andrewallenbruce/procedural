@@ -70,11 +70,7 @@ device_aggregation_file <- function() {
     on = "id"
   )
 
-  join_(
-    parents,
-    uniq_(ss_(x, col = c("id", "device", "operation"))),
-    on = "id"
-  ) |>
+  join_(parents, uniq_(gv_(x, c("id", "device", "operation"))), on = "id") |>
     corder_(c(
       "id",
       "code",

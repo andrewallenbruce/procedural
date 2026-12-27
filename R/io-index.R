@@ -10,7 +10,6 @@ process_index <- function() {
 #' @noRd
 index_file <- function() {
   x <- load_parquet("index", c("entity", "field", "value", "source"))
-  # create letter/entry/term columns ----------------------------------------
   x <- av_(
     x,
     letter = fill_if_(x$entity == "letter", x$value),
@@ -18,8 +17,6 @@ index_file <- function() {
     term = fill_if_(x$source == "mainTerm/title", x$value),
     level = as.integer(if_(x$field == "level", x$value, NA))
   )
-
-  # filter rows/remove column -----------------------------------------------
   x <- ss_(
     x,
     isect_(x$entity %!=% "letter", x$source %!=% "mainTerm/title"),
@@ -138,8 +135,10 @@ index_L1_ <- function(x) {
   CND <- x$tag %!in_% c("Use", "See", "Title")
   x <- av2_(x, tag2 = lead_if_(CND, x$tag), code = lead_if_(CND, x$value))
   x <- ss_(x, whichnotNA_(x$code))
+
   gv_(x, "tag") <- p_(x$tag, ":", x$tag2)
   x <- rorder_(x, c("row", "entry", "letter", "lid"))
+
   gv_(x, c("tag2", "lid")) <- NULL
   return(x)
 }
