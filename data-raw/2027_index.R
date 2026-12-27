@@ -1,7 +1,8 @@
 library(tibble)
 x <- process_index()
+uniq_(x$NONE)
 # data transformation -----------------------------------------------------
-x <- av_(x$L2, L1 = csum_(x$L2$level == 1L))
+x <- av_(x$L3, L1 = csum_(x$L3$level == 1L))
 i <- count_(x$L1)
 i <- uniq_(ss_(i, i$count > 1L)$key)
 x1 <- index_L1_(ss_(
@@ -11,16 +12,9 @@ x1 <- index_L1_(ss_(
 ))
 
 x2 <- ss_(x, x$L1 %iin% i)
-x2 <- av_(
-  x2,
-  prevalue = fill_if_(x2$level == 1L, x2$value),
-  where = "end"
-)
-
+x2 <- av2_(x2, pre = fill_if_(x2$level == 1L, x2$value))
 x2 <- index_L1_(ss_(x2, x2$level %!=% 1L))
-
-gv_(x2, "value") <- p_(x2$prevalue, ", ", x2$value)
-
+gv_(x2, "value") <- p_(x2$pre, ", ", x2$value)
 x2 <- gv_(x2, c("row", "entry", "letter", "tag", "value", "term"))
 
 rbind_(x1, x2, fill_in = TRUE) |>

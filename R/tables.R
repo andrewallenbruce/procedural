@@ -26,9 +26,16 @@ section <- function(code = NULL) {
   }
   x <- Process_Sections()
   x <- ss_(x, x$code %==% code)
+  i <- x$start:x$end
   y <- Process_Systems()
-  y <- ss_(y, y$id %iin% x$start:x$end)
-  Section(value = x$code, label = x$label, child = y)
+  y <- ss_(y, row = if (length(i) <= 1L) y$id %==% i else y$id %iin% i)
+
+  Section(
+    code = x$code,
+    value = x$code,
+    label = x$label,
+    child = y
+  )
 }
 
 #' @export

@@ -2,8 +2,8 @@
 process_index <- function() {
   x <- index_file()
   x <- cheapr::list_combine(list(NONE = index_none(x)), index_levels(x))
-  x$NONE <- rbind_(x$NONE, x$L1) |> rorder_(c("row", "entry", "letter"))
-  x$L1 <- NULL
+  x$NONE <- rbind_(x$NONE, x$L1, x$L2) |> rorder_(c("row", "entry", "letter"))
+  x$L2 <- x$L1 <- NULL
   return(x)
 }
 
@@ -127,7 +127,7 @@ index_levels <- function(x) {
 
   list(
     L1 = index_L1_(L1),
-    L2 = L2,
+    L2 = index_L2_(L2),
     L3 = L3,
     L4 = L4
   )
@@ -146,7 +146,7 @@ index_L1_ <- function(x) {
 
 #' @noRd
 index_L2_ <- function(x) {
-  x <- av_(x$L2, L1 = csum_(x$L2$level == 1L))
+  x <- av_(x, L1 = csum_(x$level == 1L))
   i <- count_(x$L1)
   i <- uniq_(ss_(i, i$count > 1L)$key)
   x1 <- index_L1_(ss_(
