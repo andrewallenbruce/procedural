@@ -77,8 +77,6 @@ get_pin("tables_rows") |>
   vctrs::vec_slice(.data$system == substr(x$input, 1, 2)) |>
   dplyr::select(code_2, name_3:rows)
 
-stringfish::sf_nchar("0016070")
-stringfish::sf_substr()
 nchar("0016070")
 
 x <- x |>

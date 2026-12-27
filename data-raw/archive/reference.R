@@ -32,7 +32,7 @@ approaches <- function(x = NULL) {
   )
 
   if (!is.null(x)) {
-    x <- stringfish::sf_touppertoupper(as.character(x))
+    x <- toupper(as.character(x))
 
     x <- rlang::arg_match0(x, c(0, 3, 4, 7, 8, "F", "X"))
 
@@ -47,8 +47,8 @@ approaches <- function(x = NULL) {
     x <- as.character(x)
   }
 
-  if (stringfish::sf_grepl("[[:lower:]]*", x)) {
-    x <- stringfish::sf_toupper(x)
+  if (grepl("[[:lower:]]*", x)) {
+    x <- toupper(x)
   }
 
   x <- rlang::arg_match(x, c(0:9, LETTERS[c(2:4, 6:8, 24)]))

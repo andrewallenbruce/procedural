@@ -24,10 +24,12 @@ Axes of Classification
 }
 \examples{
 section()
+
 section("0") |>
   add_axis("1") |>
   add_axis("2") |>
   add_axis("Y") |>
   add_axis("X") |>
+  add_axis("0") |>
   add_axis("Z")
 }
