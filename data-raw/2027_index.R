@@ -1,6 +1,5 @@
 library(tibble)
 x <- process_index()
-uniq_(x$NONE)
 # data transformation -----------------------------------------------------
 x <- av_(x$L3, L1 = csum_(x$L3$level == 1L))
 i <- count_(x$L1)

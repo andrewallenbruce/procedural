@@ -1,134 +1,239 @@
 #' @noRd
-prop_scalar <- function(
-  class,
-  getter = NULL,
-  setter = NULL,
-  default = NULL
-) {
-  S7::new_property(
-    class,
-    getter = getter,
-    setter = setter,
-    validator = function(value) {
-      if (!rlang::is_scalar_atomic(value)) {
-        "must be a scalar atomic"
-      }
-    },
-    default = default
-  )
-}
-
-#' @noRd
-prop_integer <- S7::new_property(
-  S7::class_integer,
-  setter = function(self, name, value) {
-    S7::prop(self, name) <- as.integer(value)
-    self
-  }
-)
-
-#' @noRd
-prop_list_of <- function(
-  class,
-  names = c("any", "all", "none")
-) {
-  force(class)
-  names <- rlang::arg_match(names)
-
-  S7::new_property(
-    class = S7::class_list,
-    validator = function(value) {
-      for (i in seq_along(value)) {
-        val <- value[[i]]
-        if (!S7::S7_inherits(val, class)) {
-          return(paste0(
-            "must be a list of <",
-            class@name,
-            ">s. ",
-            "Element ",
-            i,
-            " is ",
-            obj_type_friendly(val),
-            "."
-          ))
-        }
-      }
-      if (names == "all" && any(rlang::names2(value) == "")) {
-        "must be a named list."
-      } else if (names == "none" && any(rlang::names2(value) != "")) {
-        "must be an unnamed list."
-      }
-    }
-  )
-}
-
-#' @noRd
-class_string <- prop_scalar(
-  S7::class_character,
-  default = NA_character_
-)
-
-#' @noRd
-Enum := S7::new_class(
+Axis := S7::new_class(
   abstract = TRUE,
   properties = list(
-    value = class_string,
-    variants = S7::class_character
-  ),
-  validator = function(self) {
-    if (cheapr::is_na(self@value)) {
-      "@value must not be NA"
-    }
-    if (self@value %!in_% self@variants) {
-      cli::format_inline("@value must be one of {.val {self@variants}}")
-    }
-  }
+    code = S7::class_character,
+    pos = S7::class_integer,
+    value = S7::class_any,
+    title = S7::class_character,
+    label = S7::class_any,
+    child = S7::class_any
+  )
 )
 
 #' @noRd
-new_enum <- function(name, variants, default = NULL) {
-  check_string(name, allow_empty = FALSE)
-  check_character(variants)
-  check_string(default, allow_na = FALSE, allow_null = TRUE)
+Section := S7::new_class(
+  parent = Axis,
+  properties = list(
+    pos = S7::new_property(getter = function(self) 1L),
+    title = S7::new_property(getter = function(self) "Section")
+  )
+)
 
-  if (length(variants) == 0L) {
-    cli::cli_abort("{.arg variants} must contain at least one value.")
-  }
-  if (anyDuplicated(variants)) {
-    cli::cli_abort("{.arg variants} must be unique.")
-  }
+#' @noRd
+System := S7::new_class(
+  parent = Axis,
+  properties = list(
+    pos = S7::new_property(getter = function(self) 1:2)
+  )
+)
 
-  if (!rlang::is_null(default)) {
-    if (cheapr::is_na(default) || default %!in_% variants) {
-      cli::cli_abort("{.arg default} must be one of {.val {variants}}.")
-    }
-  }
+#' @noRd
+Table := S7::new_class(
+  parent = Axis,
+  properties = list(
+    pos = S7::new_property(getter = function(self) 1:3),
+    description = S7::class_character
+  )
+)
 
-  S7::new_class(
-    name,
-    parent = Enum,
-    package = "procedural",
-    properties = list(
-      value = class_string,
-      variants = S7::new_property(
-        S7::class_character,
-        default = rlang::expr(variants)
-      )
-    ),
-    constructor = rlang::new_function(
-      args = if (rlang::is_null(default)) {
-        rlang::pairlist2(value = )
+#' @noRd
+Row := S7::new_class(
+  parent = Axis,
+  properties = list(
+    pos = S7::new_property(getter = function(self) 1:4)
+  )
+)
+
+#' @noRd
+Cell := S7::new_class(
+  parent = Axis,
+  properties = list(
+    pos = S7::new_property(getter = function(self) 1:5)
+  )
+)
+
+#' @noRd
+Atom := S7::new_class(
+  parent = Axis,
+  properties = list(
+    pos = S7::new_property(getter = function(self) 1:6)
+  )
+)
+
+#' @noRd
+Code := S7::new_class(
+  parent = Axis,
+  properties = list(
+    pos = S7::new_property(getter = function(self) 1:7),
+    description = S7::class_character
+  )
+)
+
+#' Add Axis Value
+#'
+#' @details
+#' Methods for `add_axis`:
+#' `r doclisting::methods_list("add_axis")`
+#'
+#' @param x An S7 object that inherits from `<Axis>` object
+#' @param ... dots
+#' @returns An altered S7 object that inherits from `<Axis>` object
+#' @examples
+#' section("3") |>
+#'   add_axis("C") |>
+#'   add_axis("1") |>
+#'   add_axis("Z") |>
+#'   add_axis("X") |>
+#'   add_axis("8") |>
+#'   add_axis("Z")
+#' @export
+add_axis := S7::new_generic("x")
+
+#' @noRd
+S7::method(add_axis, Section) <- function(x, code = NULL) {
+  if (is.null(code)) {
+    return(x)
+  }
+  z <- ss_(x@child, x@child$code %==% code)
+  i <- z$start:z$end
+  y <- Process_Tables()
+
+  System(
+    code = z$system,
+    title = c_(x@title, z$title),
+    value = c_(x@value, z$code),
+    label = c_(x@label, z$label),
+    child = ss_(
+      y,
+      row = if (length(i) <= 1L) {
+        y$id %==% i
       } else {
-        rlang::pairlist2(value = default)
-      },
-      body = rlang::expr({
-        S7::new_object(
-          S7::S7_object(),
-          value = value,
-          variants = variants
-        )
-      }),
-      env = rlang::current_env()
+        y$id %iin% i
+      }
+    )
+  )
+}
+
+#' @noRd
+S7::method(add_axis, System) <- function(x, code = NULL) {
+  if (is.null(code)) {
+    return(x)
+  }
+  z <- ss_(x@child, x@child$code %==% code)
+  y <- Process_Rows()
+
+  Table(
+    code = z$table,
+    title = c_(x@title, z$title),
+    value = c_(x@value, z$code),
+    label = c_(x@label, z$label),
+    description = z$description,
+    child = ss_(
+      y,
+      row = if (length(z$id) <= 1L) {
+        y$table %==% z$id
+      } else {
+        y$table %iin% z$id
+      }
+    )
+  )
+}
+
+#' @noRd
+S7::method(add_axis, Table) <- function(x, code = NULL) {
+  if (is.null(code)) {
+    return(x)
+  }
+
+  z <- ss_(
+    x@child,
+    isect_(
+      x@child$pos %==% 4L,
+      x@child$code %==% code
+    )
+  )
+
+  Row(
+    code = p_(x@code, z$code),
+    title = c_(x@title, z$title),
+    value = c_(x@value, z$code),
+    label = c_(x@label, z$label),
+    child = ss_(
+      x@child,
+      isect_(
+        x@child$pos %!=% 4L,
+        x@child$row %==% z$row
+      )
+    )
+  )
+}
+
+#' @noRd
+S7::method(add_axis, Row) <- function(x, code = NULL) {
+  if (is.null(code)) {
+    return(x)
+  }
+  z <- ss_(
+    x@child,
+    isect_(
+      x@child$pos %==% 5L,
+      x@child$code %==% code
+    )
+  )
+
+  Cell(
+    code = p_(x@code, z$code),
+    title = c_(x@title, z$title),
+    value = c_(x@value, z$code),
+    label = c_(x@label, z$label),
+    child = ss_(x@child, x@child$pos %!=% 5L)
+  )
+}
+
+#' @noRd
+S7::method(add_axis, Cell) <- function(x, code = NULL) {
+  if (is.null(code)) {
+    return(x)
+  }
+  z <- ss_(
+    x@child,
+    isect_(
+      x@child$pos %==% 6L,
+      x@child$code %==% code
+    )
+  )
+
+  Atom(
+    code = p_(x@code, z$code),
+    title = c_(x@title, z$title),
+    value = c_(x@value, z$code),
+    label = c_(x@label, z$label),
+    child = ss_(x@child, x@child$pos %!=% 6L)
+  )
+}
+
+#' @noRd
+S7::method(add_axis, Atom) <- function(x, code = NULL) {
+  if (is.null(code)) {
+    return(x)
+  }
+  z <- ss_(
+    x@child,
+    isect_(
+      x@child$pos %==% 7L,
+      x@child$code %==% code
+    )
+  )
+
+  Code(
+    code = p_(x@code, z$code),
+    title = c_(x@title, z$title),
+    value = c_(x@value, z$code),
+    label = c_(x@label, z$label),
+    description = ss_(
+      order_file("code")$description,
+      order_file("code")$code %==% p_(x@code, z$code)
     )
   )
 }
