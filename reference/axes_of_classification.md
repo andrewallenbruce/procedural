@@ -46,24 +46,19 @@ section()
 #> 15    15     1 Section G     Mental Health                     102   102       1
 #> 16    16     1 Section H     Substance Abuse Treatment         103   103       1
 #> 17    17     1 Section X     New Technology                    104   118      15
+
 section("0") |>
   add_axis("1") |>
   add_axis("2") |>
   add_axis("Y") |>
   add_axis("X") |>
+  add_axis("0") |>
   add_axis("Z")
-#> <procedural::Atom>
-#>  @ code : chr "012YX"
-#>  @ pos  : int [1:6] 1 2 3 4 5 6
-#>  @ title: chr [1:5] "Section" "Body System" "Operation" "Body Part" "Approach"
-#>  @ value: chr [1:5] "0" "1" "2" "Y" "X"
-#>  @ label: chr [1:5] "Medical and Surgical" "Peripheral Nervous System" "Change" ...
-#>  @ child: Classes ‘tbl’ and 'data.frame':    1 obs. of  7 variables:
-#>  .. $ table: int 23
-#>  .. $ row  : int 1
-#>  .. $ cell : int 92
-#>  .. $ pos  : int 7
-#>  .. $ title: chr "Qualifier"
-#>  .. $ code : chr "Z"
-#>  .. $ label: chr "No Qualifier"
+#> <procedural::Code>
+#>  @ code : chr "012YX0Z"
+#>  @ pos  : int [1:7] 1 2 3 4 5 6 7
+#>  @ title: chr [1:7] "Section" "Body System" "Operation" "Body Part" "Approach" ...
+#>  @ value: chr [1:7] "0" "1" "2" "Y" "X" "0" "Z"
+#>  @ label: chr [1:7] "Medical and Surgical" "Peripheral Nervous System" "Change" ...
+#>  @ child: NULL
 ```
