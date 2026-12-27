@@ -55,10 +55,11 @@ section("0") |>
   add_axis("0") |>
   add_axis("Z")
 #> <procedural::Code>
-#>  @ code : chr "012YX0Z"
-#>  @ pos  : int [1:7] 1 2 3 4 5 6 7
-#>  @ title: chr [1:7] "Section" "Body System" "Operation" "Body Part" "Approach" ...
-#>  @ value: chr [1:7] "0" "1" "2" "Y" "X" "0" "Z"
-#>  @ label: chr [1:7] "Medical and Surgical" "Peripheral Nervous System" "Change" ...
-#>  @ child: NULL
+#>  @ code       : chr "012YX0Z"
+#>  @ pos        : int [1:7] 1 2 3 4 5 6 7
+#>  @ title      : chr [1:7] "Section" "Body System" "Operation" "Body Part" "Approach" ...
+#>  @ value      : chr [1:7] "0" "1" "2" "Y" "X" "0" "Z"
+#>  @ label      : chr [1:7] "Medical and Surgical" "Peripheral Nervous System" "Change" ...
+#>  @ child      : NULL
+#>  @ description: chr "Change Drainage Device in Peripheral Nerve, External Approach"
 ```

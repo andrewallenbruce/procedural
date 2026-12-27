@@ -49,10 +49,11 @@ section("3") |>
   add_axis("8") |>
   add_axis("Z")
 #> <procedural::Code>
-#>  @ code : chr "3C1ZX8Z"
-#>  @ pos  : int [1:7] 1 2 3 4 5 6 7
-#>  @ title: chr [1:7] "Section" "Body System" "Operation" "Body System / Region" ...
-#>  @ value: chr [1:7] "3" "C" "1" "Z" "X" "8" "Z"
-#>  @ label: chr [1:7] "Administration" "Indwelling Device" "Irrigation" "None" ...
-#>  @ child: NULL
+#>  @ code       : chr "3C1ZX8Z"
+#>  @ pos        : int [1:7] 1 2 3 4 5 6 7
+#>  @ title      : chr [1:7] "Section" "Body System" "Operation" "Body System / Region" ...
+#>  @ value      : chr [1:7] "3" "C" "1" "Z" "X" "8" "Z"
+#>  @ label      : chr [1:7] "Administration" "Indwelling Device" "Irrigation" "None" ...
+#>  @ child      : NULL
+#>  @ description: chr "Irrigation of Indwelling Device using Irrigating Substance, External Approach"
 ```
