@@ -7,12 +7,12 @@
 add_axis(x, ...)
 }
 \arguments{
-\item{x}{An S7 object that inherits from \verb{<class_axis>}}
+\item{x}{An S7 object that inherits from \verb{<Axis>} object}
 
 \item{...}{dots}
 }
 \value{
-An altered S7 object that inherits from \verb{<class_axis>}
+An altered S7 object that inherits from \verb{<Axis>} object
 }
 \description{
 Add Axis Value

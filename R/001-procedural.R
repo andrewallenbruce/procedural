@@ -1,11 +1,11 @@
 #' @noRd
-class_axis := S7::new_class(
+Axis := S7::new_class(
   abstract = TRUE,
   properties = list(
     code = S7::class_character,
     pos = S7::class_integer,
-    title = S7::class_character,
     value = S7::class_any,
+    title = S7::class_character,
     label = S7::class_any,
     child = S7::class_any
   )
@@ -13,7 +13,7 @@ class_axis := S7::new_class(
 
 #' @noRd
 Section := S7::new_class(
-  parent = class_axis,
+  parent = Axis,
   properties = list(
     pos = S7::new_property(getter = function(self) 1L),
     title = S7::new_property(getter = function(self) "Section")
@@ -22,7 +22,7 @@ Section := S7::new_class(
 
 #' @noRd
 System := S7::new_class(
-  parent = class_axis,
+  parent = Axis,
   properties = list(
     pos = S7::new_property(getter = function(self) 1:2)
   )
@@ -30,7 +30,7 @@ System := S7::new_class(
 
 #' @noRd
 Table := S7::new_class(
-  parent = class_axis,
+  parent = Axis,
   properties = list(
     pos = S7::new_property(getter = function(self) 1:3),
     description = S7::class_character
@@ -39,7 +39,7 @@ Table := S7::new_class(
 
 #' @noRd
 Row := S7::new_class(
-  parent = class_axis,
+  parent = Axis,
   properties = list(
     pos = S7::new_property(getter = function(self) 1:4)
   )
@@ -47,7 +47,7 @@ Row := S7::new_class(
 
 #' @noRd
 Cell := S7::new_class(
-  parent = class_axis,
+  parent = Axis,
   properties = list(
     pos = S7::new_property(getter = function(self) 1:5)
   )
@@ -55,7 +55,7 @@ Cell := S7::new_class(
 
 #' @noRd
 Atom := S7::new_class(
-  parent = class_axis,
+  parent = Axis,
   properties = list(
     pos = S7::new_property(getter = function(self) 1:6)
   )
@@ -63,7 +63,7 @@ Atom := S7::new_class(
 
 #' @noRd
 Code := S7::new_class(
-  parent = class_axis,
+  parent = Axis,
   properties = list(
     pos = S7::new_property(getter = function(self) 1:7),
     description = S7::class_character
@@ -76,9 +76,9 @@ Code := S7::new_class(
 #' Methods for `add_axis`:
 #' `r doclisting::methods_list("add_axis")`
 #'
-#' @param x An S7 object that inherits from `<class_axis>`
+#' @param x An S7 object that inherits from `<Axis>` object
 #' @param ... dots
-#' @returns An altered S7 object that inherits from `<class_axis>`
+#' @returns An altered S7 object that inherits from `<Axis>` object
 #' @examples
 #' section("3") |>
 #'   add_axis("C") |>
