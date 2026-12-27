@@ -12,7 +12,7 @@ add_axis(x, ...)
 
 - x:
 
-  An S7 object that inherits from `<class_axis>`
+  An S7 object that inherits from `<Axis>` object
 
 - ...:
 
@@ -20,7 +20,7 @@ add_axis(x, ...)
 
 ## Value
 
-An altered S7 object that inherits from `<class_axis>`
+An altered S7 object that inherits from `<Axis>` object
 
 ## Details
 
@@ -51,8 +51,8 @@ section("3") |>
 #> <procedural::Code>
 #>  @ code       : chr "3C1ZX8Z"
 #>  @ pos        : int [1:7] 1 2 3 4 5 6 7
-#>  @ title      : chr [1:7] "Section" "Body System" "Operation" "Body System / Region" ...
 #>  @ value      : chr [1:7] "3" "C" "1" "Z" "X" "8" "Z"
+#>  @ title      : chr [1:7] "Section" "Body System" "Operation" "Body System / Region" ...
 #>  @ label      : chr [1:7] "Administration" "Indwelling Device" "Irrigation" "None" ...
 #>  @ child      : NULL
 #>  @ description: chr "Irrigation of Indwelling Device using Irrigating Substance, External Approach"
