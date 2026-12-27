@@ -4,17 +4,12 @@
 #' @returns tibble
 #' @examples
 #' section()
-#' section("0")
-#' section("0")@child
-#'
-#' x <- section("0")
-#' x
-#' x <- x |> procedural:::add_axis("1")
-#' x
-#' x@child
-#' x <- x |> procedural:::add_axis("2")
-#' x
-#' x@child
+#' section("0") |>
+#'   add_axis("1") |>
+#'   add_axis("2") |>
+#'   add_axis("Y") |>
+#'   add_axis("X") |>
+#'   add_axis("Z")
 #' @name axes_of_classification
 NULL
 

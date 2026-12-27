@@ -22,6 +22,7 @@ Imports:
     S7 (>= 1.0.1),
     vctrs (>= 0.7.4)
 Suggests:
+    doclisting (>= 0.1.0),
     gt (>= 1.4.0),
     htmltools (>= 0.5.9),
     knitr (>= 1.5.2),
