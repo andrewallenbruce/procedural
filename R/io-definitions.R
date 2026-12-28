@@ -10,13 +10,12 @@ definitions_file <- function() {
     ),
     axis = if_(
       x$entity == "axis" & x$value_kind == "attribute",
-      x$value,
-      NA_character_
+      x$value
     ),
     title = lead_if_(x$entity == "axis" & x$field == "title", x$value)
   )
 
-  N <- c("section", "axis", "title", N[-5L])
+  N <- c("section", "axis", "title", "record_index", "entity", "field", "value")
   x <- ss_(x, x$entity %!=% "section", N) |>
     collapse::rsplit(~record_index) |>
     purrr::map(map_definitions_file) |>
@@ -24,19 +23,20 @@ definitions_file <- function() {
 
   x <- av_(x, entry = csum_(x$field == "value"))
   collapse::settfmv(x, "axis", as.integer)
+  collapse::setrename(x, axis = "pos")
 
   term <- ss_(x, x$field %==% "value", names(x) %!=% "field")
-  collapse::setrename(term, value = "term")
+  collapse::setrename(term, value = "label")
 
   x <- join_(
     ss_(x, x$field %!=% "value"),
     term,
-    on = c("entry", N[1:3]),
+    on = c("entry", "section", "pos", "title"),
     multiple = TRUE
   )
 
   gv_(x, "field") <- cap_(x$field)
-  gv_(x, c("entry", "section", "axis", "title", "term", "field", "value"))
+  gv_(x, c("entry", "section", "pos", "title", "label", "field", "value"))
 }
 
 #' @noRd
@@ -44,30 +44,30 @@ map_definitions_file <- function(x) {
   gv_(x, "axis") <- fill_(gv_(x, "axis"))
   gv_(x, "title") <- fill_(gv_(x, "title"))
   gv_(x, "field") <- if_(x$entity == "axis/terms/includes", "includes", x$field)
+  ss_(x, x$entity %!=% "axis")
 
-  x <- ss_(x, x$entity %!=% "axis")
-  x <- av_(x, entry = x$entity == "axis/terms/title")
-  x <- av_(x, run = runs_(x$entry))
+  # x <- av_(x, entry = x$entity == "axis/terms/title")
+  # x <- av_(x, run = runs_(x$entry))
 
-  runs <- count_(pull_(ss_(x, x$entry), "run"))
-  runs <- pull_(ss_(runs, runs$count > 1L), "key")
+  # runs <- count_(pull_(ss_(x, x$entry), "run"))
+  # runs <- pull_(ss_(runs, runs$count > 1L), "key")
+  #
+  # xrun <- ss_(x, x$run %iin% runs)
+  # x <- ss_(x, x$run %!iin% runs)
+  #
+  # if (nrow_(xrun) > 0L) {
+  #   x <- rbind_(
+  #     x,
+  #     collapse::group_by_vars(xrun, "run") |>
+  #       collapse::mtt(value = p_(value, collapse = " | ")) |>
+  #       uniq_(cols = "run") |>
+  #       collapse::fungroup()
+  #   ) |>
+  #     rorder_("run")
+  # }
 
-  xrun <- ss_(x, x$run %iin% runs)
-  x <- ss_(x, x$run %!iin% runs)
-
-  if (nrow_(xrun) > 0L) {
-    x <- rbind_(
-      x,
-      collapse::group_by_vars(xrun, "run") |>
-        collapse::mtt(value = p_(value, collapse = " | ")) |>
-        uniq_(cols = "run") |>
-        collapse::fungroup()
-    ) |>
-      rorder_("run")
-  }
-
-  gv_(x, c("run", "entry", "entity")) <- NULL
-  return(x)
+  # gv_(x, c("run", "entry", "entity")) <- NULL
+  # return(x)
 }
 
 #' @noRd
@@ -82,7 +82,7 @@ process_includes <- function() {
   rbind_(
     ss_(x, x$entry %!iin% i),
     ss_(x, x$entry %iin% i) |>
-      collapse::group_by_vars(c("entry", "term")) |>
+      collapse::group_by_vars(c("entry", "label")) |>
       collapse::mtt(includes = p_(includes, collapse = " | ")) |>
       collapse::fungroup() |>
       uniq_()

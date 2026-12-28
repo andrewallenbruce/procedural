@@ -70,7 +70,11 @@ device_aggregation_file <- function() {
     on = "id"
   )
 
-  join_(parents, uniq_(gv_(x, c("id", "device", "operation"))), on = "id") |>
+  join_(
+    parents,
+    uniq_(gv_(x, c("id", "device", "operation"))),
+    on = "id"
+  ) |>
     corder_(c(
       "id",
       "code",
@@ -84,9 +88,8 @@ device_aggregation_file <- function() {
 #' @noRd
 conversion_file <- function() {
   x <- load_parquet("conversion")
-  m <- if_(isna_(x$mday_effective), x$comment, x$mday_effective)
-  m <- gsub(".", "-", m, fixed = TRUE)
-  m <- p_(x$year_effective, "-", m)
+  m <- if_na_(x$mday_effective, x$comment, x$mday_effective)
+  m <- p_(x$year_effective, "-", gsub(".", "-", m, fixed = TRUE))
   x <- av_(x, date_effective = as.Date(m, format = "%Y-%m-%d"))
 
   collapse::setrename(
@@ -98,5 +101,6 @@ conversion_file <- function() {
   )
 
   collapse::settfmv(x, "year", as.integer)
-  gv_(x, c("year", "date", "change", "current", "prior"))
+  gv_(x, c("year", "date", "change", "current", "prior")) |>
+    collapse::rsplit(~year)
 }

@@ -34,12 +34,12 @@ definitions <- function(section = NULL, axis = NULL, term = NULL) {
 
   if (!is.null(axis)) {
     axis <- as.character(axis)
-    axis <- rlang::arg_match(axis, as.character(uniq_(x[["axis"]])))
-    x <- ss_(x, x[["axis"]] %iin% axis)
+    axis <- rlang::arg_match(axis, as.character(uniq_(x[["pos"]])))
+    x <- ss_(x, x[["pos"]] %iin% axis)
   }
 
   if (!is.null(term)) {
-    i <- grep(term, x[["term"]], ignore.case = TRUE, perl = TRUE)
+    i <- grep(term, x[["label"]], ignore.case = TRUE, perl = TRUE)
     if (!length(i)) {
       cli::cli_abort("{.pkg term} {.val {term}} returned 0 results")
     }
@@ -64,12 +64,12 @@ includes <- function(section = NULL, axis = NULL, term = NULL) {
 
   if (!is.null(axis)) {
     axis <- as.character(axis)
-    axis <- rlang::arg_match(axis, as.character(uniq_(x[["axis"]])))
-    x <- ss_(x, x[["axis"]] %iin% axis)
+    axis <- rlang::arg_match(axis, as.character(uniq_(x[["pos"]])))
+    x <- ss_(x, x[["pos"]] %iin% axis)
   }
 
   if (!is.null(term)) {
-    i <- grep(term, x[["term"]], ignore.case = TRUE, perl = TRUE)
+    i <- grep(term, x[["label"]], ignore.case = TRUE, perl = TRUE)
     if (!length(i)) {
       cli::cli_abort("{.pkg term} {.val {term}} returned 0 results")
     }
@@ -94,12 +94,12 @@ explanations <- function(section = NULL, axis = NULL, term = NULL) {
 
   if (!is.null(axis)) {
     axis <- as.character(axis)
-    axis <- rlang::arg_match(axis, as.character(uniq_(x[["axis"]])))
-    x <- ss_(x, x[["axis"]] %iin% axis)
+    axis <- rlang::arg_match(axis, as.character(uniq_(x[["pos"]])))
+    x <- ss_(x, x[["pos"]] %iin% axis)
   }
 
   if (!is.null(term)) {
-    i <- grep(term, x[["term"]], ignore.case = TRUE, perl = TRUE)
+    i <- grep(term, x[["label"]], ignore.case = TRUE, perl = TRUE)
     if (!length(i)) {
       cli::cli_abort("{.pkg term} {.val {term}} returned 0 results")
     }

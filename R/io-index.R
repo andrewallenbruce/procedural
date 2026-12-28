@@ -15,13 +15,15 @@ index_file <- function() {
     letter = fill_if_(x$entity == "letter", x$value),
     entry = csum_(x$source == "mainTerm/title"),
     term = fill_if_(x$source == "mainTerm/title", x$value),
-    level = as.integer(if_(x$field == "level", x$value, NA))
+    level = if_(x$field == "level", x$value)
   )
   x <- ss_(
     x,
     isect_(x$entity %!=% "letter", x$source %!=% "mainTerm/title"),
     names(x) %!=% "entity"
   )
+
+  collapse::settfmv(x, "level", as.integer)
 
   av_(x, row = irow_(x)) |>
     collapse::group_by_vars("entry") |>

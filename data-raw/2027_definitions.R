@@ -1,21 +1,54 @@
-library(tibble)
+# s <- gv_(definitions_file(), c("section", "pos", "title", "label", "field")) |>
+s <- definitions_file() |> uniq_() |> collapse::rsplit(~pos)
 
-# definitions -------------------------------------------------------------
+# Operation
+t <- gv_(Process_Tables(), c("pos", "title", "table", "code", "label"))
+t <- av_(t, section = substr(t$table, 1L, 1L))
+gv_(t, "table") <- NULL
+s$`3` <- join_(s$`3`, t) |> uniq_()
 
-x <- process_definitions()
-usethis::use_data(pcs_definitions, overwrite = TRUE)
+t <- ss_(Process_Tables(), col = 1:8)
+t <- av_(t, section = substr(t$table, 1L, 1L))
 
+# Body Part
+r <- gv_(Process_Rows(), c("table", "pos", "title", "code", "label"))
+r <- join_(
+  uniq_(ss_(r, r$pos %==% 4L)),
+  gv_(t, c("section", "id")),
+  on = c("table" = "id")
+) |>
+  gv_(c("section", "pos", "title", "code", "label")) |>
+  uniq_()
 
-# explanations ------------------------------------------------------------
+s$`4` <- join_(s$`4`, r)
 
-x <- process_explanation()
-usethis::use_data(pcs_explanations, overwrite = TRUE)
+# Approach
+r <- gv_(Process_Rows(), c("table", "pos", "title", "code", "label"))
+r <- join_(
+  uniq_(ss_(r, r$pos %==% 5L)),
+  gv_(t, c("section", "id")),
+  on = c("table" = "id")
+) |>
+  gv_(c("section", "pos", "title", "code", "label")) |>
+  uniq_()
 
+s$`5` <- join_(s$`5`, r)
 
-# includes ----------------------------------------------------------------
+# Devices
+device_aggregation_file()
 
-x <- process_includes()
-usethis::use_data(pcs_includes, overwrite = TRUE)
+r <- gv_(Process_Rows(), c("table", "pos", "title", "code", "label"))
+r <- join_(
+  uniq_(ss_(r, r$pos %==% 6L)),
+  gv_(t, c("section", "id")),
+  on = c("table" = "id")
+) |>
+  gv_(c("section", "pos", "title", "code", "label")) |>
+  uniq_()
+
+s$`6` <- join_(s$`6`, r)
+ss_(s$`6`, cheapr::which_not_na(s$`6`$pos))
+ss_(s$`6`, cheapr::which_na(s$`6`$pos)) |> str()
 
 # table_definition --------------------------------------------------------
 
