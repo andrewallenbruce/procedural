@@ -40,6 +40,18 @@ definitions(term = "drain")
 #>   <int> <chr>   <int> <chr>     <chr>    <chr>                                  
 #> 1    10 0           3 Operation Drainage Taking or letting out fluids and/or ga…
 #> 2   650 1           3 Operation Drainage Taking or letting out fluids and/or ga…
+includes(term = "drain")
+#> # A data frame: 2 × 6
+#>   entry section   pos title     label           includes                        
+#>   <int> <chr>   <int> <chr>     <chr>           <chr>                           
+#> 1    10 0           3 Operation Drainage        Thoracentesis, incision and dra…
+#> 2   529 0           6 Device    Drainage Device Cystostomy tube | Foley cathete…
+explanations(term = "drain")
+#> # A data frame: 1 × 6
+#>   entry section   pos title     label    explanation                            
+#>   <int> <chr>   <int> <chr>     <chr>    <chr>                                  
+#> 1    10 0           3 Operation Drainage The qualifier DIAGNOSTIC is used to id…
+
 definitions(section = "0", axis = 5)
 #> # A data frame: 7 × 6
 #>   entry section   pos title    label                                  definition
@@ -56,14 +68,6 @@ definitions(section = "B", term = "fluoro")
 #>   entry section   pos title label       definition                              
 #>   <int> <chr>   <int> <chr> <chr>       <chr>                                   
 #> 1   735 B           3 Type  Fluoroscopy Single plane or bi-plane real time disp…
-
-
-includes(term = "drain")
-#> # A data frame: 2 × 6
-#>   entry section   pos title     label           includes                        
-#>   <int> <chr>   <int> <chr>     <chr>           <chr>                           
-#> 1    10 0           3 Operation Drainage        Thoracentesis, incision and dra…
-#> 2   529 0           6 Device    Drainage Device Cystostomy tube | Foley cathete…
 includes(section = "0", axis = 6, term = "^art")
 #> # A data frame: 3 × 6
 #>   entry section   pos title  label                                      includes
@@ -78,17 +82,9 @@ includes(section = "3", term = "pro")
 #> 1   682 3           6 Substance 4-Factor Prothrombin Complex Concentra… Kcentra 
 #> 2   689 3           6 Substance Hematopoietic Stem/Progenitor Cells, G… OTL-101 
 #> 3   700 3           6 Substance Recombinant Bone Morphogenetic Protein  Bone mo…
-
-
-explanations(term = "drain")
-#> # A data frame: 1 × 6
-#>   entry section   pos title     label    explanation                            
-#>   <int> <chr>   <int> <chr>     <chr>    <chr>                                  
-#> 1    10 0           3 Operation Drainage The qualifier DIAGNOSTIC is used to id…
 explanations("X", 3, "destruction")
 #> # A data frame: 1 × 6
 #>   entry section   pos title     label       explanation                         
 #>   <int> <chr>   <int> <chr>     <chr>       <chr>                               
 #> 1   946 X           3 Operation Destruction None of the body part is physically…
-
 ```

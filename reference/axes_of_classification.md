@@ -6,10 +6,6 @@ Axes of Classification
 
 ``` r
 section(code = NULL)
-
-system(code = NULL)
-
-table(code = NULL)
 ```
 
 ## Arguments
