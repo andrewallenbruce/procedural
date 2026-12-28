@@ -232,8 +232,8 @@ S7::method(add_axis, Atom) <- function(x, code = NULL) {
     value = c_(x@value, z$code),
     label = c_(x@label, z$label),
     description = ss_(
-      order_file("code")$description,
-      order_file("code")$code %==% p_(x@code, z$code)
+      order_file("codes")$description,
+      order_file("codes")$code %==% p_(x@code, z$code)
     )
   )
 }

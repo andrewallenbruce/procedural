@@ -6,19 +6,14 @@
 #' @returns a [tibble::tibble] containing the results
 #' @examples
 #' definitions(term = "drain")
+#' includes(term = "drain")
+#' explanations(term = "drain")
+#'
 #' definitions(section = "0", axis = 5)
 #' definitions(section = "B", term = "fluoro")
-#'
-#'
-#' includes(term = "drain")
 #' includes(section = "0", axis = 6, term = "^art")
 #' includes(section = "3", term = "pro")
-#'
-#'
-#' explanations(term = "drain")
 #' explanations("X", 3, "destruction")
-#'
-#'
 #' @export
 definitions <- function(section = NULL, axis = NULL, term = NULL) {
   check_string(section, allow_empty = FALSE, allow_null = TRUE)

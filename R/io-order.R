@@ -1,5 +1,5 @@
 #' @noRd
-order_file <- function(profile = c("index", "table", "code")) {
+order_file <- function(profile = c("index", "tables", "codes")) {
   x <- load_parquet("order")
   collapse::setrename(x, description_long = "description")
   x <- av_(x, table = csum_(x$valid == 0L))
@@ -11,13 +11,13 @@ order_file <- function(profile = c("index", "table", "code")) {
     return(x)
   }
 
-  if (prof_ == "table") {
+  if (prof_ == "tables") {
     x <- ss_(x, x$valid %==% 0L, c("code", "description"))
     collapse::setrename(x, code = "table")
     return(av_(x, id = irow_(x)))
   }
 
-  if (prof_ == "code") {
+  if (prof_ == "codes") {
     x <- ss_(x, x$valid %==% 1L, c("code", "description"))
     return(av_(x, id = irow_(x)))
   }

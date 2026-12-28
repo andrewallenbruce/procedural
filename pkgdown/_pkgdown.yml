@@ -81,7 +81,7 @@ reference:
     ICD-10-PCS Building Blocks.
   contents:
   - add_axis
-  - table
+  - axes_of_classification
   - definitions
-  - index
-  - order
+  - pcs_index
+  - pcs_order

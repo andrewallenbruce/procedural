@@ -14,16 +14,15 @@
 #' @param term `<chr>` term to search for
 #' @returns a [tibble::tibble] containing the results
 #' @examples
-#' index(term = "Abdominohysterectomy")
-#' index(term = "Attain Ability")
-#' index(term = "arthr*")
-#' index(letter = "3")
+#' pcs_index(term = "Abdominohysterectomy")
+#' pcs_index(term = "Attain Ability")
+#' pcs_index(term = "arthr*")
+#' pcs_index(letter = "3")
 #' @export
-index <- function(letter = NULL, term = NULL) {
+pcs_index <- function(letter = NULL, term = NULL) {
   check_string(letter, allow_empty = FALSE, allow_null = TRUE)
   check_string(term, allow_empty = FALSE, allow_null = TRUE)
-
-  x <- procedural::pcs_index
+  x <- process_index()$NONE
 
   if (!is.null(letter)) {
     letter <- rlang::arg_match(letter, uniq_(x[["letter"]]))

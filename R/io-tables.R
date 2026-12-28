@@ -137,7 +137,7 @@ Process_Tables <- function() {
 
   join_(
     gv_(x, c(N, "start", "end", "rows")),
-    order_file("table"),
+    order_file("tables"),
     on = c("id", "table")
   )
 }

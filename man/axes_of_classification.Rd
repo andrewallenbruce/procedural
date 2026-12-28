@@ -3,15 +3,9 @@
 \name{axes_of_classification}
 \alias{axes_of_classification}
 \alias{section}
-\alias{system}
-\alias{table}
 \title{Axes of Classification}
 \usage{
 section(code = NULL)
-
-system(code = NULL)
-
-table(code = NULL)
 }
 \arguments{
 \item{code}{\verb{<chr>} alphanumeric scalar; default is \code{NULL}}

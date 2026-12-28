@@ -41,18 +41,3 @@ section <- function(code = NULL) {
     )
   )
 }
-
-#' @export
-#' @rdname axes_of_classification
-system <- function(code = NULL) {
-  x <- procedural::pcs_tables
-  ss_(x, x[["pos"]] %iin% 1:2) |>
-    uniq_(cols = c("pos", "title", "code", "label"))
-}
-
-#' @export
-#' @rdname axes_of_classification
-table <- function(code = NULL) {
-  x <- procedural::pcs_tables
-  ss_(x, x[["pos"]] %iin% 0:3)
-}

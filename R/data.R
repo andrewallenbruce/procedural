@@ -1,6 +1,6 @@
 #' ICD-10-PCS Order File
 #'
-#' @format ## `pcs_order`
+#' @format ## `pcs_order_data`
 #' A data frame with 80,174 rows and 4 columns:
 #' \describe{
 #'   \item{order}{code order number}
@@ -10,11 +10,11 @@
 #'   ...
 #' }
 #' @keywords internal
-"pcs_order"
+"pcs_order_data"
 
 #' ICD-10-PCS Tables File
 #'
-#' @format ## `pcs_tables`
+#' @format ## `pcs_tables_data`
 #' A data frame with 34,790 rows and 5 columns:
 #' \describe{
 #'   \item{table}{description}
@@ -25,11 +25,11 @@
 #'   ...
 #' }
 #' @keywords internal
-"pcs_tables"
+"pcs_tables_data"
 
 #' ICD-10-PCS Definitions File: Definitions
 #'
-#' @format ## `pcs_definitions`
+#' @format ## `pcs_definitions_data`
 #' A data frame with 324 rows and 6 columns:
 #' \describe{
 #'   \item{entry}{Entry number}
@@ -41,11 +41,11 @@
 #'   ...
 #' }
 #' @keywords internal
-"pcs_definitions"
+"pcs_definitions_data"
 
 #' ICD-10-PCS Definitions File: Includes
 #'
-#' @format ## `pcs_includes`
+#' @format ## `pcs_includes_data`
 #' A data frame with 710 rows and 6 columns:
 #' \describe{
 #'   \item{entry}{Entry number}
@@ -57,11 +57,11 @@
 #'   ...
 #' }
 #' @keywords internal
-"pcs_includes"
+"pcs_includes_data"
 
 #' ICD-10-PCS Definitions File: Explanations
 #'
-#' @format ## `pcs_explanations`
+#' @format ## `pcs_explanations_data`
 #' A data frame with 60 rows and 6 columns:
 #' \describe{
 #'   \item{entry}{Entry number}
@@ -73,7 +73,7 @@
 #'   ...
 #' }
 #' @keywords internal
-"pcs_explanations"
+"pcs_explanations_data"
 
 #' ICD-10-PCS Definition Tables
 #'
@@ -93,7 +93,7 @@
 
 #' ICD-10-PCS Index File
 #'
-#' @format ## `pcs_index`
+#' @format ## `pcs_index_data`
 #' A data frame with 61,866 rows and 6 columns:
 #' \describe{
 #'   \item{entry}{description}
@@ -105,4 +105,4 @@
 #'   ...
 #' }
 #' @keywords internal
-"pcs_index"
+"pcs_index_data"
