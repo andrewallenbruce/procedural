@@ -1,5 +1,11 @@
 # Changelog
 
+## procedural 0.0.1.9031
+
+- added `prop_constant()` &
+  [`as_code()`](https://andrewallenbruce.github.io/procedural/reference/as_code.md)
+- added final description to finished `Code`
+
 ## procedural 0.0.1.9030
 
 - S7 Axis classes +
@@ -16,7 +22,7 @@
 
 ## procedural 0.0.1.9027
 
-- [`section()`](https://andrewallenbruce.github.io/procedural/reference/axes_of_classification.md)
+- [`section()`](https://andrewallenbruce.github.io/procedural/reference/add_axis.md)
   refactor
 
 ## procedural 0.0.1.9026
