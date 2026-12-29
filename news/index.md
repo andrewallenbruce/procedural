@@ -10,7 +10,7 @@
 ## procedural 0.0.1.9031
 
 - added `prop_constant()` &
-  [`as_code()`](https://andrewallenbruce.github.io/procedural/reference/as_code.md)
+  [`as_code()`](https://andrewallenbruce.github.io/procedural/reference/add_axis.md)
 - added final description to finished `Code`
 
 ## procedural 0.0.1.9030
