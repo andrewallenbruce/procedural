@@ -85,10 +85,4 @@ tbl_def <- cheapr::col_c(
 
 collapse::join(tbl_def, extract_field(x, "definition"), on = "table")
 
-pcs_order_data <- procedural::pcs_order
-pcs_index_data <- procedural::pcs_index
-pcs_definitions_data <- procedural::pcs_definitions
-pcs_explanations_data <- procedural::pcs_explanations
-pcs_includes_data <- procedural::pcs_includes
-pcs_tables_data <- procedural::pcs_tables
-usethis::use_data(pcs_tables_data, overwrite = TRUE)
+# usethis::use_data(pcs_tables_data, overwrite = TRUE)

@@ -1,49 +1,55 @@
-#' PCS Code Order/Range
+#' PCS Code Order & Range Finder
 #'
-#' @param x description
-#' @param start,end `<chr>` Full 7-character ICD-10-PCS code.
+#' @param profile `<enum>` What to return; default is NULL
+#' @param start,end `<chr>` Complete, valid ICD-10-PCS code
 #' @returns a [tibble::tibble] containing the results
 #' @examples
+#' pcs_order("tables")
 #' pcs_order("rows")
-#' pcs_order()
-#' @export
-pcs_order <- function(x = NULL) {
-  if (!is.null(x)) {
-    v <- c("sections", "systems", "tables", "rows", "cells", "atoms", "codes")
-    x <- rlang::arg_match(x, v)
-
-    if (x == "codes") {
-      return(order_file("codes"))
-    }
-  }
-  process_order(profile = x)
-}
-
-#' @examples
-#' pcs_range("0G9000Z", "0G9100Z")
+#' pcs_order("codes")
+#'
+#' pcs_range(start = "0G9000Z", end = "0G9100Z")
 #' pcs_range("0G9000Z", "10D20ZZ")
 #' pcs_range("0G9000Z", "0G9000Z")
 #' try(pcs_range("0G9100Z", "0G9000Z"))
-#' @rdname pcs_order
+#' @name order_range
+NULL
+
+#' @rdname order_range
+#' @export
+pcs_order <- function(profile = NULL) {
+  if (!is.null(profile)) {
+    v <- c("sections", "systems", "tables", "rows", "cells", "atoms", "codes")
+    profile <- rlang::arg_match(profile, v)
+
+    if (profile == "codes") {
+      return(order_file("codes"))
+    }
+  }
+  process_order(profile = profile)
+}
+
+#' @rdname order_range
 #' @export
 pcs_range <- function(start, end) {
   check_string(start, allow_empty = FALSE)
   check_string(end, allow_empty = FALSE)
 
-  if (any_(nchar(c(start, end)) < 7L)) {
+  if (any_(nchar(c_(start, end)) < 7L)) {
     cli::cli_abort("Both {.pkg start} and {.pkg end} must be 7 characters.")
   }
 
   x <- pcs_order("codes")
-  o <- name_(c(start, end), c("start", "end"))
+  o <- name_(c_(start, end), c("start", "end"))
   i <- match_(o, x[["code"]])
 
   if (anyNA(i)) {
-    args <- names(o[whichNA_(i)])
-    cli::cli_abort("{.pkg {args}} returned no results.")
+    cli::cli_abort("{.pkg {names(o[whichNA_(i)])}} returned 0 results.")
   }
 
-  if (diff(i) < 0L) {
+  ix <- diff(i)
+
+  if (ix < 0L) {
     cli::cli_abort(
       c(
         "x" = "{.pkg {start}} {.emph (#{i[1]})} comes after {.pkg {end}} {.emph (#{i[2]})}",
@@ -52,5 +58,9 @@ pcs_range <- function(start, end) {
     )
   }
 
-  ss_(x, cheapr::seq_(i[1L], i[2L]))
+  if (ix == 0L) {
+    return(ss_(x, i[1L]))
+  }
+
+  ss_(x, i[1L]:i[2L])
 }
