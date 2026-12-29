@@ -2,22 +2,25 @@
 % Please edit documentation in R/axes.R
 \name{add_axis}
 \alias{add_axis}
+\alias{as_code}
 \alias{section}
 \title{Axes of Classification}
 \usage{
-add_axis(x, ...)
+add_axis(x, code = NULL)
+
+as_code(x, output = "accumulate")
 
 section(code = NULL)
 }
 \arguments{
 \item{x}{An S7 object that inherits from \verb{<Axis>} object}
 
-\item{...}{dots}
-
 \item{code}{\verb{<chr>} alphanumeric scalar; default is \code{NULL}}
+
+\item{output}{\code{"reduce"} or \code{"accumulate"} (the default)}
 }
 \value{
-An altered S7 object that inherits from \verb{<Axis>} object
+Altered S7 object that inherits from \verb{<Axis>} object
 }
 \description{
 Axes of Classification
@@ -34,8 +37,6 @@ Methods for \code{add_axis}:
 }
 }
 \examples{
-section()
-
 section("0") |>
   add_axis("1") |>
   add_axis("2") |>
