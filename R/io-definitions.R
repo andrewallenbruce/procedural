@@ -1,7 +1,10 @@
 #' @noRd
 definitions_file <- function() {
-  N <- c("record_index", "entity", "field", "value", "value_kind")
-  x <- load_parquet("definitions", N)
+  x <- load_parquet(
+    "definitions",
+    c("record_index", "entity", "field", "value", "value_kind")
+  )
+
   x <- av_(
     x,
     section = fill_if_(
@@ -15,10 +18,22 @@ definitions_file <- function() {
     title = lead_if_(x$entity == "axis" & x$field == "title", x$value)
   )
 
-  N <- c("section", "axis", "title", "record_index", "entity", "field", "value")
-  x <- ss_(x, x$entity %!=% "section", N) |>
+  x <- ss_(
+    x,
+    x$entity %!=% "section",
+    c("section", "axis", "title", "record_index", "entity", "field", "value")
+  ) |>
     collapse::rsplit(~record_index) |>
-    purrr::map(map_definitions_file) |>
+    purrr::map(function(z) {
+      gv_(z, "axis") <- fill_(gv_(z, "axis"))
+      gv_(z, "title") <- fill_(gv_(z, "title"))
+      gv_(z, "field") <- if_(
+        z$entity == "axis/terms/includes",
+        "includes",
+        z$field
+      )
+      ss_(z, z$entity %!=% "axis")
+    }) |>
     rbind_()
 
   x <- av_(x, entry = csum_(x$field == "value"))
@@ -36,70 +51,87 @@ definitions_file <- function() {
   )
 
   gv_(x, "field") <- cap_(x$field)
-  gv_(x, c("entry", "section", "pos", "title", "label", "field", "value"))
-}
 
-#' @noRd
-map_definitions_file <- function(x) {
-  gv_(x, "axis") <- fill_(gv_(x, "axis"))
-  gv_(x, "title") <- fill_(gv_(x, "title"))
-  gv_(x, "field") <- if_(x$entity == "axis/terms/includes", "includes", x$field)
-  ss_(x, x$entity %!=% "axis")
+  x <- gv_(
+    x,
+    c("entry", "section", "pos", "title", "label", "field", "value")
+  ) |>
+    collapse::rsplit(~pos, keep.by = TRUE) |>
+    name_(c("three", "four", "five", "six"))
 
-  # x <- av_(x, entry = x$entity == "axis/terms/title")
-  # x <- av_(x, run = runs_(x$entry))
+  TAB <- Process_Tables()
+  ROW <- Process_Rows() |> gv_(c("table", "pos", "title", "code", "label"))
 
-  # runs <- count_(pull_(ss_(x, x$entry), "run"))
-  # runs <- pull_(ss_(runs, runs$count > 1L), "key")
-  #
-  # xrun <- ss_(x, x$run %iin% runs)
-  # x <- ss_(x, x$run %!iin% runs)
-  #
-  # if (nrow_(xrun) > 0L) {
-  #   x <- rbind_(
-  #     x,
-  #     collapse::group_by_vars(xrun, "run") |>
-  #       collapse::mtt(value = p_(value, collapse = " | ")) |>
-  #       uniq_(cols = "run") |>
-  #       collapse::fungroup()
-  #   ) |>
-  #     rorder_("run")
-  # }
+  # Operation ==> 3
+  x$three <- join_(
+    x$three,
+    av_(TAB, section = substr(TAB$table, 1L, 1L)) |>
+      gv_(c("section", "pos", "title", "code", "label"))
+  )
 
-  # gv_(x, c("run", "entry", "entity")) <- NULL
-  # return(x)
+  # Body Part ==> 4
+  x$four <- join_(
+    x$four,
+    join_(
+      ss_(ROW, ROW$pos %==% 4L) |> uniq_(),
+      av_(TAB, section = substr(TAB$table, 1L, 1L)) |> gv_(c("id", "section")),
+      on = c("table" = "id")
+    ) |>
+      gv_(c("section", "pos", "title", "code", "label")) |>
+      uniq_()
+  )
+
+  # Approach ==> 5
+  x$five <- join_(
+    x$five,
+    join_(
+      ss_(ROW, ROW$pos %==% 5L) |> uniq_(),
+      av_(TAB, section = substr(TAB$table, 1L, 1L)) |> gv_(c("id", "section")),
+      on = c("table" = "id")
+    ) |>
+      gv_(c("section", "pos", "title", "code", "label")) |>
+      uniq_()
+  )
+
+  # Bind 3/4/5, Leave 6 for Device Aggregation
+  x$DONE <- collapse::get_elem(
+    x,
+    "three|four|five",
+    regex = TRUE
+  ) |>
+    rbind_() |>
+    corder_(c(
+      "entry",
+      "section",
+      "pos",
+      "code",
+      "title",
+      "label",
+      "field",
+      "value"
+    )) |>
+    rorder_(c("entry", "pos", "code"))
+
+  collapse::get_elem(x, "three|four|five", regex = TRUE, invert = TRUE)
 }
 
 #' @noRd
 process_includes <- function() {
-  x <- definitions_file()
-  x <- ss_(x, x$field %==% "Includes", names(x) %!=% "field")
+  x <- definitions_file()$DONE
   collapse::setrename(x, value = "includes")
-
-  i <- count_(x$entry)
-  i <- pull_(ss_(i, i$count > 1L), "key")
-
-  rbind_(
-    ss_(x, x$entry %!iin% i),
-    ss_(x, x$entry %iin% i) |>
-      collapse::group_by_vars(c("entry", "label")) |>
-      collapse::mtt(includes = p_(includes, collapse = " | ")) |>
-      collapse::fungroup() |>
-      uniq_()
-  ) |>
-    rorder_("entry")
+  ss_(x, x$field %==% "Includes", names(x) %!iin% c("field", "entry"))
 }
 
 #' @noRd
 process_explanation <- function() {
-  x <- definitions_file()
+  x <- definitions_file()$DONE
   collapse::setrename(x, value = "explanation")
-  ss_(x, x$field %==% "Explanation", names(x) %!=% "field")
+  ss_(x, x$field %==% "Explanation", names(x) %!iin% c("field", "entry"))
 }
 
 #' @noRd
 process_definitions <- function() {
-  x <- definitions_file()
+  x <- definitions_file()$DONE
   collapse::setrename(x, value = "definition")
-  ss_(x, x$field %==% "Definition", names(x) %!=% "field")
+  ss_(x, x$field %==% "Definition", names(x) %!iin% c("field", "entry"))
 }

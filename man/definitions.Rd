@@ -6,18 +6,20 @@
 \alias{explanations}
 \title{PCS Code Addenda}
 \usage{
-definitions(section = NULL, axis = NULL, term = NULL)
+definitions(section = NULL, pos = NULL, code = NULL, label = NULL)
 
-includes(section = NULL, axis = NULL, term = NULL)
+includes(section = NULL, pos = NULL, code = NULL, label = NULL)
 
-explanations(section = NULL, axis = NULL, term = NULL)
+explanations(section = NULL, pos = NULL, code = NULL, label = NULL)
 }
 \arguments{
 \item{section}{\verb{<chr>} PCS section}
 
-\item{axis}{\verb{<int>} PCS axis}
+\item{pos}{\verb{<int>} PCS axis}
 
-\item{term}{\verb{<chr>} PCS term}
+\item{code}{\verb{<chr>} PCS axis}
+
+\item{label}{\verb{<chr>} PCS term}
 }
 \value{
 a \link[tibble:tibble]{tibble::tibble} containing the results
@@ -26,13 +28,12 @@ a \link[tibble:tibble]{tibble::tibble} containing the results
 PCS Code Addenda
 }
 \examples{
-definitions(term = "drain")
-includes(term = "drain")
-explanations(term = "drain")
+definitions(label = "drain")
+includes(label = "drain")
+explanations(label = "drain")
 
-definitions(section = "0", axis = 5)
-definitions(section = "B", term = "fluoro")
-includes(section = "0", axis = 6, term = "^art")
-includes(section = "3", term = "pro")
-explanations("X", 3, "destruction")
+definitions(section = "0", pos = 5)
+definitions(section = "B", label = "fluoro")
+includes(label = "pro")
+explanations(pos = 3, label = "destruction")
 }

@@ -1,4 +1,35 @@
 #' @noRd
+map_definitions_file <- function(x) {
+  gv_(x, "axis") <- fill_(gv_(x, "axis"))
+  gv_(x, "title") <- fill_(gv_(x, "title"))
+  gv_(x, "field") <- if_(x$entity == "axis/terms/includes", "includes", x$field)
+  ss_(x, x$entity %!=% "axis")
+
+  x <- av_(x, entry = x$entity == "axis/terms/title")
+  x <- av_(x, run = runs_(x$entry))
+
+  runs <- count_(pull_(ss_(x, x$entry), "run"))
+  runs <- pull_(ss_(runs, runs$count > 1L), "key")
+
+  xrun <- ss_(x, x$run %iin% runs)
+  x <- ss_(x, x$run %!iin% runs)
+
+  if (nrow_(xrun) > 0L) {
+    x <- rbind_(
+      x,
+      collapse::group_by_vars(xrun, "run") |>
+        collapse::mtt(value = p_(value, collapse = " | ")) |>
+        uniq_(cols = "run") |>
+        collapse::fungroup()
+    ) |>
+      rorder_("run")
+  }
+
+  gv_(x, c("run", "entry", "entity")) <- NULL
+  return(x)
+}
+
+#' @noRd
 list_sums_ <- function(x) {
   x <- group_rows_(x)
   x <- ss_(x, x$field %iin% c("codes", "values"), names(x) %!=% "field")

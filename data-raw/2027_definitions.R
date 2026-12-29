@@ -1,57 +1,19 @@
-# s <- gv_(definitions_file(), c("section", "pos", "title", "label", "field")) |>
-s <- definitions_file() |> uniq_() |> collapse::rsplit(~pos)
+# Devices/Device Aggregation ==> 6 ----------------------------------------
+dagg <- device_aggregation_file()
+collapse::descr(dagg)
+x <- definitions_file()$six
 
-# Operation
-t <- gv_(Process_Tables(), c("pos", "title", "table", "code", "label"))
-t <- av_(t, section = substr(t$table, 1L, 1L))
-gv_(t, "table") <- NULL
-s$`3` <- join_(s$`3`, t) |> uniq_()
-
-t <- ss_(Process_Tables(), col = 1:8)
-t <- av_(t, section = substr(t$table, 1L, 1L))
-
-# Body Part
 r <- gv_(Process_Rows(), c("table", "pos", "title", "code", "label"))
-r <- join_(
-  uniq_(ss_(r, r$pos %==% 4L)),
-  gv_(t, c("section", "id")),
-  on = c("table" = "id")
-) |>
+r <- ss_(r, r$pos %==% 6L) |> uniq_()
+r <- join_(r, t, on = c("table" = "id")) |>
   gv_(c("section", "pos", "title", "code", "label")) |>
   uniq_()
 
-s$`4` <- join_(s$`4`, r)
-
-# Approach
-r <- gv_(Process_Rows(), c("table", "pos", "title", "code", "label"))
-r <- join_(
-  uniq_(ss_(r, r$pos %==% 5L)),
-  gv_(t, c("section", "id")),
-  on = c("table" = "id")
-) |>
-  gv_(c("section", "pos", "title", "code", "label")) |>
-  uniq_()
-
-s$`5` <- join_(s$`5`, r)
-
-# Devices
-device_aggregation_file()
-
-r <- gv_(Process_Rows(), c("table", "pos", "title", "code", "label"))
-r <- join_(
-  uniq_(ss_(r, r$pos %==% 6L)),
-  gv_(t, c("section", "id")),
-  on = c("table" = "id")
-) |>
-  gv_(c("section", "pos", "title", "code", "label")) |>
-  uniq_()
-
-s$`6` <- join_(s$`6`, r)
-ss_(s$`6`, cheapr::which_not_na(s$`6`$pos))
-ss_(s$`6`, cheapr::which_na(s$`6`$pos)) |> str()
+x$`6` <- join_(x$`6`, r)
+ss_(x$`6`, cheapr::which_not_na(x$`6`$pos))
+ss_(x$`6`, cheapr::which_na(x$`6`$pos)) |> str()
 
 # table_definition --------------------------------------------------------
-
 # start with the parsed 2027 tables XML file
 x <- load_parquet("tables")
 gv_(x, c("record_index", "entity_index")) <- NULL
