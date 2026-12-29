@@ -5,11 +5,11 @@ PCS Code Addenda
 ## Usage
 
 ``` r
-definitions(section = NULL, axis = NULL, term = NULL)
+definitions(section = NULL, pos = NULL, code = NULL, label = NULL)
 
-includes(section = NULL, axis = NULL, term = NULL)
+includes(section = NULL, pos = NULL, code = NULL, label = NULL)
 
-explanations(section = NULL, axis = NULL, term = NULL)
+explanations(section = NULL, pos = NULL, code = NULL, label = NULL)
 ```
 
 ## Arguments
@@ -18,11 +18,15 @@ explanations(section = NULL, axis = NULL, term = NULL)
 
   `<chr>` PCS section
 
-- axis:
+- pos:
 
   `<int>` PCS axis
 
-- term:
+- code:
+
+  `<chr>` PCS axis
+
+- label:
 
   `<chr>` PCS term
 
@@ -34,57 +38,51 @@ containing the results
 ## Examples
 
 ``` r
-definitions(term = "drain")
+definitions(label = "drain")
 #> # A data frame: 2 × 6
-#>   entry section   pos title     label    definition                             
-#>   <int> <chr>   <int> <chr>     <chr>    <chr>                                  
-#> 1    10 0           3 Operation Drainage Taking or letting out fluids and/or ga…
-#> 2   650 1           3 Operation Drainage Taking or letting out fluids and/or ga…
-includes(term = "drain")
-#> # A data frame: 2 × 6
-#>   entry section   pos title     label           includes                        
-#>   <int> <chr>   <int> <chr>     <chr>           <chr>                           
-#> 1    10 0           3 Operation Drainage        Thoracentesis, incision and dra…
-#> 2   529 0           6 Device    Drainage Device Cystostomy tube | Foley cathete…
-explanations(term = "drain")
+#>   section   pos code  title     label    definition                             
+#>   <chr>   <int> <chr> <chr>     <chr>    <chr>                                  
+#> 1 0           3 9     Operation Drainage Taking or letting out fluids and/or ga…
+#> 2 1           3 9     Operation Drainage Taking or letting out fluids and/or ga…
+includes(label = "drain")
 #> # A data frame: 1 × 6
-#>   entry section   pos title     label    explanation                            
-#>   <int> <chr>   <int> <chr>     <chr>    <chr>                                  
-#> 1    10 0           3 Operation Drainage The qualifier DIAGNOSTIC is used to id…
+#>   section   pos code  title     label    includes                            
+#>   <chr>   <int> <chr> <chr>     <chr>    <chr>                               
+#> 1 0           3 9     Operation Drainage Thoracentesis, incision and drainage
+explanations(label = "drain")
+#> # A data frame: 1 × 6
+#>   section   pos code  title     label    explanation                            
+#>   <chr>   <int> <chr> <chr>     <chr>    <chr>                                  
+#> 1 0           3 9     Operation Drainage The qualifier DIAGNOSTIC is used to id…
 
-definitions(section = "0", axis = 5)
+definitions(section = "0", pos = 5)
 #> # A data frame: 7 × 6
-#>   entry section   pos title    label                                  definition
-#>   <int> <chr>   <int> <chr>    <chr>                                  <chr>     
-#> 1   493 0           5 Approach External                               Procedure…
-#> 2   494 0           5 Approach Open                                   Cutting t…
-#> 3   495 0           5 Approach Percutaneous                           Entry, by…
-#> 4   496 0           5 Approach Percutaneous Endoscopic                Entry, by…
-#> 5   497 0           5 Approach Via Natural or Artificial Opening      Entry of …
-#> 6   498 0           5 Approach Via Natural or Artificial Opening End… Entry of …
-#> 7   499 0           5 Approach Via Natural or Artificial Opening Wit… Entry of …
-definitions(section = "B", term = "fluoro")
+#>   section   pos code  title    label                                  definition
+#>   <chr>   <int> <chr> <chr>    <chr>                                  <chr>     
+#> 1 0           5 X     Approach External                               Procedure…
+#> 2 0           5 0     Approach Open                                   Cutting t…
+#> 3 0           5 3     Approach Percutaneous                           Entry, by…
+#> 4 0           5 4     Approach Percutaneous Endoscopic                Entry, by…
+#> 5 0           5 7     Approach Via Natural or Artificial Opening      Entry of …
+#> 6 0           5 8     Approach Via Natural or Artificial Opening End… Entry of …
+#> 7 0           5 F     Approach Via Natural or Artificial Opening Wit… Entry of …
+definitions(section = "B", label = "fluoro")
 #> # A data frame: 1 × 6
-#>   entry section   pos title label       definition                              
-#>   <int> <chr>   <int> <chr> <chr>       <chr>                                   
-#> 1   735 B           3 Type  Fluoroscopy Single plane or bi-plane real time disp…
-includes(section = "0", axis = 6, term = "^art")
-#> # A data frame: 3 × 6
-#>   entry section   pos title  label                                      includes
-#>   <int> <chr>   <int> <chr>  <chr>                                      <chr>   
-#> 1   500 0           6 Device Articulating Spacer in Lower Joints        Articul…
-#> 2   501 0           6 Device Artificial Sphincter in Gastrointestinal … Artific…
-#> 3   502 0           6 Device Artificial Sphincter in Urinary System     AMS 800…
-includes(section = "3", term = "pro")
-#> # A data frame: 3 × 6
-#>   entry section   pos title     label                                   includes
-#>   <int> <chr>   <int> <chr>     <chr>                                   <chr>   
-#> 1   682 3           6 Substance 4-Factor Prothrombin Complex Concentra… Kcentra 
-#> 2   689 3           6 Substance Hematopoietic Stem/Progenitor Cells, G… OTL-101 
-#> 3   700 3           6 Substance Recombinant Bone Morphogenetic Protein  Bone mo…
-explanations("X", 3, "destruction")
-#> # A data frame: 1 × 6
-#>   entry section   pos title     label       explanation                         
-#>   <int> <chr>   <int> <chr>     <chr>       <chr>                               
-#> 1   946 X           3 Operation Destruction None of the body part is physically…
+#>   section   pos code  title label       definition                              
+#>   <chr>   <int> <chr> <chr> <chr>       <chr>                                   
+#> 1 B           3 1     Type  Fluoroscopy Single plane or bi-plane real time disp…
+includes(label = "pro")
+#> # A data frame: 4 × 6
+#>   section   pos code  title          label                              includes
+#>   <chr>   <int> <chr> <chr>          <chr>                              <chr>   
+#> 1 F           5 NA    Type Qualifier Perceptual Processing (Treatment)  Include…
+#> 2 F           5 8     Type Qualifier Prosthesis                         Limb pr…
+#> 3 F           5 6     Type Qualifier Sensory Awareness/Processing/Inte… Include…
+#> 4 F           5 NA    Type Qualifier Voice Prosthetic (Treatment)       Include…
+explanations(pos = 3, label = "destruction")
+#> # A data frame: 2 × 6
+#>   section   pos code  title     label       explanation                         
+#>   <chr>   <int> <chr> <chr>     <chr>       <chr>                               
+#> 1 0           3 5     Operation Destruction None of the body part is physically…
+#> 2 X           3 5     Operation Destruction None of the body part is physically…
 ```

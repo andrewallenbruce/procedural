@@ -1,5 +1,12 @@
 # Changelog
 
+## procedural 0.0.1.9032
+
+- refactored
+  [`definitions()`](https://andrewallenbruce.github.io/procedural/reference/definitions.md),
+  [`includes()`](https://andrewallenbruce.github.io/procedural/reference/definitions.md),
+  [`explanations()`](https://andrewallenbruce.github.io/procedural/reference/definitions.md)
+
 ## procedural 0.0.1.9031
 
 - added `prop_constant()` &
