@@ -85,13 +85,14 @@ definitions_file <- function() {
   x$five <- join_(
     x$five,
     join_(
-      ss_(ROW, ROW$pos %==% 5L) |> uniq_(),
+      ss_(ROW, ROW$pos %==% 5L), # |> uniq_(),
       av_(TAB, section = substr(TAB$table, 1L, 1L)) |> gv_(c("id", "section")),
+      multiple = TRUE,
       on = c("table" = "id")
     ) |>
-      gv_(c("section", "pos", "title", "code", "label")) |>
-      uniq_()
-  )
+      gv_(c("section", "pos", "title", "code", "label")) # |> uniq_()
+  ) |>
+    print(n = Inf)
 
   # Bind 3/4/5, Leave 6 for Device Aggregation
   x$DONE <- collapse::get_elem(

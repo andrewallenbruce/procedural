@@ -45,13 +45,7 @@ section("0") |>
   add_axis("0") |>
   add_axis("Z")
 
-section("3") |>
-  add_axis("C") |>
-  add_axis("1") |>
-  add_axis("Z") |>
-  add_axis("X") |>
-  add_axis("8") |>
-  add_axis("Z")
+as_code("3C1", "reduce")
 
 as_code("3C1ZX8Z")
 
