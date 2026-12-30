@@ -65,21 +65,22 @@ section("0") |>
 #>  @ child      : NULL
 #>  @ description: chr "Change Drainage Device in Peripheral Nerve, External Approach"
 
-section("3") |>
-  add_axis("C") |>
-  add_axis("1") |>
-  add_axis("Z") |>
-  add_axis("X") |>
-  add_axis("8") |>
-  add_axis("Z")
-#> <procedural::Code>
-#>  @ code       : chr "3C1ZX8Z"
-#>  @ pos        : int [1:7] 1 2 3 4 5 6 7
-#>  @ value      : chr [1:7] "3" "C" "1" "Z" "X" "8" "Z"
-#>  @ title      : chr [1:7] "Section" "Body System" "Operation" "Body System / Region" ...
-#>  @ label      : chr [1:7] "Administration" "Indwelling Device" "Irrigation" "None" ...
-#>  @ child      : NULL
-#>  @ description: chr "Irrigation of Indwelling Device using Irrigating Substance, External Approach"
+as_code("3C1", "reduce")
+#> <procedural::Table>
+#>  @ code       : chr "3C1"
+#>  @ pos        : int [1:3] 1 2 3
+#>  @ value      : chr [1:3] "3" "C" "1"
+#>  @ title      : chr [1:3] "Section" "Body System" "Operation"
+#>  @ label      : chr [1:3] "Administration" "Indwelling Device" "Irrigation"
+#>  @ child      : Classes ‘tbl’ and 'data.frame':  4 obs. of  7 variables:
+#>  .. $ table: int  630 630 630 630
+#>  .. $ row  : int  1 1 1 1
+#>  .. $ cell : int  2517 2518 2519 2520
+#>  .. $ pos  : int  4 5 6 7
+#>  .. $ title: chr  "Body System / Region" "Approach" "Substance" "Qualifier"
+#>  .. $ code : chr  "Z" "X" "8" "Z"
+#>  .. $ label: chr  "None" "External" "Irrigating Substance" "No Qualifier"
+#>  @ description: chr "Administration, Indwelling Device, Irrigation"
 
 as_code("3C1ZX8Z")
 #> [[1]]
