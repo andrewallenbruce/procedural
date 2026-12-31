@@ -1,5 +1,10 @@
 # Changelog
 
+## procedural 0.0.1.9033
+
+- testing code construction with internal data
+- added `child_()` helper
+
 ## procedural 0.0.1.9032
 
 - refactored

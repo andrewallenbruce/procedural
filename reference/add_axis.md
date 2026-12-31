@@ -7,7 +7,7 @@ Axes of Classification
 ``` r
 add_axis(x, code = NULL)
 
-as_code(x, output = "accumulate")
+as_code(x, output = "reduce")
 
 section(code = NULL)
 ```
@@ -62,10 +62,9 @@ section("0") |>
 #>  @ value      : chr [1:7] "0" "1" "2" "Y" "X" "0" "Z"
 #>  @ title      : chr [1:7] "Section" "Body System" "Operation" "Body Part" "Approach" ...
 #>  @ label      : chr [1:7] "Medical and Surgical" "Peripheral Nervous System" "Change" ...
-#>  @ child      : NULL
 #>  @ description: chr "Change Drainage Device in Peripheral Nerve, External Approach"
 
-as_code("3C1", "reduce")
+as_code("3C1")
 #> <procedural::Table>
 #>  @ code       : chr "3C1"
 #>  @ pos        : int [1:3] 1 2 3
@@ -82,7 +81,7 @@ as_code("3C1", "reduce")
 #>  .. $ label: chr  "None" "External" "Irrigating Substance" "No Qualifier"
 #>  @ description: chr "Administration, Indwelling Device, Irrigation"
 
-as_code("3C1ZX8Z")
+as_code("3C1ZX8Z", "accumulate")
 #> [[1]]
 #> <procedural::Section>
 #>  @ code : chr "3"
@@ -90,16 +89,14 @@ as_code("3C1ZX8Z")
 #>  @ value: chr "3"
 #>  @ title: chr "Section"
 #>  @ label: chr "Administration"
-#>  @ child: Classes ‘tbl’ and 'data.frame':    3 obs. of  9 variables:
-#>  .. $ id    : int  35 36 37
-#>  .. $ pos   : int  2 2 2
-#>  .. $ title : chr  "Body System" "Body System" "Body System"
-#>  .. $ system: chr  "30" "3C" "3E"
-#>  .. $ code  : chr  "0" "C" "E"
-#>  .. $ label : chr  "Circulatory" "Indwelling Device" "Physiological Systems and Anatomical Regions"
-#>  .. $ start : int  629 630 631
-#>  .. $ end   : int  629 630 632
-#>  .. $ tables: int  1 1 2
+#>  @ child: Classes ‘tbl’ and 'data.frame':    3 obs. of  7 variables:
+#>  .. $ section: chr  "3" "3" "3"
+#>  .. $ title  : chr  "Body System" "Body System" "Body System"
+#>  .. $ code   : chr  "0" "C" "E"
+#>  .. $ label  : chr  "Circulatory" "Indwelling Device" "Physiological Systems and Anatomical Regions"
+#>  .. $ start  : int  629 630 631
+#>  .. $ end    : int  629 630 632
+#>  .. $ N      : int  1 1 2
 #> 
 #> [[2]]
 #> <procedural::System>
@@ -192,7 +189,6 @@ as_code("3C1ZX8Z")
 #>  @ value      : chr [1:7] "3" "C" "1" "Z" "X" "8" "Z"
 #>  @ title      : chr [1:7] "Section" "Body System" "Operation" "Body System / Region" ...
 #>  @ label      : chr [1:7] "Administration" "Indwelling Device" "Irrigation" "None" ...
-#>  @ child      : NULL
 #>  @ description: chr "Irrigation of Indwelling Device using Irrigating Substance, External Approach"
 #> 
 ```
