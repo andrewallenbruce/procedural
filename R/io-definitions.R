@@ -91,8 +91,7 @@ definitions_file <- function() {
       on = c("table" = "id")
     ) |>
       gv_(c("section", "pos", "title", "code", "label")) # |> uniq_()
-  ) |>
-    print(n = Inf)
+  )
 
   # Bind 3/4/5, Leave 6 for Device Aggregation
   x$DONE <- collapse::get_elem(

@@ -26,7 +26,7 @@ pcs_index <- function(letter = NULL, term = NULL) {
 
   if (!is.null(letter)) {
     letter <- rlang::arg_match(letter, uniq_(x[["letter"]]))
-    x <- ss_(x, x[["letter"]] %iin% letter)
+    x <- ss_(x, x[["letter"]] %==% letter)
   }
 
   if (!is.null(term)) {

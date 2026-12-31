@@ -29,13 +29,15 @@ add_axis := S7::new_generic("x", function(x, code = NULL) {
 #' @rdname add_axis
 #' @export
 as_code <- function(x, output = "accumulate") {
-  x <- toupper(x)
-  .sect <- substr(x, 1L, 1L) |> section()
-  .code <- substr(x, 2L, 7L) |> strsplit("") |> .subset2(1L)
+  check_character(x, allow_na = FALSE)
+  if (nchar(x) == 1L) {
+    return(section(x))
+  }
+  x <- strsplit(x, "") |> .subset2(1L)
   switch(
     rlang::arg_match0(output, c("reduce", "accumulate")),
-    accumulate = purrr::accumulate(.code, add_axis, .init = .sect),
-    reduce = purrr::reduce(.code, add_axis, .init = .sect)
+    accumulate = purrr::accumulate(x[-1L], add_axis, .init = section(x[1L])),
+    reduce = purrr::reduce(x[-1L], add_axis, .init = section(x[1L]))
   )
 }
 
