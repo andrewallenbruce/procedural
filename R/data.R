@@ -106,3 +106,35 @@
 #' }
 #' @keywords internal
 "pcs_index_data"
+
+#' ICD-10-PCS SECTIONS
+#'
+#' @format ## `SECTION`
+#' A data frame with 17 rows and 5 columns:
+#' \describe{
+#'   \item{code}{Code value}
+#'   \item{label}{Code label}
+#'   \item{start}{Index start}
+#'   \item{end}{Index end}
+#'   \item{N}{Number of children}
+#'   ...
+#' }
+#' @keywords internal
+"SECTION"
+
+#' ICD-10-PCS SYSTEMS
+#'
+#' @format ## `SYSTEM`
+#' A data frame with 118 rows and 7 columns:
+#' \describe{
+#'   \item{section}{Section code}
+#'   \item{title}{Code title}
+#'   \item{code}{Code value}
+#'   \item{label}{Code label}
+#'   \item{start}{Index start}
+#'   \item{end}{Index end}
+#'   \item{N}{Number of children}
+#'   ...
+#' }
+#' @keywords internal
+"SYSTEM"

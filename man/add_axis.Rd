@@ -8,7 +8,7 @@
 \usage{
 add_axis(x, code = NULL)
 
-as_code(x, output = "accumulate")
+as_code(x, output = "reduce")
 
 section(code = NULL)
 }
@@ -45,8 +45,8 @@ section("0") |>
   add_axis("0") |>
   add_axis("Z")
 
-as_code("3C1", "reduce")
+as_code("3C1")
 
-as_code("3C1ZX8Z")
+as_code("3C1ZX8Z", "accumulate")
 
 }

@@ -17,18 +17,23 @@
 #'   add_axis("0") |>
 #'   add_axis("Z")
 #'
-#' as_code("3C1", "reduce")
+#' as_code("3C1")
 #'
-#' as_code("3C1ZX8Z")
+#' as_code("3C1ZX8Z", "accumulate")
 #'
 #' @export
 add_axis := S7::new_generic("x", function(x, code = NULL) {
+  if (is.null(code)) {
+    return(x)
+  }
+  code <- toupper(code)
+
   S7::S7_dispatch()
 })
 
 #' @rdname add_axis
 #' @export
-as_code <- function(x, output = "accumulate") {
+as_code <- function(x, output = "reduce") {
   check_character(x, allow_na = FALSE)
   if (nchar(x) == 1L) {
     return(section(x))
@@ -56,66 +61,53 @@ child_ <- function(x, col, idx) {
 #' @rdname add_axis
 #' @export
 section <- function(code = NULL) {
-  x <- Process_Sections()
   if (is.null(code)) {
     return(x)
   }
 
   code <- toupper(code)
 
-  if (code %!in_% c(0:9, "B", "C", "D", "F", "G", "H", "X")) {
+  if (code %!in_% procedural::SECTION$code) {
     CD <- cli::cli_vec(
-      c("0-9", "B", "C", "D", "F", "G", "H", "X"),
+      procedural::SECTION$code,
       style = list("vec-last" = " or ")
     )
     cli::cli_abort("{.arg code} must be one of {.pkg {CD}}")
   }
 
-  x <- ss_(x, x$code %==% code)
+  x <- ss_(procedural::SECTION, procedural::SECTION$code %==% code)
 
   Section(
     code = x$code,
     value = x$code,
     label = x$label,
-    child = child_(
-      Process_Systems(),
-      "id",
-      if (x$systems > 1L) seq.int(x$start, x$end) else x$start
-    )
+    child = ss_(procedural::SYSTEM, procedural::SYSTEM$section %==% code)
   )
 }
 
 #' @noRd
 S7::method(add_axis, Section) <- function(x, code = NULL) {
-  if (is.null(code)) {
-    return(x)
-  }
-
-  z <- ss_(x@child, x@child$code %==% toupper(code))
+  z <- ss_(x@child, x@child$code %==% code)
 
   System(
-    code = z$system,
+    code = p_(x@code, z$code),
     title = c_(x@title, z$title),
     value = c_(x@value, z$code),
     label = c_(x@label, z$label),
     child = child_(
       Process_Tables(),
       "id",
-      if (z$tables > 1L) seq.int(z$start, z$end) else z$start
+      if (z$N > 1L) seq.int(z$start, z$end) else z$start
     )
   )
 }
 
 #' @noRd
 S7::method(add_axis, System) <- function(x, code = NULL) {
-  if (is.null(code)) {
-    return(x)
-  }
-
-  z <- ss_(x@child, x@child$code %==% toupper(code))
+  z <- ss_(x@child, x@child$code %==% code)
 
   Table(
-    code = z$table,
+    code = p_(x@code, z$code),
     title = c_(x@title, z$title),
     value = c_(x@value, z$code),
     label = c_(x@label, z$label),
@@ -126,15 +118,11 @@ S7::method(add_axis, System) <- function(x, code = NULL) {
 
 #' @noRd
 S7::method(add_axis, Table) <- function(x, code = NULL) {
-  if (is.null(code)) {
-    return(x)
-  }
-
   z <- ss_(
     x@child,
     isect_(
       x@child$pos %==% 4L,
-      x@child$code %==% toupper(code)
+      x@child$code %==% code
     )
   )
 
@@ -155,19 +143,17 @@ S7::method(add_axis, Table) <- function(x, code = NULL) {
 
 #' @noRd
 S7::method(add_axis, Row) <- function(x, code = NULL) {
-  if (is.null(code)) {
-    return(x)
-  }
-
   z <- ss_(
     x@child,
     isect_(
       x@child$pos %==% 5L,
-      x@child$code %==% toupper(code)
+      x@child$code %==% code
     )
   )
 
-  Cell(
+  S7::convert(
+    x,
+    Cell,
     code = p_(x@code, z$code),
     title = c_(x@title, z$title),
     value = c_(x@value, z$code),
@@ -178,18 +164,17 @@ S7::method(add_axis, Row) <- function(x, code = NULL) {
 
 #' @noRd
 S7::method(add_axis, Cell) <- function(x, code = NULL) {
-  if (is.null(code)) {
-    return(x)
-  }
   z <- ss_(
     x@child,
     isect_(
       x@child$pos %==% 6L,
-      x@child$code %==% toupper(code)
+      x@child$code %==% code
     )
   )
 
-  Atom(
+  S7::convert(
+    x,
+    Atom,
     code = p_(x@code, z$code),
     title = c_(x@title, z$title),
     value = c_(x@value, z$code),
@@ -200,11 +185,6 @@ S7::method(add_axis, Cell) <- function(x, code = NULL) {
 
 #' @noRd
 S7::method(add_axis, Atom) <- function(x, code = NULL) {
-  if (is.null(code)) {
-    return(x)
-  }
-  code <- toupper(code)
-
   z <- ss_(
     x@child,
     isect_(

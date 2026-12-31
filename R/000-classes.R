@@ -11,14 +11,22 @@ Axis := S7::new_class(
     pos = S7::class_integer,
     value = S7::class_any,
     title = S7::class_character,
-    label = S7::class_any,
+    label = S7::class_any
+  )
+)
+
+#' @noRd
+Parent := S7::new_class(
+  parent = Axis,
+  abstract = TRUE,
+  properties = list(
     child = S7::class_any
   )
 )
 
 #' @noRd
 Section := S7::new_class(
-  parent = Axis,
+  parent = Parent,
   properties = list(
     pos = prop_constant(1L),
     title = prop_constant("Section")
@@ -27,13 +35,13 @@ Section := S7::new_class(
 
 #' @noRd
 System := S7::new_class(
-  parent = Axis,
+  parent = Parent,
   properties = list(pos = prop_constant(1:2))
 )
 
 #' @noRd
 Table := S7::new_class(
-  parent = Axis,
+  parent = Parent,
   properties = list(
     pos = prop_constant(1:3),
     description = S7::class_character
@@ -42,19 +50,19 @@ Table := S7::new_class(
 
 #' @noRd
 Row := S7::new_class(
-  parent = Axis,
+  parent = Parent,
   properties = list(pos = prop_constant(1:4))
 )
 
 #' @noRd
 Cell := S7::new_class(
-  parent = Axis,
+  parent = Row,
   properties = list(pos = prop_constant(1:5))
 )
 
 #' @noRd
 Atom := S7::new_class(
-  parent = Axis,
+  parent = Cell,
   properties = list(
     pos = prop_constant(1:6)
   )

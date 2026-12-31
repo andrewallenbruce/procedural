@@ -11,4 +11,13 @@ ROW <- ss_(ROW, ROW$code %==% "0")
 CELLS <- ss_(c, c$table %iin% ROW$table)
 
 # use_data ----------------------------------------------------------------
-usethis::use_data(pcs_tables, overwrite = TRUE)
+x <- Process_Sections()
+collapse::setrename(x, systems = "N")
+SECTION <- gv_(x, c("code", "label", "start", "end", "N"))
+usethis::use_data(SECTION, overwrite = TRUE)
+
+x <- Process_Systems()
+x <- av_(x, section = substr(x$system, 1L, 1L))
+collapse::setrename(x, tables = "N")
+SYSTEM <- gv_(x, c("section", "title", "code", "label", "start", "end", "N"))
+usethis::use_data(SYSTEM, overwrite = TRUE)
