@@ -1,5 +1,11 @@
 <!-- NEWS.md is maintained by https://cynkra.github.io/fledge, do not edit -->
 
+# procedural 0.0.1.9036
+
+* fix: bug in calculating possible combinations as code is built
+* added prop: possible choice count
+
+
 # procedural 0.0.1.9035
 
 * `construct_code()` tidying
