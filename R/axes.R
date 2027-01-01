@@ -31,10 +31,7 @@ construct_code <- function(x, output = "reduce") {
 #' @rdname construct_code
 #' @export
 init_axis := S7::new_generic("code", function(code) {
-  if (is.null(code)) {
-    return(code)
-  }
-  x <- toupper(code)
+  code <- toupper(code)
 
   S7::S7_dispatch()
 })
