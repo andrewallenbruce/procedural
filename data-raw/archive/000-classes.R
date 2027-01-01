@@ -1,4 +1,16 @@
 #' @noRd
+child_ <- function(x, col, idx) {
+  ss_(
+    x,
+    row = if (length(idx) <= 1L) {
+      x[[col]] %==% idx
+    } else {
+      x[[col]] %iin% idx
+    }
+  )
+}
+
+#' @noRd
 prop_scalar <- function(
   class,
   getter = NULL,

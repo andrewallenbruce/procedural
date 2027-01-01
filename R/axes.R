@@ -7,32 +7,36 @@
 #' Methods for `init_axis`:
 #' `r doclisting::methods_list("init_axis")`
 #'
-#' @param x An S7 object that inherits from `<Axis>` object
 #' @param code `<chr>` alphanumeric scalar; default is `NULL`
-#' @param output `"reduce"` or `"accumulate"` (the default)
+#' @param method `"reduce"` or `"accumulate"` (the default)
 #' @returns Altered S7 object that inherits from `<Axis>` object
 #' @examples
 #' construct_code("3C1")
 #' construct_code("3C1ZX8Z", "accumulate")
 #' @export
-construct_code <- function(x, output = "reduce") {
-  check_character(x, allow_na = FALSE)
-  if (nchar(x) == 1L) {
-    return(init_axis(x))
+construct_code <- function(code, method = "reduce") {
+  check_character(code, allow_na = FALSE)
+  if (nchar(code) > 7L) {
+    cli::cli_abort("{.arg code} must be between 1 & 7 characters")
   }
-  x <- strsplit(x, "") |> .subset2(1L)
+  if (nchar(code) == 1L) {
+    return(init_axis(code))
+  }
+  code <- strsplit(code, "") |> .subset2(1L)
   switch(
-    rlang::arg_match0(output, c("reduce", "accumulate")),
-    accumulate = purrr::accumulate(x[-1L], add_axis, .init = init_axis(x[1L])),
-    reduce = purrr::reduce(x[-1L], add_axis, .init = init_axis(x[1L]))
+    rlang::arg_match0(method, c("reduce", "accumulate")),
+    accumulate = purrr::accumulate(
+      code[-1L],
+      add_axis,
+      .init = init_axis(code[1L])
+    ),
+    reduce = purrr::reduce(code[-1L], add_axis, .init = init_axis(code[1L]))
   )
 }
 
-#' @rdname construct_code
-#' @export
+#' @noRd
 init_axis := S7::new_generic("code", function(code) {
   code <- toupper(code)
-
   S7::S7_dispatch()
 })
 
@@ -62,8 +66,7 @@ S7::method(init_axis, S7::class_character) <- function(code) {
   )
 }
 
-#' @rdname construct_code
-#' @export
+#' @noRd
 add_axis := S7::new_generic("x", function(x, code = NULL) {
   if (is.null(code)) {
     return(x)
@@ -72,18 +75,6 @@ add_axis := S7::new_generic("x", function(x, code = NULL) {
 
   S7::S7_dispatch()
 })
-
-#' @noRd
-child_ <- function(x, col, idx) {
-  ss_(
-    x,
-    row = if (length(idx) <= 1L) {
-      x[[col]] %==% idx
-    } else {
-      x[[col]] %iin% idx
-    }
-  )
-}
 
 #' @noRd
 S7::method(add_axis, Section) <- function(x, code = NULL) {
@@ -203,8 +194,8 @@ S7::method(add_axis, Atom) <- function(x, code = NULL) {
     value = c_(x@value, z$code),
     label = c_(x@label, z$label),
     description = ss_(
-      order_file("codes")$description,
-      order_file("codes")$code %==% p_(x@code, z$code)
+      procedural::ORDER$description,
+      procedural::ORDER$code %==% p_(x@code, z$code)
     )
   )
 }

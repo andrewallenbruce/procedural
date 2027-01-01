@@ -2,22 +2,14 @@
 % Please edit documentation in R/axes.R
 \name{construct_code}
 \alias{construct_code}
-\alias{init_axis}
-\alias{add_axis}
 \title{Axes of Classification}
 \usage{
-construct_code(x, output = "reduce")
-
-init_axis(code)
-
-add_axis(x, code = NULL)
+construct_code(code, method = "reduce")
 }
 \arguments{
-\item{x}{An S7 object that inherits from \verb{<Axis>} object}
-
-\item{output}{\code{"reduce"} or \code{"accumulate"} (the default)}
-
 \item{code}{\verb{<chr>} alphanumeric scalar; default is \code{NULL}}
+
+\item{method}{\code{"reduce"} or \code{"accumulate"} (the default)}
 }
 \value{
 Altered S7 object that inherits from \verb{<Axis>} object

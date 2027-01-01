@@ -1,16 +1,14 @@
 #' ICD-10-PCS Order File
 #'
-#' @format ## `pcs_order_data`
+#' @format ## `ORDER`
 #' A data frame with 80,174 rows and 4 columns:
 #' \describe{
-#'   \item{order}{code order number}
-#'   \item{valid}{code is valid billing code}
 #'   \item{code}{ICD-10-PCS code}
 #'   \item{description}{code description, long}
 #'   ...
 #' }
 #' @keywords internal
-"pcs_order_data"
+"ORDER"
 
 #' ICD-10-PCS Tables File
 #'

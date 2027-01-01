@@ -23,7 +23,7 @@ pcs_order <- function(profile = NULL) {
     profile <- rlang::arg_match(profile, v)
 
     if (profile == "codes") {
-      return(order_file("codes"))
+      return(procedural::ORDER)
     }
   }
   process_order(profile = profile)
