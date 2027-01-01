@@ -32,7 +32,7 @@ construct_code("F02")
 #>  @ value      : chr [1:3] "F" "0" "2"
 #>  @ title      : chr [1:3] "Section" "Section Qualifier" "Type"
 #>  @ label      : chr [1:3] "Physical Rehabilitation and Diagnostic Audiology" ...
-#>  @ comb       : int [1:3] 17 11 20
+#>  @ comb       : int [1:3] 17 2 11
 #>  @ child      : Classes ‘tbl’ and 'data.frame':  92 obs. of  5 variables:
 #>  .. $ row  : int  1 1 1 1 1 1 2 2 2 2 ...
 #>  .. $ pos  : int  4 5 5 6 6 7 4 4 4 5 ...
@@ -47,7 +47,7 @@ construct_code("3C1")
 #>  @ value      : chr [1:3] "3" "C" "1"
 #>  @ title      : chr [1:3] "Section" "Body System" "Operation"
 #>  @ label      : chr [1:3] "Administration" "Indwelling Device" "Irrigation"
-#>  @ comb       : int [1:3] 17 1 1
+#>  @ comb       : int [1:3] 17 3 1
 #>  @ child      : Classes ‘tbl’ and 'data.frame':  4 obs. of  5 variables:
 #>  .. $ row  : int  1 1 1 1
 #>  .. $ pos  : int  4 5 6 7
@@ -77,7 +77,7 @@ construct_code("3C1ZX8Z", "accumulate")
 #>  @ value: chr [1:2] "3" "C"
 #>  @ title: chr [1:2] "Section" "Body System"
 #>  @ label: chr [1:2] "Administration" "Indwelling Device"
-#>  @ comb : int [1:2] 17 1
+#>  @ comb : int [1:2] 17 3
 #>  @ child: Classes ‘tbl’ and 'data.frame':    1 obs. of  5 variables:
 #>  .. $ description: chr "Administration, Indwelling Device, Irrigation"
 #>  .. $ title      : chr "Operation"
@@ -92,7 +92,7 @@ construct_code("3C1ZX8Z", "accumulate")
 #>  @ value      : chr [1:3] "3" "C" "1"
 #>  @ title      : chr [1:3] "Section" "Body System" "Operation"
 #>  @ label      : chr [1:3] "Administration" "Indwelling Device" "Irrigation"
-#>  @ comb       : int [1:3] 17 1 1
+#>  @ comb       : int [1:3] 17 3 1
 #>  @ child      : Classes ‘tbl’ and 'data.frame':  4 obs. of  5 variables:
 #>  .. $ row  : int  1 1 1 1
 #>  .. $ pos  : int  4 5 6 7
@@ -108,7 +108,7 @@ construct_code("3C1ZX8Z", "accumulate")
 #>  @ value: chr [1:4] "3" "C" "1" "Z"
 #>  @ title: chr [1:4] "Section" "Body System" "Operation" "Body System / Region"
 #>  @ label: chr [1:4] "Administration" "Indwelling Device" "Irrigation" "None"
-#>  @ comb : int [1:4] 17 1 1 1
+#>  @ comb : int [1:4] 17 3 1 1
 #>  @ child: Classes ‘tbl’ and 'data.frame':    3 obs. of  5 variables:
 #>  .. $ row  : int  1 1 1
 #>  .. $ pos  : int  5 6 7
@@ -123,7 +123,7 @@ construct_code("3C1ZX8Z", "accumulate")
 #>  @ value: chr [1:5] "3" "C" "1" "Z" "X"
 #>  @ title: chr [1:5] "Section" "Body System" "Operation" "Body System / Region" ...
 #>  @ label: chr [1:5] "Administration" "Indwelling Device" "Irrigation" "None" ...
-#>  @ comb : int [1:5] 17 1 1 1 1
+#>  @ comb : int [1:5] 17 3 1 1 1
 #>  @ child: Classes ‘tbl’ and 'data.frame':    2 obs. of  5 variables:
 #>  .. $ row  : int  1 1
 #>  .. $ pos  : int  6 7
@@ -138,7 +138,7 @@ construct_code("3C1ZX8Z", "accumulate")
 #>  @ value: chr [1:6] "3" "C" "1" "Z" "X" "8"
 #>  @ title: chr [1:6] "Section" "Body System" "Operation" "Body System / Region" ...
 #>  @ label: chr [1:6] "Administration" "Indwelling Device" "Irrigation" "None" ...
-#>  @ comb : int [1:6] 17 1 1 1 1 1
+#>  @ comb : int [1:6] 17 3 1 1 1 1
 #>  @ child: Classes ‘tbl’ and 'data.frame':    1 obs. of  5 variables:
 #>  .. $ row  : int 1
 #>  .. $ pos  : int 7
@@ -153,7 +153,7 @@ construct_code("3C1ZX8Z", "accumulate")
 #>  @ value      : chr [1:7] "3" "C" "1" "Z" "X" "8" "Z"
 #>  @ title      : chr [1:7] "Section" "Body System" "Operation" "Body System / Region" ...
 #>  @ label      : chr [1:7] "Administration" "Indwelling Device" "Irrigation" "None" ...
-#>  @ comb       : int [1:7] 17 1 1 1 1 1 1
+#>  @ comb       : int [1:7] 17 3 1 1 1 1 1
 #>  @ description: chr "Irrigation of Indwelling Device using Irrigating Substance, External Approach"
 #> 
 ```
