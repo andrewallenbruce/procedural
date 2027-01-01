@@ -16,7 +16,7 @@ construct_code(code, method = "reduce")
 
 - method:
 
-  `"reduce"` or `"accumulate"` (the default)
+  `"reduce"` (the default) or `"debug"`
 
 ## Value
 
@@ -55,7 +55,7 @@ construct_code("3C1")
 #>  .. $ code : chr  "Z" "X" "8" "Z"
 #>  .. $ label: chr  "None" "External" "Irrigating Substance" "No Qualifier"
 #>  @ description: chr "Administration, Indwelling Device, Irrigation"
-construct_code("3C1ZX8Z", "accumulate")
+construct_code("3C1ZX8Z", "debug")
 #> [[1]]
 #> <procedural::Section>
 #>  @ code : chr "3"
