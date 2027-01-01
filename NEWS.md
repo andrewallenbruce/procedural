@@ -1,5 +1,11 @@
 <!-- NEWS.md is maintained by https://cynkra.github.io/fledge, do not edit -->
 
+# procedural 0.0.1.9034
+
+* `as_code()` -> `construct_code()`
+* `section()` -> `init_axis()`
+
+
 # procedural 0.0.1.9033
 
 * testing code construction with internal data
