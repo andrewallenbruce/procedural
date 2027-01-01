@@ -9,7 +9,7 @@ construct_code(code, method = "reduce")
 \arguments{
 \item{code}{\verb{<chr>} alphanumeric scalar; default is \code{NULL}}
 
-\item{method}{\code{"reduce"} or \code{"accumulate"} (the default)}
+\item{method}{\code{"reduce"} (the default) or \code{"debug"}}
 }
 \value{
 Altered S7 object that inherits from \verb{<Axis>} object
@@ -20,5 +20,5 @@ Axes of Classification
 \examples{
 construct_code("F02")
 construct_code("3C1")
-construct_code("3C1ZX8Z", "accumulate")
+construct_code("3C1ZX8Z", "debug")
 }
