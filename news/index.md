@@ -1,11 +1,16 @@
 # Changelog
 
+## procedural 0.0.1.9035
+
+- [`construct_code()`](https://andrewallenbruce.github.io/procedural/reference/construct_code.md)
+  tidying
+- fix(bug): `init_axis()` referred to wrong variable name
+
 ## procedural 0.0.1.9034
 
 - `as_code()` -\>
   [`construct_code()`](https://andrewallenbruce.github.io/procedural/reference/construct_code.md)
-- `section()` -\>
-  [`init_axis()`](https://andrewallenbruce.github.io/procedural/reference/construct_code.md)
+- `section()` -\> `init_axis()`
 
 ## procedural 0.0.1.9033
 
@@ -26,9 +31,7 @@
 
 ## procedural 0.0.1.9030
 
-- S7 Axis classes +
-  [`add_axis()`](https://andrewallenbruce.github.io/procedural/reference/construct_code.md)
-  methods
+- S7 Axis classes + `add_axis()` methods
 
 ## procedural 0.0.1.9029
 
@@ -36,7 +39,7 @@
 
 ## procedural 0.0.1.9028
 
-- [`add_axis()`](https://andrewallenbruce.github.io/procedural/reference/construct_code.md)
+- `add_axis()`
 
 ## procedural 0.0.1.9027
 

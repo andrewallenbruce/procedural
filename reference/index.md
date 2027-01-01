@@ -5,8 +5,6 @@
 ICD-10-PCS Building Blocks.
 
 - [`construct_code()`](https://andrewallenbruce.github.io/procedural/reference/construct_code.md)
-  [`init_axis()`](https://andrewallenbruce.github.io/procedural/reference/construct_code.md)
-  [`add_axis()`](https://andrewallenbruce.github.io/procedural/reference/construct_code.md)
   : Axes of Classification
 - [`definitions()`](https://andrewallenbruce.github.io/procedural/reference/definitions.md)
   [`includes()`](https://andrewallenbruce.github.io/procedural/reference/definitions.md)

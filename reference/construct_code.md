@@ -5,26 +5,18 @@ Axes of Classification
 ## Usage
 
 ``` r
-construct_code(x, output = "reduce")
-
-init_axis(code)
-
-add_axis(x, code = NULL)
+construct_code(code, method = "reduce")
 ```
 
 ## Arguments
 
-- x:
-
-  An S7 object that inherits from `<Axis>` object
-
-- output:
-
-  `"reduce"` or `"accumulate"` (the default)
-
 - code:
 
   `<chr>` alphanumeric scalar; default is `NULL`
+
+- method:
+
+  `"reduce"` or `"accumulate"` (the default)
 
 ## Value
 
