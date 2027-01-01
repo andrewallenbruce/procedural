@@ -7,14 +7,12 @@
 \format{
 \subsection{\code{SYSTEM}}{
 
-A data frame with 118 rows and 7 columns:
+A data frame with 118 rows and 5 columns:
 \describe{
 \item{section}{Section code}
 \item{title}{Code title}
 \item{code}{Code value}
 \item{label}{Code label}
-\item{start}{Index start}
-\item{end}{Index end}
 \item{N}{Number of children}
 ...
 }

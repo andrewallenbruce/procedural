@@ -110,12 +110,10 @@
 #' ICD-10-PCS SECTIONS
 #'
 #' @format ## `SECTION`
-#' A data frame with 17 rows and 5 columns:
+#' A data frame with 17 rows and 3 columns:
 #' \describe{
 #'   \item{code}{Code value}
 #'   \item{label}{Code label}
-#'   \item{start}{Index start}
-#'   \item{end}{Index end}
 #'   \item{N}{Number of children}
 #'   ...
 #' }
@@ -125,16 +123,46 @@
 #' ICD-10-PCS SYSTEMS
 #'
 #' @format ## `SYSTEM`
-#' A data frame with 118 rows and 7 columns:
+#' A data frame with 118 rows and 5 columns:
 #' \describe{
 #'   \item{section}{Section code}
 #'   \item{title}{Code title}
 #'   \item{code}{Code value}
 #'   \item{label}{Code label}
-#'   \item{start}{Index start}
-#'   \item{end}{Index end}
 #'   \item{N}{Number of children}
 #'   ...
 #' }
 #' @keywords internal
 "SYSTEM"
+
+#' ICD-10-PCS TABLES
+#'
+#' @format ## `TABLE`
+#' A data frame with 918 rows and 6 columns:
+#' \describe{
+#'   \item{table}{Table code}
+#'   \item{description}{Table description}
+#'   \item{title}{Code title}
+#'   \item{code}{Code value}
+#'   \item{label}{Code label}
+#'   \item{N}{Number of children}
+#'   ...
+#' }
+#' @keywords internal
+"TABLE"
+
+#' ICD-10-PCS ROWS
+#'
+#' @format ## `ROW`
+#' A data frame with 31,118 rows and 6 columns:
+#' \describe{
+#'   \item{table}{Table code}
+#'   \item{row}{Row index}
+#'   \item{pos}{Code axis position}
+#'   \item{title}{Code title}
+#'   \item{code}{Code value}
+#'   \item{label}{Code label}
+#'   ...
+#' }
+#' @keywords internal
+"ROW"

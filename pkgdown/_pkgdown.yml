@@ -80,7 +80,7 @@ reference:
   desc: >
     ICD-10-PCS Building Blocks.
   contents:
-  - add_axis
+  - construct_code
   - definitions
   - pcs_index
   - order_range
