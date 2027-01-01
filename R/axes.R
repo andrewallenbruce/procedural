@@ -79,7 +79,7 @@ S7::method(add_axis, Section) <- function(x, code = NULL) {
     title = c_(x@title, z$title),
     value = c_(x@value, z$code),
     label = c_(x@label, z$label),
-    comb = c(x@comb, z$N),
+    comb = c(x@comb, collapse::fnunique(x@child$code)),
     child = ss_(
       procedural::TABLE,
       procedural::TABLE[["system"]] %==% p_(x@code, z$code),
@@ -97,7 +97,7 @@ S7::method(add_axis, System) <- function(x, code = NULL) {
     title = c_(x@title, z$title),
     value = c_(x@value, z$code),
     label = c_(x@label, z$label),
-    comb = c(x@comb, z$N),
+    comb = c(x@comb, collapse::fnunique(x@child$code)),
     description = z$description,
     child = ss_(
       procedural::ROW,

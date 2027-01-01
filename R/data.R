@@ -10,21 +10,6 @@
 #' @keywords internal
 "ORDER"
 
-#' ICD-10-PCS Tables File
-#'
-#' @format ## `pcs_tables_data`
-#' A data frame with 34,790 rows and 5 columns:
-#' \describe{
-#'   \item{table}{description}
-#'   \item{pos}{description}
-#'   \item{title}{description}
-#'   \item{code}{description}
-#'   \item{label}{description}
-#'   ...
-#' }
-#' @keywords internal
-"pcs_tables_data"
-
 #' ICD-10-PCS Definitions File: Definitions
 #'
 #' @format ## `pcs_definitions_data`
