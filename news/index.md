@@ -1,5 +1,12 @@
 # Changelog
 
+## procedural 0.0.1.9034
+
+- `as_code()` -\>
+  [`construct_code()`](https://andrewallenbruce.github.io/procedural/reference/construct_code.md)
+- `section()` -\>
+  [`init_axis()`](https://andrewallenbruce.github.io/procedural/reference/construct_code.md)
+
 ## procedural 0.0.1.9033
 
 - testing code construction with internal data
@@ -14,14 +21,13 @@
 
 ## procedural 0.0.1.9031
 
-- added `prop_constant()` &
-  [`as_code()`](https://andrewallenbruce.github.io/procedural/reference/add_axis.md)
+- added `prop_constant()` & `as_code()`
 - added final description to finished `Code`
 
 ## procedural 0.0.1.9030
 
 - S7 Axis classes +
-  [`add_axis()`](https://andrewallenbruce.github.io/procedural/reference/add_axis.md)
+  [`add_axis()`](https://andrewallenbruce.github.io/procedural/reference/construct_code.md)
   methods
 
 ## procedural 0.0.1.9029
@@ -30,12 +36,11 @@
 
 ## procedural 0.0.1.9028
 
-- [`add_axis()`](https://andrewallenbruce.github.io/procedural/reference/add_axis.md)
+- [`add_axis()`](https://andrewallenbruce.github.io/procedural/reference/construct_code.md)
 
 ## procedural 0.0.1.9027
 
-- [`section()`](https://andrewallenbruce.github.io/procedural/reference/add_axis.md)
-  refactor
+- `section()` refactor
 
 ## procedural 0.0.1.9026
 

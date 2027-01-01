@@ -12,7 +12,7 @@ SECTION
 
 ### `SECTION`
 
-A data frame with 17 rows and 5 columns:
+A data frame with 17 rows and 3 columns:
 
 - code:
 
@@ -21,14 +21,6 @@ A data frame with 17 rows and 5 columns:
 - label:
 
   Code label
-
-- start:
-
-  Index start
-
-- end:
-
-  Index end
 
 - N:
 

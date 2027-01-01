@@ -9,13 +9,13 @@
 Source:
 [`DESCRIPTION`](https://github.com/andrewallenbruce/procedural/blob/main/DESCRIPTION)
 
-Bruce AA (2026). *procedural: Tidy ICD-10-PCS interface*. R package
-version 0.0.1.9033, <https://github.com/andrewallenbruce/procedural>.
+Bruce AA (2027). *procedural: Tidy ICD-10-PCS interface*. R package
+version 0.0.1.9034, <https://github.com/andrewallenbruce/procedural>.
 
     @Manual{,
       title = {procedural: Tidy ICD-10-PCS interface},
       author = {Andrew Allen Bruce},
-      year = {2026},
-      note = {R package version 0.0.1.9033},
+      year = {2027},
+      note = {R package version 0.0.1.9034},
       url = {https://github.com/andrewallenbruce/procedural},
     }

@@ -12,7 +12,7 @@ SYSTEM
 
 ### `SYSTEM`
 
-A data frame with 118 rows and 7 columns:
+A data frame with 118 rows and 5 columns:
 
 - section:
 
@@ -29,14 +29,6 @@ A data frame with 118 rows and 7 columns:
 - label:
 
   Code label
-
-- start:
-
-  Index start
-
-- end:
-
-  Index end
 
 - N:
 
