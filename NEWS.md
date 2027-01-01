@@ -1,5 +1,11 @@
 <!-- NEWS.md is maintained by https://cynkra.github.io/fledge, do not edit -->
 
+# procedural 0.0.1.9035
+
+* `construct_code()` tidying
+* fix(bug): `init_axis()` referred to wrong variable name
+
+
 # procedural 0.0.1.9034
 
 * `as_code()` -> `construct_code()`
