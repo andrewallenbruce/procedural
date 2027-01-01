@@ -17,23 +17,8 @@ Altered S7 object that inherits from \verb{<Axis>} object
 \description{
 Axes of Classification
 }
-\details{
-Methods for \code{add_axis}:
-\itemize{
-\item \code{procedural::Atom}
-\item \code{procedural::Cell}
-\item \code{procedural::Row}
-\item \code{procedural::Section}
-\item \code{procedural::System}
-\item \code{procedural::Table}
-}
-
-Methods for \code{init_axis}:
-\itemize{
-\item \code{character}
-}
-}
 \examples{
+construct_code("F02")
 construct_code("3C1")
 construct_code("3C1ZX8Z", "accumulate")
 }

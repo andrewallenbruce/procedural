@@ -11,7 +11,8 @@ Axis := S7::new_class(
     pos = S7::class_integer,
     value = S7::class_any,
     title = S7::class_character,
-    label = S7::class_any
+    label = S7::class_any,
+    comb = S7::class_integer
   )
 )
 
@@ -29,7 +30,8 @@ Section := S7::new_class(
   parent = Parent,
   properties = list(
     pos = prop_constant(1L),
-    title = prop_constant("Section")
+    title = prop_constant("Section"),
+    comb = prop_constant(17L)
   )
 )
 

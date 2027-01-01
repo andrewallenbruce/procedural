@@ -1,16 +1,10 @@
 #' Axes of Classification
 #'
-#' @details
-#' Methods for `add_axis`:
-#' `r doclisting::methods_list("add_axis")`
-#'
-#' Methods for `init_axis`:
-#' `r doclisting::methods_list("init_axis")`
-#'
 #' @param code `<chr>` alphanumeric scalar; default is `NULL`
 #' @param method `"reduce"` or `"accumulate"` (the default)
 #' @returns Altered S7 object that inherits from `<Axis>` object
 #' @examples
+#' construct_code("F02")
 #' construct_code("3C1")
 #' construct_code("3C1ZX8Z", "accumulate")
 #' @export
@@ -61,7 +55,8 @@ S7::method(init_axis, S7::class_character) <- function(code) {
     label = x[["label"]],
     child = ss_(
       procedural::SYSTEM,
-      procedural::SYSTEM[["section"]] %==% code
+      procedural::SYSTEM[["section"]] %==% code,
+      names(procedural::SYSTEM) %!=% "section"
     )
   )
 }
@@ -72,7 +67,6 @@ add_axis := S7::new_generic("x", function(x, code = NULL) {
     return(x)
   }
   code <- toupper(code)
-
   S7::S7_dispatch()
 })
 
@@ -85,6 +79,7 @@ S7::method(add_axis, Section) <- function(x, code = NULL) {
     title = c_(x@title, z$title),
     value = c_(x@value, z$code),
     label = c_(x@label, z$label),
+    comb = c(x@comb, z$N),
     child = ss_(
       procedural::TABLE,
       procedural::TABLE[["system"]] %==% p_(x@code, z$code),
@@ -102,6 +97,7 @@ S7::method(add_axis, System) <- function(x, code = NULL) {
     title = c_(x@title, z$title),
     value = c_(x@value, z$code),
     label = c_(x@label, z$label),
+    comb = c(x@comb, z$N),
     description = z$description,
     child = ss_(
       procedural::ROW,
@@ -113,19 +109,15 @@ S7::method(add_axis, System) <- function(x, code = NULL) {
 
 #' @noRd
 S7::method(add_axis, Table) <- function(x, code = NULL) {
-  z <- ss_(
-    x@child,
-    isect_(
-      x@child$pos %==% 4L,
-      x@child$code %==% code
-    )
-  )
+  i <- x@child$pos %==% 4L
+  z <- ss_(x@child, isect_(i, x@child$code %==% code))
 
   Row(
     code = p_(x@code, z$code),
     title = c_(x@title, z$title),
     value = c_(x@value, z$code),
     label = c_(x@label, z$label),
+    comb = c(x@comb, length(i)),
     child = ss_(
       x@child,
       isect_(
@@ -138,14 +130,8 @@ S7::method(add_axis, Table) <- function(x, code = NULL) {
 
 #' @noRd
 S7::method(add_axis, Row) <- function(x, code = NULL) {
-  z <- ss_(
-    x@child,
-    isect_(
-      x@child$pos %==% 5L,
-      x@child$code %==% code
-    )
-  )
-
+  i <- x@child$pos %==% 5L
+  z <- ss_(x@child, isect_(i, x@child$code %==% code))
   S7::convert(
     x,
     Cell,
@@ -153,20 +139,15 @@ S7::method(add_axis, Row) <- function(x, code = NULL) {
     title = c_(x@title, z$title),
     value = c_(x@value, z$code),
     label = c_(x@label, z$label),
+    comb = c(x@comb, length(i)),
     child = ss_(x@child, x@child$pos %!=% 5L)
   )
 }
 
 #' @noRd
 S7::method(add_axis, Cell) <- function(x, code = NULL) {
-  z <- ss_(
-    x@child,
-    isect_(
-      x@child$pos %==% 6L,
-      x@child$code %==% code
-    )
-  )
-
+  i <- x@child$pos %==% 6L
+  z <- ss_(x@child, isect_(i, x@child$code %==% code))
   S7::convert(
     x,
     Atom,
@@ -174,25 +155,21 @@ S7::method(add_axis, Cell) <- function(x, code = NULL) {
     title = c_(x@title, z$title),
     value = c_(x@value, z$code),
     label = c_(x@label, z$label),
+    comb = c(x@comb, length(i)),
     child = ss_(x@child, x@child$pos %!=% 6L)
   )
 }
 
 #' @noRd
 S7::method(add_axis, Atom) <- function(x, code = NULL) {
-  z <- ss_(
-    x@child,
-    isect_(
-      x@child$pos %==% 7L,
-      x@child$code %==% code
-    )
-  )
-
+  i <- x@child$pos %==% 7L
+  z <- ss_(x@child, isect_(i, x@child$code %==% code))
   Code(
     code = p_(x@code, z$code),
     title = c_(x@title, z$title),
     value = c_(x@value, z$code),
     label = c_(x@label, z$label),
+    comb = c(x@comb, length(i)),
     description = ss_(
       procedural::ORDER$description,
       procedural::ORDER$code %==% p_(x@code, z$code)
